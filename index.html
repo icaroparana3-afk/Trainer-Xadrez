@@ -2567,6 +2567,40 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 .tr-cab{grid-area:cab}.tr-tab{grid-area:tab}.tr-bal{grid-area:bal}.tr-nav{grid-area:nav}
 }
 .cx-fim .botoes .fila .bt:last-child:nth-child(odd){grid-column:1/-1}
+.cab-mod.cab-er{background:radial-gradient(120% 100% at 90% 0%,#ffb39a 0,transparent 55%),linear-gradient(160deg,#ef6a4f,#b83a2c);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.cab-er .sub2{color:#ffe9df;font-weight:800;font-size:var(--t1)}
+.abas-apr button{position:relative}
+.ab-q{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:10px;background:#ef5a5a;color:#fff;font-family:var(--f-txt,inherit);font-weight:900;font-size:12px;line-height:1;vertical-align:2px}
+.er-topo{display:flex;flex-direction:column;gap:6px;margin:12px 0 10px}
+.er-topo .bt.grande{width:100%}
+.er-folga{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--txt)}
+.er-folga svg.ph-l{width:20px;height:20px;color:#4fcf62;flex:none}
+.er-como{margin:0 2px}
+.er-lista{display:flex;flex-direction:column;gap:8px}
+.er-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:18px;background:var(--sup);border:1.5px solid var(--aro);box-shadow:none;text-align:left;color:var(--txt)}
+.er-item:active{transform:translateY(3px)}
+.er-item.devido{border-color:#ef8a5a}
+.er-item.dom{background:var(--sup2);opacity:.8}
+.mini-tab{width:72px;height:72px;flex:none;border-radius:8px;border:2px solid var(--traco)}
+.mini-tab .mt-c{fill:#f1d6a8}.mini-tab .mt-e{fill:#b67a45}
+.er-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.er-tx b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.1}
+.er-tx small{font-size:var(--t1);font-weight:800;color:var(--txt2)}
+.er-tx .chip{padding:2px 8px;font-size:12px}
+.er-q{display:flex;align-items:center;gap:8px;font-size:var(--t1);font-weight:900;color:var(--txt2)}
+.er-item.devido .er-q{color:#ef8a5a}
+.er-cx{display:inline-flex;gap:3px}
+.er-cx i{width:9px;height:9px;border-radius:50%;background:var(--aro)}
+.er-cx i.on{background:#4fcf62}
+.er-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:12px;padding:22px 16px}
+.er-vazio>svg.ph-l{width:44px;height:44px;color:#ef8a5a}
+.er-vazio .fila-ex{justify-content:center}
+.er-ex .en-tags .chip{padding:1px 8px;font-size:12px;vertical-align:1px}
+.er-ex .retorno .sub2{display:inline-block;margin-top:4px;font-weight:700;color:var(--txt2)}
+.er-rodape{display:flex;align-items:center;justify-content:center;gap:8px}
+.tr-erros{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--sup2);font-size:var(--t1)}
+.tr-erros svg.ph-l{width:20px;height:20px;flex:none;color:#ef8a5a;margin-top:1px}
+.tr-tela .casa.estrela,.er-ex .casa.estrela{box-shadow:inset 0 0 0 4px #f5b82e}
 </style>
 </head>
 <body>
@@ -4769,6 +4803,7 @@ const Dados = {
       fases: {},                                             // id da fase -> estrelas (1 a 3)
       desafios: { pontos: 800, feitos: {}, hist: [800], seq: 0, melhorSeq: 0 },   // feitos: id -> 1 (de primeira) ou 2
       partidas: [],                                          // histórico (até 80)
+      erros: [],                                             // v65 (C2): seus erros que viraram exercícios (ver Erros)
       porNivel: [0, 1, 2, 3, 4, 5].map(() => ({ v: 0, e: 0, d: 0 })),
       online: { v: 0, e: 0, d: 0 },                          // partidas contra amigos pela internet
       local: 0,                                              // partidas com amigo no mesmo aparelho
@@ -4805,6 +4840,7 @@ const Dados = {
     for (const k of ['desafios', 'cfg', 'cfgAmigo', 'cfgOnline', 'perfil', 'ajustes', 'extras', 'online', 'sequencia', 'ranque']) p[k] = Object.assign(this.padrao()[k], o[k] || {});
     if (!Array.isArray(p.porNivel) || p.porNivel.length !== 6) p.porNivel = this.padrao().porNivel;
     if (!Array.isArray(p.partidas)) p.partidas = [];
+    if (!Array.isArray(p.erros)) p.erros = [];
     if (!Array.isArray(p.desafios.hist)) p.desafios.hist = [p.desafios.pontos];
     ['fases', 'tags', 'itens', 'conquistas', 'livro', 'amigos', 'premios', 'loja'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
     if (!Object.keys(p.livro).length) Livro.migrar(p);
@@ -8934,13 +8970,16 @@ const Analise = {
     try { r = await this.analisar(p, f => { const b = $('#an-barra'); if (b) b.style.width = Math.round(f * 100) + '%'; }); }
     catch (e) { r = { precisao: null, lados: {}, cont: { exc: 0, bom: 0, imp: 0, err: 0, gra: 0 }, itens: [], tags: {}, dicas: DICAS_GERAIS.slice(), fens: [], av: [], classe: {}, falhou: true }; }
     r.p = p;
+    const conferirErros = async () => { const t = $('#an-txt'); if (t) t.textContent = 'Conferindo os seus erros…'; try { await Erros.colher(r, f => { const b = $('#an-barra'); if (b) b.style.width = Math.round(f * 100) + '%'; }); } catch (e) { /* ignora */ } };
     if (!r.falhou && !p.alheio) Historico.guardarAnalise(p.historico ? p.t : p.registro && p.registro.t, r.av);
     if (p.historico) {                       // revendo uma partida antiga: não conta de novo nas estatísticas
       const reg = p.alheio ? null : Dados.d.partidas.find(x => x.t === p.t);
       if (reg && reg.prec == null && p.cor !== 'ambos' && r.precisao != null) { reg.prec = Math.round(r.precisao); reg.cont = r.cont; Dados.salvar(); }
+      if (!p.alheio) await conferirErros();
       fecharModal(); App.ir('resumo', r); if (!p.alheio) Missoes.evento('rever'); return;
     }
     this.gravar(p, r);
+    await conferirErros();   // v65 (C2): seus erros viram exercícios (conferidos com mais tempo)
     fecharModal();
     if (!p.mostrarFim) { Conquistas.retomar([]); App.ir('resumo', r); return; }
     const res = p.vencedor == null ? 'e' : p.vencedor === p.cor ? 'v' : 'd';
@@ -9411,6 +9450,7 @@ const Treinador = {
     else if (a === 'ver') this.mostrarMelhor(false);
     else if (a === 'seq') this.animarMelhor();
     else if (a === 'analise') App.ir('resumo', this.r);
+    else if (a === 'erros') { Aprender.modo = 'erros'; App.ir('aprender', 'erros'); }
     else if (a === 'nova') { const p = this.r.p; App.ir(p.modo === 'pc' ? 'config' : p.modo === 'local' ? 'jogo' : 'amigos', p.modo === 'local' ? { modo: 'local' } : undefined); }
     else if (a === 'menu') App.ir('menu');
   },
@@ -9438,20 +9478,11 @@ const Treinador = {
     const ficha = this.ficha, best = r.av[i] && r.av[i].best;
     this.tab.ativo = false; st.tentando = false; st.tent++;
     this.tab.posicionar(mapaDoJogo(g)); this.tab.marcar({ ult: [m.from, m.to], estrelas: [] }); Som.lance(m, g);
-    let certo = uciDe(m) === best || g.in_checkmate(), quase = false;
-    // o lance que foi jogado na partida nunca vale como acerto
-    if (!certo && uciDe(m) !== uciDe(r.p.lances[i])) {
-      $('#tr-txt').insertAdjacentHTML('beforeend', '<p class="sub2 tr-pensa">O treinador está conferindo…</p>');
-      const av = await Motor.analisar(g.fen(), { depth: 11, movetime: 400, profSimples: 2 });
-      if (ficha !== this.ficha) return;
-      if (av) {
-        const notaA = this.notaMinha(i, r.av[i].nota), notaD = -notaUnica(av);
-        // aceita se quase não perde nada: em chance de vitória E em pontos (numa posição já perdida, a chance não muda),
-        // e nunca se o lance deixa levar mate
-        const permiteMate = notaD < -9000 && notaA > -9000;
-        if (!permiteMate && chanceVitoria(notaA) - chanceVitoria(notaD) < 5 && notaA - notaD < 120) { certo = true; quase = true; }
-      }
-    }
+    // o lance que foi jogado na partida nunca vale como acerto; os outros o motor confere (conferirTentativa, em erros.js)
+    if (uciDe(m) !== best && !g.in_checkmate() && uciDe(m) !== uciDe(r.p.lances[i])) $('#tr-txt').insertAdjacentHTML('beforeend', '<p class="sub2 tr-pensa">O treinador está conferindo…</p>');
+    const cf = await conferirTentativa(st.fen, m, best, uciDe(r.p.lances[i]), this.notaMinha(i, r.av[i].nota));
+    if (ficha !== this.ficha) return;
+    const certo = cf.certo, quase = !!cf.quase;
     if (certo) {
       Som.tocar('acerto');
       const d = descreverLance(new Chess(st.fen), m, 'eu'), melhor = this.melhorDe(i);
@@ -9508,9 +9539,270 @@ const Treinador = {
     $('#tr-txt').className = 'tr-txt';
     $('#tr-txt').innerHTML = `<span class="sel">Resumo do treinador</span>${prec}<div class="chips">${chips}</div>
       ${decisivo ? `<p><b>Momento decisivo:</b> lance ${decisivo.num}, ${sanPt(decisivo.san)}. ${esc(decisivo.texto)}</p>` : '<p><b>Nenhum erro nesta partida.</b> Muito bem jogado!</p>'}
+      ${r.novosErros ? `<p class="tr-erros">${phIc('alvo')}<span><b>${r.novosErros} erro${r.novosErros > 1 ? 's' : ''} desta partida ${r.novosErros > 1 ? 'viraram exercícios' : 'virou exercício'}</b> em Aprender › Erros. Treine para não repetir.</span></p>` : ''}
       <p class="sub2"><b>Para a próxima partida:</b></p><ol class="tr-dicas">${r.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`;
-    this.nav(`<button class="bt" data-a="analise">Análise completa</button><button class="bt pri" data-a="nova">${p.modo === 'pc' ? 'Nova partida' : p.modo === 'local' ? 'Jogar de novo' : 'Jogar com amigos'}</button>`);
+    this.nav(`<button class="bt" data-a="analise">Análise completa</button>${r.novosErros && !p.alheio ? '<button class="bt" data-a="erros">Treinar meus erros</button>' : ''}<button class="bt pri" data-a="nova">${p.modo === 'pc' ? 'Nova partida' : p.modo === 'local' ? 'Jogar de novo' : 'Jogar com amigos'}</button>`);
     if (!this.viuFim && !p.alheio) { this.viuFim = true; try { Missoes.evento('rever'); } catch (e) { /* sem missões */ } }
+  }
+};
+
+/* ==========================================================================
+   C2 (v65): MEUS ERROS — os erros e erros graves das suas partidas viram
+   exercícios, com revisão espaçada: acertou de primeira, o exercício volta
+   mais tarde (1, 3 e 7 dias); errou, volta amanhã. Depois de 4 acertos
+   de primeira seguidos, o erro fica "dominado".
+   Guardado em Dados.d.erros (lista; junta com a nuvem pelo id, vale o mais novo).
+   ========================================================================== */
+const DIA_MS = 86400000;
+const ERROS_INT = [0, 1, 3, 7];              // dias até a próxima revisão, pela caixa (0 a 3); 4 acertos = dominado
+const ERROS_MAX = 60;                         // quantos erros ficam guardados
+const ERROS_POR_PARTIDA = 3;
+
+/* tabuleiro pequeno em SVG (lista de erros): leve, sem eventos */
+function miniTabuleiro(fen, ori) {
+  const g = new Chess(fen), b = g.board();
+  let s = '';
+  for (let l = 0; l < 8; l++) for (let c = 0; c < 8; c++) {
+    const r = ori === 'b' ? 7 - l : l, k = ori === 'b' ? 7 - c : c, q = b[r][k];
+    s += `<rect x="${c * 100}" y="${l * 100}" width="100" height="100" class="${(r + k) % 2 ? 'mt-e' : 'mt-c'}"/>`;
+    if (q) s += `<use href="#pc-${q.type}" x="${c * 100}" y="${l * 100}" width="100" height="100" class="pc${q.color}"/>`;
+  }
+  return `<svg viewBox="0 0 800 800" class="mini-tab" aria-hidden="true">${s}</svg>`;
+}
+
+/* confere um lance tentado: certo se é o melhor, se dá mate, ou se o motor diz que quase não perde nada.
+   O lance errado que foi jogado na partida nunca vale. notaAntes = nota da posição para quem joga. */
+async function conferirTentativa(fen, m, bestUci, jogadoUci, notaAntes) {
+  const g = new Chess(fen); g.move(m.san);
+  if (uciDe(m) === bestUci || g.in_checkmate()) return { certo: true, quase: false };
+  if (uciDe(m) === jogadoUci) return { certo: false };
+  const av = await Motor.analisar(g.fen(), { depth: 11, movetime: 400, profSimples: 2 });
+  if (!av) return { certo: false };
+  const notaD = -notaUnica(av), permiteMate = notaD < -9000 && notaAntes > -9000;
+  return (!permiteMate && chanceVitoria(notaAntes) - chanceVitoria(notaD) < 5 && notaAntes - notaD < 120) ? { certo: true, quase: true } : { certo: false };
+}
+
+const Erros = {
+  lista() { if (!Array.isArray(Dados.d.erros)) Dados.d.erros = []; return Dados.d.erros; },
+  ativos() { return this.lista().filter(e => !e.dom); },
+  hoje() { const agora = Date.now(); return this.ativos().filter(e => (e.p || 0) <= agora).sort((a, b) => (a.p || 0) - (b.p || 0)); },
+  quando(e) {
+    if (e.dom) return 'Dominado';
+    const dias = Math.ceil(((e.p || 0) - Date.now()) / DIA_MS);
+    return dias <= 0 ? 'Para hoje' : dias === 1 ? 'Volta amanhã' : `Volta em ${dias} dias`;
+  },
+  dataPartida(t) { try { return new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }); } catch (e) { return ''; } },
+
+  /* ---------- guarda os erros de uma partida analisada ---------- */
+  /* a análise da partida é rápida (0,45 s por lance) e às vezes chama de erro um lance bom. Antes de virar exercício,
+     cada erro é conferido com mais tempo (cerca de 1 s por posição): só fica se a perda se confirma, e a resposta
+     e a explicação passam a ser as da conferência. null = o motor foi interrompido. */
+  async conferir(fen, jogUci) {
+    if (Motor.estado !== 'stockfish') return { ok: true, igual: true };     // motor básico: fica com a análise da partida
+    const op = { depth: 16, movetime: 1000, profSimples: 2 };
+    const a = await Motor.analisar(fen, op); if (!a || !a.best) return null;
+    if (a.best === jogUci) return { ok: false };
+    const g = new Chess(fen), m = g.move({ from: jogUci.slice(0, 2), to: jogUci.slice(2, 4), promotion: jogUci[4] || undefined });
+    if (!m || g.in_checkmate()) return { ok: false };
+    const d = await Motor.analisar(g.fen(), op); if (!d) return null;
+    const nA = notaUnica(a), nD = -notaUnica(d), perda = chanceVitoria(nA) - chanceVitoria(nD), permiteMate = nD < -9000 && nA > -9000;
+    if (perda < 10 && !permiteMate) return { ok: false };
+    let x = null;
+    try { x = explicarErro({ fenAntes: fen, lance: m, melhorUci: a.best, mateAntes: a.mate, mateDepois: d.mate != null ? -d.mate : null, notaAntes: nA, notaDepois: nD, respUci: d.best, pvDepois: d.pv || [], perda }).texto; } catch (e) { /* fica a da partida */ }
+    return { ok: true, best: a.best, n: nA, c: perda >= 20 || (permiteMate && chanceVitoria(nA) >= 20) ? 'gra' : 'err', x };
+  },
+  async colher(r, progresso) {
+    const p = r && r.p;
+    if (!p || r.falhou || p.alheio || p.cor === 'ambos' || !r.itens) return 0;
+    const t = p.historico ? p.t : (p.registro && p.registro.t) || Date.now();
+    const lista = this.lista(), ja = new Set(lista.map(e => e.fen + '|' + e.j));
+    if (!r.conferidos) r.conferidos = {};          // cada lance é conferido uma vez só (a busca curta pode mudar de ideia)
+    const cand = r.itens
+      .filter(it => it.cor === p.cor && (it.classe === 'err' || it.classe === 'gra') && it.melhorUci && it.melhor
+        && it.notaA > -600 && !ja.has(r.fens[it.i] + '|' + it.san) && !r.conferidos[it.i])
+      .sort((a, b) => b.perda - a.perda).slice(0, ERROS_POR_PARTIDA + 1);
+    const novos = [];
+    for (let k = 0; k < cand.length && novos.length < ERROS_POR_PARTIDA; k++) {
+      if (progresso) progresso(k / cand.length);
+      const it = cand[k], ju = uciDe(p.lances[it.i]);
+      let c = null; try { c = await this.conferir(r.fens[it.i], ju); } catch (e) { c = null; }
+      if (c) r.conferidos[it.i] = 1;
+      if (!c || !c.ok) continue;
+      novos.push({ it, ju, b: c.igual ? it.melhorUci : c.best, n: c.igual ? it.notaA : c.n, c: c.igual ? it.classe : c.c, x: (!c.igual && c.x) || it.texto });
+    }
+    novos.sort((a, b) => a.it.i - b.it.i);
+    const agora = Date.now();
+    novos.forEach((o, k) => lista.push({
+      id: (agora + k).toString(36), fen: r.fens[o.it.i], b: o.b, j: o.it.san, ju: o.ju, c: o.c,
+      x: String(o.x || '').slice(0, 400), n: Math.round(o.n), num: o.it.num, t, cx: 0, p: agora, u: agora, ok: 0, m: p.modo || 'pc'
+    }));
+    // passou do limite: saem primeiro os dominados mais antigos, depois os mais antigos
+    while (lista.length > ERROS_MAX) {
+      const k = lista.findIndex(e => e.dom); lista.splice(k >= 0 ? k : 0, 1);
+    }
+    if (novos.length) Dados.salvar();
+    r.novosErros = novos.length;
+    return novos.length;
+  },
+  /* junta a lista do aparelho com a da nuvem (online.js) */
+  juntar(a, b) {
+    const m = {};
+    [].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : []).forEach(e => { if (e && e.id && (!m[e.id] || (e.u || 0) > (m[e.id].u || 0))) m[e.id] = e; });
+    return Object.values(m).sort((x, y) => parseInt(x.id, 36) - parseInt(y.id, 36)).slice(-ERROS_MAX);
+  },
+  /* resultado de uma revisão: 'certo' (de primeira), 'ajuda' (com dica ou na 2ª tentativa) ou 'errou' */
+  registrar(e, res) {
+    const agora = Date.now(), amanha = agora + DIA_MS - 60000;
+    if (res === 'certo') {
+      e.ok = (e.ok || 0) + 1; e.cx = (e.cx || 0) + 1;
+      if (e.cx >= ERROS_INT.length) { e.dom = 1; e.cx = ERROS_INT.length; e.p = 0; }
+      else e.p = agora + ERROS_INT[e.cx] * DIA_MS - 60000;
+    } else if (res === 'ajuda') { e.p = amanha; }
+    else { e.cx = 0; e.p = amanha; }
+    e.u = agora; Dados.salvar();
+  },
+
+  /* ---------- aba "Meus erros" do Aprender ---------- */
+  telaLista() {
+    const todos = this.lista(), hoje = this.hoje(), dom = todos.filter(e => e.dom).length;
+    App.cabecalho('Aprender', 'menu');
+    const ordem = todos.slice().sort((a, b) => (a.dom || 0) - (b.dom || 0) || (a.p || 0) - (b.p || 0) || (b.u || 0) - (a.u || 0));
+    const pontos = e => `<span class="er-cx" aria-label="${e.dom ? 'dominado' : (e.cx || 0) + ' de 4 acertos'}">${[1, 2, 3, 4].map(k => `<i class="${e.dom || k <= (e.cx || 0) ? 'on' : ''}"></i>`).join('')}</span>`;
+    const item = e => {
+      const lado = e.fen.split(' ')[1], cl = CL_TREINO[e.c] || CL_TREINO.err, devido = !e.dom && (e.p || 0) <= Date.now();
+      return `<button class="er-item${e.dom ? ' dom' : ''}${devido ? ' devido' : ''}" data-er="${e.id}">${miniTabuleiro(e.fen, lado)}
+        <span class="er-tx"><span class="chip ${cl.cls}"><i></i>${cl.nome}</span><b>Você jogou ${esc(sanPt(e.j))}</b>
+        <small>Partida de ${this.dataPartida(e.t)} · lance ${e.num}</small><span class="er-q">${pontos(e)}${this.quando(e)}</span></span></button>`;
+    };
+    const vazio = `<div class="cartao er-vazio">${phIc('alvo')}<p><b>Ainda não há erros para treinar.</b></p>
+      <p class="sub">Quando você jogar uma partida contra o computador ou online, os seus erros mais importantes aparecem aqui como exercícios.</p>
+      <button class="bt pri" id="er-jogar">Jogar uma partida</button></div>`;
+    $('#tela').innerHTML = `<div class="aprender">${Aprender.abas()}
+      <section class="cab-mod cab-des cab-er"><div class="cm-tx"><span class="cm-etq">Revisão das suas partidas</span><h2 class="contorno">Meus erros</h2>
+        <span class="sub2">${todos.length ? `${todos.length} guardado${todos.length > 1 ? 's' : ''} · ${dom} dominado${dom === 1 ? '' : 's'}` : 'Seus erros viram exercícios'}</span></div>
+        <div class="num-g">${hoje.length}<small> hoje</small></div></section>
+      ${todos.length ? `<div class="er-topo">${hoje.length
+        ? `<button class="bt pri grande" id="er-treinar">Treinar agora (${hoje.length})</button>`
+        : `<p class="sub er-folga">${phIc('ok')} Nada para hoje. Os próximos voltam ${this.proxTxt()}.</p>`}
+        <p class="sub er-como">Acerte de primeira e o exercício volta mais tarde. Depois de 4 acertos seguidos, o erro fica dominado.</p></div>
+        <div class="er-lista">${ordem.map(item).join('')}</div>` : vazio}
+    </div>`;
+    $('#tela').onclick = e => {
+      const m = e.target.closest('[data-modo]'); if (m) { Aprender.modo = m.dataset.modo; Aprender.telaLista(); window.scrollTo(0, 0); return; }
+      const b = e.target.closest('[data-er]'); if (b) { App.ir('erro', { id: b.dataset.er }); return; }
+      if (e.target.closest('#er-treinar')) App.ir('erro', { fila: true });
+      if (e.target.closest('#er-jogar')) App.ir('config');
+    };
+    App.aoSair = () => { $('#tela').onclick = null; };
+  },
+  proxTxt() {
+    const ps = this.ativos().map(e => e.p || 0).filter(x => x > Date.now()); if (!ps.length) return 'depois da próxima partida';
+    const dias = Math.ceil((Math.min(...ps) - Date.now()) / DIA_MS);
+    return dias <= 1 ? 'amanhã' : `em ${dias} dias`;
+  },
+
+  /* ---------- um exercício ---------- */
+  ficha: 0, tab: null, st: null,
+  tela(o) {
+    o = o || {};
+    const fila = !!o.fila, e = fila ? this.hoje()[0] : this.lista().find(x => x.id === o.id);
+    if (!e) { if (fila) this.fimFila(o.feitos || 0); else { Aprender.modo = 'erros'; App.ir('aprender', 'erros'); } return; }
+    this.ficha++;
+    const lado = e.fen.split(' ')[1], cl = CL_TREINO[e.c] || CL_TREINO.err, g0 = new Chess(e.fen), jog = lanceDeUci(g0, e.ju) || null;
+    const restam = fila ? this.hoje().length : 0;
+    App.cabecalho('Meus erros', () => { Aprender.modo = 'erros'; App.ir('aprender', 'erros'); }, fila ? `faltam ${restam}` : '');
+    this.st = { e, fila, feitos: o.feitos || 0, tent: 0, dica: false, fim: false, fen: e.fen, jog };
+    $('#tela').innerHTML = `<div class="exercicio er-ex">
+      <div class="enunciado"><span class="en-num lado-${lado}" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#pc-k"/></svg></span>
+        <div><span class="en-tags">Partida de ${this.dataPartida(e.t)} · lance ${e.num} · <span class="chip ${cl.cls}"><i></i>${cl.nome}</span></span>
+        <span>Você jogou <b>${esc(sanPt(e.j))}</b> aqui (seta vermelha). Ache um lance melhor para as ${corNome(lado)}.</span></div></div>
+      <div class="tab-linha" id="er-tab"></div>
+      <div class="retorno info" id="retorno" aria-live="polite">${esc(semResposta(e.x, sanPt(this.melhor().san)))}</div>
+      <div class="fila-ex"><button class="bt" id="b-dica">${ic('lampada', 'cor-teal')}Dica</button><button class="bt" id="b-sol">Ver solução</button><button class="bt pri oculto" id="b-prox">${fila && restam > 1 ? 'Próximo erro' : 'Concluir'}</button></div>
+      <p class="sub pts-linha er-rodape">${(() => { const x = [1, 2, 3, 4].map(k => `<i class="${k <= (e.cx || 0) ? 'on' : ''}"></i>`).join(''); return `<span class="er-cx">${x}</span>${e.dom ? 'Dominado — treino livre' : `${e.cx || 0} de 4 acertos de primeira`}`; })()}</p></div>`;
+    this.tab = new Tabuleiro($('#er-tab'), {
+      alvos: casa => { const st = this.st; if (!st || st.fim) return null; const g = new Chess(st.fen), q = g.get(casa); return q && q.color === g.turn() ? g.moves({ square: casa, verbose: true }).map(x => x.to) : null; },
+      promocao: (de, para) => { const q = new Chess(this.st.fen).get(de); return !!q && q.type === 'p' && (para[1] === '8' || para[1] === '1'); },
+      mover: (de, para, promo) => this.tentar(de, para, promo)
+    });
+    this.tab.orientar(lado); this.inicio();
+    $('#b-dica').onclick = () => this.dica();
+    $('#b-sol').onclick = () => this.solucao(false);
+    $('#b-prox').onclick = () => { if (fila) App.ir('erro', { fila: true, feitos: this.st.feitos }); else { Aprender.modo = 'erros'; App.ir('aprender', 'erros'); } };
+    App.aoSair = () => { this.ficha++; };
+    window.scrollTo(0, 0);
+  },
+  melhor() { return lanceDeUci(new Chess(this.st.e.fen), this.st.e.b) || { san: '', from: '', to: '', piece: 'p' }; },
+  inicio() {
+    const st = this.st, g = new Chess(st.e.fen);
+    this.tab.posicionar(mapaDoJogo(g)); this.tab.limparSelecao();
+    this.tab.marcar({ ult: [], xq: g.in_check() ? casaDoRei(g, g.turn()) : null, estrelas: st.dica ? [this.melhor().from] : [] });
+    this.tab.setas(st.jog ? [{ de: st.jog.from, para: st.jog.to, cor: 'vermelho' }] : []);
+    this.tab.ativo = true;
+  },
+  msg(tipo, html) { const r = $('#retorno'); if (r) { r.className = 'retorno ' + tipo; r.innerHTML = html; } },
+  dica() {
+    const st = this.st; if (!st || st.fim) return;
+    st.dica = true; const b = this.melhor();
+    this.tab.marcar({ ult: [], estrelas: [b.from] });
+    this.msg('info', `<b>Dica:</b> o melhor lance é com ${oPeca(b.piece)} de ${b.from} (casa marcada).`);
+  },
+  async tentar(de, para, promo) {
+    const st = this.st; if (!st || st.fim) return;
+    const g = new Chess(st.fen), m = g.move({ from: de, to: para, promotion: promo || 'q' });
+    if (!m) { this.tab.redesenhar(); return; }
+    const ficha = this.ficha;
+    this.tab.ativo = false; st.tent++;
+    this.tab.posicionar(mapaDoJogo(g)); this.tab.setas([]); this.tab.marcar({ ult: [m.from, m.to], estrelas: [] }); Som.lance(m, g);
+    if (uciDe(m) !== st.e.b && !g.in_checkmate() && uciDe(m) !== st.e.ju) this.msg('info', 'Conferindo o seu lance…');
+    let r;
+    try { r = await conferirTentativa(st.fen, m, st.e.b, st.e.ju, st.e.n); } catch (x) { r = { certo: false }; }
+    if (ficha !== this.ficha) return;
+    if (r.certo) { this.acertou(m, r.quase); return; }
+    Som.tocar('erro'); vibrar(40);
+    if (st.tent >= 2) { this.solucao(true); return; }
+    await espera(650); if (ficha !== this.ficha) return;
+    st.dica = true; this.inicio();
+    const b = this.melhor();
+    this.msg('err', `<b>Ainda não.</b> ${uciDe(m) === st.e.ju ? 'Esse foi o lance da partida.' : `${esc(sanPt(m.san))} também deixa a posição pior.`} <b>Dica:</b> jogue com ${oPeca(b.piece)} de ${b.from} (casa marcada).`);
+  },
+  acertou(m, quase) {
+    const st = this.st, e = st.e, b = this.melhor(), primeira = st.tent === 1 && !st.dica;
+    st.fim = true; this.tab.ativo = false; st.feitos++;
+    const domAntes = !!e.dom;
+    if (!domAntes) this.registrar(e, primeira ? 'certo' : 'ajuda');
+    Som.tocar(e.dom && !domAntes ? 'conquista' : 'acerto');
+    this.tab.setas([{ de: m.from, para: m.to, cor: 'verde' }]);
+    let premio = '';
+    if (!domAntes && primeira) { const q = e.dom ? 20 : 5; Moedas.ganhar(q, e.dom ? 'erro dominado' : 'erro corrigido'); premio = ` <span class="xp-txt">+${q} moedas</span>`; }
+    const d = descreverLance(new Chess(st.fen), m, 'eu');
+    const prox = domAntes ? 'Treino livre: este erro já está dominado.' : e.dom ? '<b>Erro dominado!</b> Você acertou 4 vezes seguidas.' : primeira ? `Volta para revisão ${e.cx === 1 ? 'amanhã' : `em ${ERROS_INT[e.cx]} dias`}.` : 'Com ajuda: volta amanhã para você tentar de primeira.';
+    this.msg('ok', `<b>${primeira ? 'Isso, de primeira!' : 'Isso!'}</b>${premio} ${esc(sanPt(m.san))} ${esc(juntar(d.slice(0, 3)))}.${quase && b.san ? ` Também resolve: o lance do computador era ${esc(sanPt(b.san))}.` : ''}<br><span class="sub2">${prox}</span>`);
+    this.fechar();
+    try { Missoes.evento('erro'); } catch (x) { /* sem missões */ }
+  },
+  solucao(errou) {
+    const st = this.st; if (!st || st.fim) return;
+    st.fim = true; this.ficha++; this.tab.ativo = false; st.feitos++;
+    if (!st.e.dom) this.registrar(st.e, 'errou');
+    const b = this.melhor(), g = new Chess(st.e.fen);
+    this.tab.posicionar(mapaDoJogo(g)); this.tab.limparSelecao(); this.tab.marcar({ ult: [], estrelas: [] });
+    this.tab.setas([].concat(st.jog ? [{ de: st.jog.from, para: st.jog.to, cor: 'vermelho' }] : [], b.from ? [{ de: b.from, para: b.to, cor: 'verde' }] : []));
+    const d = b.san ? descreverLance(g, b, 'eu') : [];
+    this.msg('info', `${errou ? '<b>Não foi dessa vez.</b> ' : ''}O melhor era <b>${esc(sanPt(b.san))}</b> (seta verde)${d.length ? ': ' + esc(juntar(d.slice(0, 3))) : ''}.<br><span class="sub2">${esc(st.e.x)}</span><br><span class="sub2">${st.e.dom ? 'Treino livre.' : 'Volta amanhã para você tentar de novo.'}</span>`);
+    this.fechar();
+  },
+  fechar() {
+    $('#b-dica').classList.add('oculto'); $('#b-sol').classList.add('oculto'); $('#b-prox').classList.remove('oculto');
+    try { if (matchMedia('(hover: hover)').matches) $('#b-prox').focus({ preventScroll: true }); } catch (x) { /* ignora */ }
+  },
+  fimFila(feitos) {
+    App.cabecalho('Meus erros', () => { Aprender.modo = 'erros'; App.ir('aprender', 'erros'); });
+    $('#tela').innerHTML = `<div class="cartao er-vazio">${phIc('ok')}<p><b>${feitos ? `Treino de hoje concluído: ${feitos} erro${feitos > 1 ? 's' : ''} revisado${feitos > 1 ? 's' : ''}.` : 'Nada para treinar hoje.'}</b></p>
+      <p class="sub">Os próximos voltam ${this.proxTxt()}. Jogue mais partidas para guardar novos erros.</p>
+      <div class="fila-ex"><button class="bt" id="er-lista">Ver meus erros</button><button class="bt pri" id="er-jogar">Jogar uma partida</button></div></div>`;
+    $('#er-lista').onclick = () => { Aprender.modo = 'erros'; App.ir('aprender', 'erros'); };
+    $('#er-jogar').onclick = () => App.ir('config');
   }
 };
 
@@ -9716,7 +10008,7 @@ const Aprender = {
   htmlEstrelas(n) { return [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">${ic('estrela', i <= n ? 'cor-ouro' : 'cor-apagada')}</span>`).join(''); },
 
   modSel: null, modo: 'modulos', fxSel: null,
-  abas() { return `<div class="abas-rk abas-apr" role="tablist">${[['modulos', 'Módulos'], ['desafios', 'Desafios'], ['aberturas', 'Aberturas']].map(([id, n]) => `<button role="tab" aria-selected="${this.modo === id}" class="${this.modo === id ? 'on' : ''}" data-modo="${id}">${n}</button>`).join('')}</div>`; },
+  abas() { return `<div class="abas-rk abas-apr" role="tablist">${[['modulos', 'Módulos'], ['desafios', 'Desafios'], ['aberturas', 'Aberturas'], ['erros', 'Erros']].map(([id, n]) => { const q = id === 'erros' ? Erros.hoje().length : 0; return `<button role="tab" aria-selected="${this.modo === id}" class="${this.modo === id ? 'on' : ''}" data-modo="${id}"${id === 'erros' ? ` aria-label="Meus erros${q ? ': ' + q + ' para hoje' : ''}"` : ''}>${n}${q ? `<span class="ab-q">${q}</span>` : ''}</button>`; }).join('')}</div>`; },
   /* caminho em zigue-zague (o mesmo desenho para módulos e desafios) */
   geometria(n) {
     const OFF = [0, 64, 0, -64], DY = 106, Y0 = 128, pts = Array.from({ length: n }, (_, k) => ({ x: OFF[k % 4], y: Y0 + k * DY }));
@@ -9800,6 +10092,7 @@ const Aprender = {
   telaLista(mod) {
     if (this.modo === 'desafios') return this.telaDesafios();
     if (this.modo === 'aberturas') return Aberturas.telaLista();
+    if (this.modo === 'erros') return Erros.telaLista();
     const r = this.resumo(), t = this.todas();
     App.cabecalho('Aprender', 'menu', `${r.estrelas}/${r.maxEstrelas} estrelas`);
     // módulo mostrado: o escolhido, ou o da primeira fase ainda não concluída
@@ -10581,6 +10874,7 @@ const Nuvem = {
     const vistos = new Set(r.partidas.map(p => p.t));
     a.partidas.forEach(p => { if (!vistos.has(p.t)) r.partidas.push(p); });
     r.partidas.sort((x, y) => x.t - y.t); r.partidas = r.partidas.slice(-80);
+    r.erros = Erros.juntar(r.erros, a.erros);                           // v65: erros que viraram exercícios (vale o mais novo de cada)
     r.livro = Livro.juntar(r.livro, a.livro);                             // moedas e partidas: soma de todos os aparelhos
     for (const k in a.tags) r.tags[k] = Math.max(r.tags[k] || 0, a.tags[k]);
     // itens: junta os dois lados — menos um item que o desenvolvedor tirou e que o outro lado ainda não sabia (v45)
@@ -13695,7 +13989,7 @@ const Denuncia = {
    APP — navegação entre telas, Início, Jogar, estatísticas e inicialização
    ========================================================================== */
 /* telas sem moedas no topo (o jogador está concentrado) */
-const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'sala'];
+const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'erro', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'sala'];
 /* v50: telas de partida e de exercício mostram o botão da rádio no topo */
 const TELAS_RADIO = ['jogo', 'fase', 'desafio', 'diarioJogar', 'torneioJogar'];
 /* v50: ícones desenhados dos botões do Início (embutidos pelo build.py; viram endereços blob: uma vez só).
@@ -13767,7 +14061,7 @@ const App = {
       case 'resumo': Analise.telaResumo(param); break;
       case 'treinador': Treinador.tela(param); break;   // v64 (C1): revisão com o treinador
       case 'historico': Historico.tela(); break;
-      case 'aprender': if (param === 'modulos' || param === 'desafios' || param === 'aberturas') { Aprender.modo = param; Aprender.telaLista(); } else Aprender.telaLista(param); break;
+      case 'aprender': if (param === 'modulos' || param === 'desafios' || param === 'aberturas' || param === 'erros') { Aprender.modo = param; Aprender.telaLista(); } else Aprender.telaLista(param); break;
       case 'jogar': telaJogar(); break;
       case 'avisos': Avisos.tela(); break;
       case 'fase': Aprender.telaFase(param); break;
@@ -13775,6 +14069,7 @@ const App = {
       case 'replay': Replay.tela(param); break;
       case 'desafios': Aprender.modo = 'desafios'; Aprender.telaLista(); break;
       case 'desafio': Desafios.telaDesafio(param); break;
+      case 'erro': Erros.tela(param); break;   // v65 (C2): seus erros viram exercícios
       case 'stats': Estatisticas.tela(); break;
       case 'amigos': Salas.telaAmigos(); break;
       case 'sala': Salas.telaEspera(param); break;
@@ -13802,7 +14097,7 @@ const App = {
     this.depois();
   },
   /* barra de navegação inferior e animação de entrada da tela */
-  ABAS: { menu: 'menu', aprender: 'aprender', desafios: 'aprender', jogar: 'jogar', config: 'jogar', amigos: 'jogar', ranking: 'jogar', conquistas: 'conquistas', loja: 'loja',
+  ABAS: { menu: 'menu', aprender: 'aprender', desafios: 'aprender', erro: 'aprender', jogar: 'jogar', config: 'jogar', amigos: 'jogar', ranking: 'jogar', conquistas: 'conquistas', loja: 'loja',
     diario: 'jogar', torneio: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
   montarNav() {
     const b = (id, nome, i) => `<button data-ir="${id}">${ic(i)}${nome}</button>`;
@@ -13823,7 +14118,7 @@ const App = {
     const tr = $('#topo-radio'), comRadio = TELAS_RADIO.includes(t);
     if (comRadio && !tr.firstChild) tr.innerHTML = imgIcone('radio') + Radio.ondas();
     tr.classList.toggle('oculto', !comRadio); Radio.atualizar();
-    const el = $('#tela'), anima = !['jogo', 'desafio', 'fase', 'resumo', 'treinador'].includes(t);
+    const el = $('#tela'), anima = !['jogo', 'desafio', 'erro', 'fase', 'resumo', 'treinador'].includes(t);
     el.classList.remove('entra', 'so-fade'); void el.offsetWidth; el.classList.add(anima ? 'entra' : 'so-fade');
   }
 };
