@@ -2531,6 +2531,42 @@ svg.ph-l,svg.ph-l *{fill:currentColor!important;stroke:none!important}
 .linha-menu svg.seta.ph-l{color:var(--txt2)}
 .nv-cartao svg.seta.ph-l,.ms-certo svg.ph-l,.atalho .bolinha.certo svg.ph-l,.mf-x svg.ph-l,.qp-x svg.ph-l{color:#fff}
 .qp-lapis svg.ph-l{color:var(--ouro-tinta)}
+.tr-tela{display:flex;flex-direction:column;gap:10px;width:calc(var(--tab) + 41px);max-width:100%;margin:0 auto}
+.tr-tela:has(.sem-barra){width:calc(var(--tab) + 19px)}
+.tr-cab{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:var(--sup);border:2px solid var(--traco)}
+.tr-cab .l1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-tit);font-size:var(--t3)}
+.tr-cab .l1 small{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:var(--t1);color:var(--txt2);white-space:nowrap}
+.tr-pontos{display:flex;gap:4px}
+.tr-pontos button{flex:1;min-width:6px;height:10px;padding:0;border:0;border-radius:99px;background:var(--c);cursor:pointer}
+.tr-pontos button.agora{outline:2px solid var(--txt);outline-offset:2px}
+.tr-pontos button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.tr-bal{display:flex;gap:10px;align-items:flex-start}
+.tr-foto{width:46px;height:46px;border-radius:14px;flex:none;box-shadow:0 0 0 2px var(--traco)}
+.tr-txt{flex:1;min-width:0;background:var(--sup);border:2px solid var(--traco);border-radius:4px 16px 16px 16px;padding:10px 12px;font-weight:700;font-size:var(--t2);line-height:1.45}
+.tr-txt .sel{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-tit);font-weight:400;font-size:var(--t3);color:var(--c,var(--txt));margin-bottom:2px}
+.tr-txt .sel.ok{color:#4cc2a0}
+.tr-txt .sel b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:8px;background:var(--c,#4cc2a0);color:#1a120c;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:13px;padding:0 4px}
+.tr-txt p{margin:4px 0 0}
+.tr-txt .tr-antes{color:var(--txt2);font-size:var(--t1);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid rgba(127,127,127,.2)}
+.tr-txt .sub2{color:var(--txt2);font-size:var(--t1);margin-top:6px}
+.tr-txt .chips{margin:8px 0 4px}
+.tr-dicas{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:var(--t1);color:var(--txt2)}
+.tr-bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tr-bts .bt{flex:1 1 130px;min-height:44px;font-size:var(--t2);white-space:nowrap}
+.tr-nav{display:flex;gap:8px}
+.tr-nav .bt{flex:1;min-height:48px}
+.tr-nav .bt[disabled]{opacity:.45}
+.tr-pensa{animation:pisca 1.2s infinite}
+.bt-treinador{flex-wrap:wrap;gap:4px 10px;min-height:60px;text-align:left;justify-content:flex-start;padding:10px 14px}
+.bt-treinador img{width:38px;height:38px;border-radius:12px;flex:none}
+.bt-treinador small{flex-basis:100%;padding-left:48px;margin-top:-6px;font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:var(--t1);opacity:.8}
+@media (min-width: 1000px) {
+.tr-tela,.tr-tela:has(.sem-barra){--tab:min(calc(100vh - 150px), calc(100vw - 520px), 720px);width:auto;display:grid;
+grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab" "tab bal" "tab nav";grid-template-rows:auto auto 1fr;gap:12px 20px;align-items:start;justify-content:center}
+.tr-tela:has(.sem-barra){grid-template-columns:calc(var(--tab) + 19px) 380px}
+.tr-cab{grid-area:cab}.tr-tab{grid-area:tab}.tr-bal{grid-area:bal}.tr-nav{grid-area:nav}
+}
+.cx-fim .botoes .fila .bt:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -4976,6 +5012,17 @@ function detectarGarfo(g, sq) {
   if (alvos.length < 2) return null;
   // a peça que dá o garfo não pode ser capturada com lucro
   if (g.turn() === ini && !g.in_check() && ganhoNaCasa(g, sq) > 0) return null;
+  if (g.turn() === ini && g.in_check()) { const caps = g.moves({ verbose: true }).filter(m => m.to === sq); if (caps.length) return null; }
+  return { peca: p.type, alvos: alvos.map(s => ({ sq: s, type: g.get(s).type })) };
+}
+/* v64 (C1): ataque duplo — a peça em sq ataca duas ou mais peças do outro lado que estão sem defesa (peões também)
+   ou que valem mais do que ela. Pega o que o garfo não pega, como a dama atacando um cavalo e um peão soltos */
+function ataqueDuplo(g, sq) {
+  const p = g.get(sq); if (!p) return null;
+  const ini = outraCor(p.color);
+  const alvos = alcance(g, sq).filter(s => { const q = g.get(s); return q && q.color === ini && (q.type === 'k' || VALOR[q.type] > VALOR[p.type] || atacantes(g, s, ini).length === 0); });
+  if (alvos.length < 2) return null;
+  if (g.turn() === ini && !g.in_check() && ganhoNaCasa(g, sq) > 0) return null;          // dá para capturar quem ataca, com lucro
   if (g.turn() === ini && g.in_check()) { const caps = g.moves({ verbose: true }).filter(m => m.to === sq); if (caps.length) return null; }
   return { peca: p.type, alvos: alvos.map(s => ({ sq: s, type: g.get(s).type })) };
 }
@@ -8829,6 +8876,9 @@ function explicarErro(c) {
     const g2 = new Chess(g1.fen()); g2.move(resp.san);
     const gf = detectarGarfo(g2, resp.to);
     if (gf) return R('garfo', `Você permitiu um garfo: depois de ${rTxt}, ${oPeca(gf.peca)} adversári${gen(gf.peca, 'o', 'a')} ataca ${gf.alvos.map(a => suaPeca(a.type)).join(' e ')} ao mesmo tempo.` + fimMelhor);
+    // v64: ataque duplo (por exemplo, a dama atacando um cavalo e um peão soltos)
+    const ad = c.perda >= 10 ? ataqueDuplo(g2, resp.to) : null;
+    if (ad) return R('garfo', `Depois de ${rTxt}, ${oPeca(ad.peca)} adversári${gen(ad.peca, 'o', 'a')} ataca ${ad.alvos.map(a => a.type === 'k' ? 'o seu rei' : `${suaPeca(a.type)} em ${a.sq}`).join(' e ')} ao mesmo tempo: você não consegue salvar tudo e perde material.` + fimMelhor);
   }
   // 5) não capturou uma peça que estava de graça
   if (melhor && melhor.captured) {
@@ -8895,8 +8945,9 @@ const Analise = {
     if (!p.mostrarFim) { Conquistas.retomar([]); App.ir('resumo', r); return; }
     const res = p.vencedor == null ? 'e' : p.vencedor === p.cor ? 'v' : 'd';
     const op = await telaFim({ res, titulo: p.titulo, motivo: p.motivo, prec: r.precisao, cont: r.falhou ? null : r.cont, foto: p.foto, botoes: [
-      { txt: 'Ver análise dos lances', cls: 'pri', val: 'resumo' }, { txt: 'Jogar de novo', val: 'novo' }, { txt: 'Menu', val: 'menu' }] });
-    if (op === 'novo') App.ir('jogo', { modo: 'pc' }); else if (op === 'menu') App.ir('menu'); else App.ir('resumo', r);
+      ...(r.falhou || !p.lances.length ? [{ txt: 'Ver análise dos lances', cls: 'pri', val: 'resumo' }] : [{ txt: 'Rever com o treinador', cls: 'pri', val: 'treinador' }, { txt: 'Análise completa', val: 'resumo' }]),
+      { txt: 'Jogar de novo', val: 'novo' }, { txt: 'Menu', val: 'menu' }] });
+    if (op === 'novo') App.ir('jogo', { modo: 'pc' }); else if (op === 'menu') App.ir('menu'); else if (op === 'treinador') App.ir('treinador', r); else App.ir('resumo', r);
   },
   /* guarda a precisão e os tipos de erro nas estatísticas */
   gravar(p, r) {
@@ -8917,7 +8968,7 @@ const Analise = {
     for (const m of p.lances) { g.move(m.san); fens.push(g.fen()); }
     const lados = p.cor === 'ambos' ? ['w', 'b'] : [p.cor];
     const N = p.lances.length, precisa = new Set();
-    p.lances.forEach((m, i) => { if (lados.includes(m.color)) { precisa.add(i); precisa.add(i + 1); } });
+    p.lances.forEach((m, i) => { if (lados.includes(m.color)) { precisa.add(i); precisa.add(i + 1); if (i + 2 <= N) precisa.add(i + 2); } });   // v64: i+2 = depois da resposta real
     const lista = Array.from(precisa).sort((a, b) => a - b), av = new Array(N + 1).fill(null);
     let feitos = 0;
     const pronto = p.avPronto && p.avPronto.length === N + 1 ? p.avPronto : null;   // análise já feita antes (histórico)
@@ -8940,9 +8991,17 @@ const Analise = {
       if (!lados.includes(m.color)) return;
       const L = ladosR[m.color], s = m.color === 'w' ? 1 : -1;
       const a = av[i], d = av[i + 1];
-      const notaA = a.nota * s, notaD = d.nota * s;
+      const notaA = a.nota * s; let notaD = d.nota * s;
       pior = Math.min(pior, notaA);
-      const mateA = a.mate != null ? a.mate * s : null, mateD = d.mate != null ? d.mate * s : null;
+      const mateA = a.mate != null ? a.mate * s : null; let mateD = d.mate != null ? d.mate * s : null;
+      // v64: a análise rápida às vezes não vê a resposta forte do adversário. Se a resposta que ele DE FATO jogou deixa
+      // você bem pior do que o previsto, ela vale (o valor de um lance nunca é melhor do que a resposta real permite).
+      let respReal = null, pvReal = null;
+      const d2 = av[i + 2], rep = p.lances[i + 1];
+      if (d2 && rep) {
+        const nota2 = d2.nota * s;
+        if (chanceVitoria(notaD) - chanceVitoria(nota2) > 10) { notaD = nota2; mateD = d2.mate != null ? d2.mate * s : null; respReal = uciDe(rep); pvReal = [respReal].concat(d2.pv || []); }
+      }
       const jogouMelhor = !!a.best && uciDe(m) === a.best;
       const perda = jogouMelhor ? 0 : Math.max(0, chanceVitoria(notaA) - chanceVitoria(notaD));
       let cl = perda < 2 ? 'exc' : perda < 5 ? 'bom' : perda < 10 ? 'imp' : perda < 20 ? 'err' : 'gra';
@@ -8957,7 +9016,7 @@ const Analise = {
       L.soma += jogouMelhor ? 100 : limita(103.1668 * Math.exp(-0.04354 * perda) - 3.1669, 0, 100);
       if (cl === 'imp' || cl === 'err' || cl === 'gra') {
         let ex;
-        try { ex = explicarErro({ fenAntes: fens[i], lance: m, melhorUci: a.best, mateAntes: mateA, mateDepois: mateD, notaAntes: notaA, notaDepois: notaD, respUci: d.best, pvDepois: d.pv, perda }); }
+        try { ex = explicarErro({ fenAntes: fens[i], lance: m, melhorUci: a.best, mateAntes: mateA, mateDepois: mateD, notaAntes: notaA, notaDepois: notaD, respUci: respReal || d.best, pvDepois: pvReal || d.pv, perda }); }
         catch (e) { ex = { tag: 'posicional', texto: 'Havia um lance mais forte nesta posição.' }; }
         const gm = new Chess(fens[i]), mm = lanceDeUci(gm, a.best);
         itens.push({ i, num: Math.floor(i / 2) + 1, cor: m.color, san: m.san, de: m.from, para: m.to, classe: cl, melhor: mm ? mm.san : null, melhorUci: a.best,
@@ -9024,7 +9083,8 @@ const Analise = {
       : `<div class="cartao placar">${roda(r.precisao, 'precisão')}
           <div style="flex:1;min-width:200px"><h2>${esc(p.titulo)} <span class="sub" style="font-weight:500">· ${esc(p.motivo)}</span></h2>
           <p class="sub" style="margin-bottom:8px">${sub} · ${Math.ceil(N / 2)} lances</p>${chips(r.cont)}</div></div>`;
-    $('#tela').innerHTML = `<div class="pilha">${placar}
+    const treinar = N && !r.falhou ? `<button class="bt pri cheio bt-treinador" id="r-treinador"><img src="icone-192.png" alt="">Rever com o treinador<small>lance a lance, com "Tentar de novo" nos erros</small></button>` : '';   // v64 (C1)
+    $('#tela').innerHTML = `<div class="pilha">${placar}${treinar}
       ${N >= 2 && !r.falhou ? `<div class="cartao"><h3>Avaliação ao longo da partida · toque para ir ao lance</h3>${this.grafico(r)}<div class="leg-graf"><span>▲ brancas melhor</span><span>pretas melhor ▼</span></div></div>` : ''}
       <div class="jogo">
         <div class="col-tab">
@@ -9099,6 +9159,7 @@ const Analise = {
     $('#r-prox').onclick = () => mostra(idx + 1); $('#r-fim').onclick = () => mostra(N);
     $('#r-rever').onclick = () => { mostra(0); irTopo(); };
     $('#r-pgn').onclick = () => this.copiarPgn(p);
+    if ($('#r-treinador')) $('#r-treinador').onclick = () => App.ir('treinador', r);
     if ($('#r-replay')) $('#r-replay').onclick = () => Replay.abrir(Replay.deAnalise(p), () => App.ir('resumo', r));
     $('#r-nova').onclick = () => App.ir(p.modo === 'pc' ? 'config' : p.modo === 'local' ? 'jogo' : 'amigos', p.modo === 'local' ? { modo: 'local' } : p.modo === 'pc' && (p.treino || (p.registro && p.registro.treino)) ? 'treino' : undefined);
     $('#r-menu').onclick = () => App.ir('menu');
@@ -9224,6 +9285,232 @@ const Historico = {
   /* resumo público: as 20 partidas mais recentes (vão para "historicos/{uid}") */
   publico() {
     return Dados.d.partidas.slice(-20).map(x => { const o = { t: x.t, m: x.modo, c: x.cor, r: x.res }; if (x.nivel != null) o.n = x.nivel; if (x.motivo) o.mo = String(x.motivo).slice(0, 40); if (x.adv) o.a = x.adv; if (x.san) o.s = x.san; if (x.prec != null) o.p = x.prec; return o; });
+  }
+};
+
+/* ==========================================================================
+   C1 (v64): REVISÃO COM O TREINADOR — passa por cada lance seu, explica em
+   português simples (inclusive os bons) e deixa tentar de novo os lances errados.
+   Usa a análise já feita (Analise.analisar); funciona sem internet e sem limite.
+   ========================================================================== */
+const CL_TREINO = {
+  melhor: { s: '★', nome: 'Melhor lance', cls: 'c-exc' }, exc: { s: '!', nome: 'Excelente', cls: 'c-exc' }, bom: { s: '✓', nome: 'Bom lance', cls: 'c-bom' },
+  imp: { s: '?!', nome: 'Imprecisão', cls: 'c-imp' }, err: { s: '?', nome: 'Erro', cls: 'c-err' }, gra: { s: '??', nome: 'Erro grave', cls: 'c-gra' }
+};
+/* tira da explicação de um erro a frase que entrega a resposta (para o jogador tentar achar sozinho) */
+function semResposta(texto, melhor) {
+  if (!melhor) return texto;
+  const frases = texto.split(/(?<=\.)\s+/).map(f => {
+    if (f.indexOf(melhor) < 0) return f;
+    const k = f.indexOf(':');
+    return k > 0 && f.indexOf(melhor) > k ? f.slice(0, k) + '.' : '';
+  }).filter(f => f && !/^Havia um lance mais forte\.?$/.test(f.trim()));
+  return frases.join(' ').trim() || 'Havia um lance mais forte nesta posição.';
+}
+const juntar = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : (l[0] || '');
+
+const Treinador = {
+  r: null, passos: [], k: 0, tab: null, ficha: 0, st: null, viuFim: false,
+  /* ---------- dados de cada passo ---------- */
+  classe(i) {
+    const r = this.r, m = r.p.lances[i], a = r.av[i];
+    let cl = r.classe[i] || 'exc';
+    if ((cl === 'exc' || cl === 'bom') && a && a.best && a.best === uciDe(m)) cl = 'melhor';
+    return cl;
+  },
+  ruim: cl => cl === 'imp' || cl === 'err' || cl === 'gra',
+  notaMinha(i, nota) { return this.r.p.lances[i].color === 'w' ? nota : -nota; },
+  melhorDe(i) { const a = this.r.av[i]; return a && a.best ? lanceDeUci(new Chess(this.r.fens[i]), a.best) : null; },
+  quem(i) { const p = this.r.p; return p.cor === 'ambos' ? 'As ' + corNome(p.lances[i].color) : 'Você'; },
+  adv() { const p = this.r.p; return p.modo === 'pc' ? 'o computador' : 'o adversário'; },
+
+  /* ---------- tela ---------- */
+  tela(r) {
+    this.r = r; this.ficha++; this.viuFim = false;
+    const p = r.p, ambos = p.cor === 'ambos';
+    this.passos = p.lances.map((m, i) => i).filter(i => ambos || p.lances[i].color === p.cor);
+    App.cabecalho('Revisão com o treinador', () => App.ir('resumo', r));
+    const barra = Dados.d.ajustes.barra !== false;
+    $('#tela').innerHTML = `<div class="tr-tela">
+      <div class="tr-cab" id="tr-cab"></div>
+      <div class="moldura-tab tr-tab"><div class="tab-linha${barra ? '' : ' sem-barra'}" id="tab-linha">${barra ? '<div class="barra-av" id="barra"><i></i><span></span></div>' : ''}</div></div>
+      <div class="tr-bal"><img src="icone-192.png" alt="" class="tr-foto"><div class="tr-txt" id="tr-txt" aria-live="polite"></div></div>
+      <div class="tr-nav" id="tr-nav"></div></div>`;
+    this.tab = new Tabuleiro($('#tab-linha'), {
+      alvos: casa => this.alvos(casa),
+      promocao: (de, para) => { const g = new Chess(this.st && this.st.fen || r.fens[0]), q = g.get(de); return !!q && q.type === 'p' && (para[1] === '8' || para[1] === '1'); },
+      mover: (de, para, promo) => this.tentativa(de, para, promo)
+    });
+    this.tab.ativo = false;
+    this.tab.orientar(ambos ? 'w' : p.cor);
+    $('#tr-txt').onclick = e => this.clique(e); $('#tr-nav').onclick = e => this.clique(e);
+    const tecla = e => { if (e.key === 'ArrowLeft') this.ir(this.k - 1); else if (e.key === 'ArrowRight' && !(this.st && this.st.tentando)) this.ir(this.k + 1); };
+    document.addEventListener('keydown', tecla);
+    App.aoSair = () => { this.ficha++; document.removeEventListener('keydown', tecla); };
+    this.ir(0);
+  },
+  pintarCab() {
+    const total = this.passos.length, fim = this.k >= total, ambos = this.r.p.cor === 'ambos';
+    $('#tr-cab').innerHTML = `<div class="l1"><span>${esc(this.r.p.titulo || 'Sua partida')}</span><small>${fim ? 'resumo' : `${ambos ? 'lance' : 'seu lance'} ${this.k + 1} de ${total}`}</small></div>
+      <div class="tr-pontos">${this.passos.map((i, n) => `<button class="${CL_TREINO[this.classe(i)].cls}${n === this.k ? ' agora' : ''}" data-ir="${n}" aria-label="Lance ${Math.floor(i / 2) + 1}: ${CL_TREINO[this.classe(i)].nome}" title="Lance ${Math.floor(i / 2) + 1}: ${CL_TREINO[this.classe(i)].nome}"></button>`).join('')}</div>`;
+    $('#tr-cab').onclick = e => { const b = e.target.closest('[data-ir]'); if (b) this.ir(+b.dataset.ir); };
+  },
+  posicao(fen, ult, setas = []) {
+    const g = new Chess(fen); this.tab.posicionar(mapaDoJogo(g));
+    this.tab.marcar({ ult: ult || [], xq: g.in_check() ? casaDoRei(g, g.turn()) : null, estrelas: [] });
+    this.tab.setas(setas); this.tab.limparSelecao();
+  },
+  barra(idx) { const a = this.r.av[idx]; if (a) pintarBarra($('#barra'), { cp: a.mate != null ? null : a.nota, mate: a.mate }, this.tab.ori); },
+  /* a skill de interface pede foco num controle a cada passo (teclado); no celular sem mouse não foca, para não rolar a tela */
+  nav(html) {
+    $('#tr-nav').innerHTML = html;
+    try { if (matchMedia('(hover: hover)').matches) { const f = $('#tr-txt .bt.pri') || $('#tr-nav .bt.pri') || $('#tr-nav .bt:not([disabled])'); if (f) f.focus({ preventScroll: true }); } } catch (e) { /* ignora */ }
+  },
+  txt(cl, html) { const c = CL_TREINO[cl]; $('#tr-txt').className = 'tr-txt ' + (c ? c.cls : ''); $('#tr-txt').innerHTML = (c ? `<span class="sel"><b>${c.s}</b>${c.nome}</span>` : '') + html; },
+
+  /* vai para o passo n (o último + 1 é o resumo) */
+  ir(n) {
+    const total = this.passos.length;
+    this.k = limita(n, 0, total); this.st = null; this.tab.ativo = false; this.ficha++;
+    this.pintarCab();
+    if (this.k >= total) { this.resumo(); return; }
+    const r = this.r, p = r.p, i = this.passos[this.k], m = p.lances[i], cl = this.classe(i);
+    // o que o adversário jogou antes (quando a revisão é só dos seus lances)
+    let antes = '';
+    if (i > 0 && p.cor !== 'ambos' && p.lances[i - 1].color !== p.cor) {
+      const ma = p.lances[i - 1], d = descreverLance(new Chess(r.fens[i - 1]), ma, 'ele');
+      antes = `<p class="tr-antes">${maiuscula(this.adv())} jogou <b>${sanPt(ma.san)}</b>${d.length ? ': ' + esc(juntar(d.slice(0, 2))) : ''}.</p>`;
+    }
+    const jog = `${this.quem(i)} jogou <b>${sanPt(m.san)}</b>`;
+    const prox = `<button class="bt" data-a="ant"${this.k ? '' : ' disabled'}>‹ Anterior</button>`;
+    if (!this.ruim(cl)) {
+      this.posicao(r.fens[i + 1], [m.from, m.to]); this.barra(i + 1);
+      const d = descreverLance(new Chess(r.fens[i]), m, 'eu'), melhor = this.melhorDe(i);
+      let extra = '';
+      if (cl === 'melhor') extra = 'Era exatamente o lance do computador.';
+      else if (melhor && cl === 'exc') extra = `Quase tão bom quanto o lance do computador (${sanPt(melhor.san)}).`;
+      else if (melhor) extra = `O computador preferia ${sanPt(melhor.san)}, mas a diferença é pequena.`;
+      this.txt(cl, `${antes}<p>${jog}: ${esc(juntar(d.slice(0, 3)))}.</p>${extra ? `<p class="sub2">${extra}</p>` : ''}`);
+      this.nav(prox + `<button class="bt pri" data-a="prox">${this.k + 1 >= total ? 'Ver o resumo' : 'Próximo'} ›</button>`);
+      return;
+    }
+    // lance ruim: mostra a posição de antes, com a seta vermelha do lance jogado
+    const it = r.itens.find(x => x.i === i), melhor = this.melhorDe(i);
+    this.posicao(r.fens[i], [], [{ de: m.from, para: m.to, cor: 'vermelho' }]); this.barra(i);
+    const expl = it ? semResposta(it.texto, melhor ? sanPt(melhor.san) : null) : 'Havia um lance mais forte nesta posição.';
+    this.st = { i, tent: 0 };
+    this.txt(cl, `${antes}<p>${jog}. ${esc(expl)}</p>${melhor ? `<div class="tr-bts"><button class="bt pri" data-a="tentar">Tentar de novo</button><button class="bt" data-a="ver">Ver a melhor</button></div>` : ''}`);
+    this.nav(prox + `<button class="bt" data-a="prox">${this.k + 1 >= total ? 'Ver o resumo' : 'Pular'} ›</button>`);
+  },
+  clique(e) {
+    const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return;
+    const a = b.dataset.a;
+    if (a === 'ant') this.ir(this.k - 1);
+    else if (a === 'prox') this.ir(this.k + 1);
+    else if (a === 'tentar') this.comecarTentativa();
+    else if (a === 'ver') this.mostrarMelhor(false);
+    else if (a === 'seq') this.animarMelhor();
+    else if (a === 'analise') App.ir('resumo', this.r);
+    else if (a === 'nova') { const p = this.r.p; App.ir(p.modo === 'pc' ? 'config' : p.modo === 'local' ? 'jogo' : 'amigos', p.modo === 'local' ? { modo: 'local' } : undefined); }
+    else if (a === 'menu') App.ir('menu');
+  },
+
+  /* ---------- tentar de novo ---------- */
+  comecarTentativa() {
+    const st = this.st; if (!st) return;
+    const i = st.i, r = this.r, cl = this.classe(i);
+    st.tentando = true; st.fen = r.fens[i];
+    this.posicao(st.fen, []); this.barra(i);
+    this.tab.ativo = true;
+    this.txt(cl, `<p><b>Sua vez.</b> Ache um lance melhor do que ${sanPt(r.p.lances[i].san)} nesta posição.${st.tent ? ` <span class="sub2">Tentativa ${st.tent + 1}.</span>` : ''}</p><div class="tr-bts"><button class="bt" data-a="ver">Ver a melhor</button></div>`);
+    this.nav(`<button class="bt" data-a="ant"${this.k ? '' : ' disabled'}>‹ Anterior</button><button class="bt" data-a="prox">Pular ›</button>`);
+  },
+  alvos(casa) {
+    const st = this.st; if (!st || !st.tentando) return null;
+    const g = new Chess(st.fen), q = g.get(casa);
+    if (!q || q.color !== g.turn()) return null;
+    return g.moves({ square: casa, verbose: true }).map(x => x.to);
+  },
+  async tentativa(de, para, promo) {
+    const st = this.st; if (!st || !st.tentando) return;
+    const r = this.r, i = st.i, g = new Chess(st.fen), m = g.move({ from: de, to: para, promotion: promo || 'q' });
+    if (!m) { this.tab.redesenhar(); return; }
+    const ficha = this.ficha, best = r.av[i] && r.av[i].best;
+    this.tab.ativo = false; st.tentando = false; st.tent++;
+    this.tab.posicionar(mapaDoJogo(g)); this.tab.marcar({ ult: [m.from, m.to], estrelas: [] }); Som.lance(m, g);
+    let certo = uciDe(m) === best || g.in_checkmate(), quase = false;
+    // o lance que foi jogado na partida nunca vale como acerto
+    if (!certo && uciDe(m) !== uciDe(r.p.lances[i])) {
+      $('#tr-txt').insertAdjacentHTML('beforeend', '<p class="sub2 tr-pensa">O treinador está conferindo…</p>');
+      const av = await Motor.analisar(g.fen(), { depth: 11, movetime: 400, profSimples: 2 });
+      if (ficha !== this.ficha) return;
+      if (av) {
+        const notaA = this.notaMinha(i, r.av[i].nota), notaD = -notaUnica(av);
+        // aceita se quase não perde nada: em chance de vitória E em pontos (numa posição já perdida, a chance não muda),
+        // e nunca se o lance deixa levar mate
+        const permiteMate = notaD < -9000 && notaA > -9000;
+        if (!permiteMate && chanceVitoria(notaA) - chanceVitoria(notaD) < 5 && notaA - notaD < 120) { certo = true; quase = true; }
+      }
+    }
+    if (certo) {
+      Som.tocar('acerto');
+      const d = descreverLance(new Chess(st.fen), m, 'eu'), melhor = this.melhorDe(i);
+      this.tab.setas([{ de: m.from, para: m.to, cor: 'verde' }]);
+      this.txt(null, `<span class="sel ok"><b>✓</b>Isso!</span><p><b>${sanPt(m.san)}</b> ${esc(juntar(d.slice(0, 3)))}.</p>
+        <p class="sub2">${quase && melhor ? `Também resolve. O lance do computador era ${sanPt(melhor.san)}. ` : ''}Você achou na ${st.tent}ª tentativa.</p>`);
+      $('#tr-txt').className = 'tr-txt c-exc';
+      this.nav(`<button class="bt" data-a="ant"${this.k ? '' : ' disabled'}>‹ Anterior</button><button class="bt pri" data-a="prox">${this.k + 1 >= this.passos.length ? 'Ver o resumo' : 'Próximo'} ›</button>`);
+      st.acertou = true; return;
+    }
+    Som.tocar('erro'); vibrar(40);
+    if (st.tent >= 2) { this.mostrarMelhor(true); return; }
+    // primeira tentativa errada: volta a posição e dá uma dica (a peça certa brilha)
+    const melhor = this.melhorDe(i);
+    await espera(700); if (ficha !== this.ficha) return;
+    st.tentando = true; this.posicao(st.fen, []); this.tab.ativo = true;
+    if (melhor) this.tab.marcar({ estrelas: [melhor.from] });
+    this.txt(this.classe(i), `<p><b>Ainda não.</b> ${sanPt(m.san)} também deixa a sua posição pior.</p><p><b>Dica:</b> o melhor lance é com ${melhor ? `${oPeca(melhor.piece)} de ${melhor.from}` : 'outra peça'}. Tente de novo.</p><div class="tr-bts"><button class="bt" data-a="ver">Ver a melhor</button></div>`);
+  },
+  /* mostra a melhor jogada, com a explicação completa do erro */
+  mostrarMelhor(errou) {
+    const st = this.st; if (!st) return;
+    const r = this.r, i = st.i, m = r.p.lances[i], melhor = this.melhorDe(i), it = r.itens.find(x => x.i === i);
+    st.tentando = false; this.tab.ativo = false; this.ficha++;
+    const setas = [{ de: m.from, para: m.to, cor: 'vermelho' }];
+    if (melhor) setas.push({ de: melhor.from, para: melhor.to, cor: 'verde' });
+    this.posicao(r.fens[i], [], setas); this.barra(i);
+    const d = melhor ? descreverLance(new Chess(r.fens[i]), melhor, 'eu') : [];
+    const temSeq = r.av[i] && r.av[i].pv && r.av[i].pv.length > 1;
+    this.txt(this.classe(i), `${errou ? '<p><b>Não foi dessa vez.</b></p>' : ''}${melhor ? `<p>O melhor era <b>${sanPt(melhor.san)}</b> (seta verde): ${esc(juntar(d.slice(0, 3)))}.</p>` : ''}${it ? `<p class="sub2">${esc(it.texto)}</p>` : ''}
+      ${temSeq ? '<div class="tr-bts"><button class="bt" data-a="seq">Ver a sequência</button></div>' : ''}`);
+    this.nav(`<button class="bt" data-a="ant"${this.k ? '' : ' disabled'}>‹ Anterior</button><button class="bt pri" data-a="prox">${this.k + 1 >= this.passos.length ? 'Ver o resumo' : 'Próximo'} ›</button>`);
+  },
+  async animarMelhor() {
+    const st = this.st; if (!st) return;
+    const r = this.r, i = st.i, pv = (r.av[i] && r.av[i].pv) || [], ficha = ++this.ficha, g = new Chess(r.fens[i]);
+    this.posicao(r.fens[i], []);
+    for (const u of pv.slice(0, 6)) {
+      await espera(800); if (ficha !== this.ficha) return;
+      const m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined }); if (!m) break;
+      this.tab.posicionar(mapaDoJogo(g)); this.tab.marcar({ ult: [m.from, m.to], xq: g.in_check() ? casaDoRei(g, g.turn()) : null });
+      this.tab.setas([{ de: m.from, para: m.to, cor: 'verde' }]); Som.lance(m, g);
+    }
+  },
+
+  /* ---------- resumo do treinador ---------- */
+  resumo() {
+    const r = this.r, p = r.p, N = p.lances.length;
+    this.posicao(r.fens[N], N ? [p.lances[N - 1].from, p.lances[N - 1].to] : []); this.barra(N);
+    const cont = {}; this.passos.forEach(i => { const c = this.classe(i); cont[c] = (cont[c] || 0) + 1; });
+    const decisivo = r.itens.slice().sort((a, b) => b.perda - a.perda)[0];
+    const chips = Object.keys(CL_TREINO).filter(c => cont[c]).map(c => `<span class="chip ${CL_TREINO[c].cls}"><i></i>${CL_TREINO[c].nome}: ${cont[c]}</span>`).join('');
+    const prec = r.precisao != null ? `<p>Sua precisão foi de <b>${Math.round(r.precisao)}%</b>.</p>` : '';
+    $('#tr-txt').className = 'tr-txt';
+    $('#tr-txt').innerHTML = `<span class="sel">Resumo do treinador</span>${prec}<div class="chips">${chips}</div>
+      ${decisivo ? `<p><b>Momento decisivo:</b> lance ${decisivo.num}, ${sanPt(decisivo.san)}. ${esc(decisivo.texto)}</p>` : '<p><b>Nenhum erro nesta partida.</b> Muito bem jogado!</p>'}
+      <p class="sub2"><b>Para a próxima partida:</b></p><ol class="tr-dicas">${r.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`;
+    this.nav(`<button class="bt" data-a="analise">Análise completa</button><button class="bt pri" data-a="nova">${p.modo === 'pc' ? 'Nova partida' : p.modo === 'local' ? 'Jogar de novo' : 'Jogar com amigos'}</button>`);
+    if (!this.viuFim && !p.alheio) { this.viuFim = true; try { Missoes.evento('rever'); } catch (e) { /* sem missões */ } }
   }
 };
 
@@ -13408,7 +13695,7 @@ const Denuncia = {
    APP — navegação entre telas, Início, Jogar, estatísticas e inicialização
    ========================================================================== */
 /* telas sem moedas no topo (o jogador está concentrado) */
-const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'resumo', 'diarioJogar', 'torneioJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'sala'];
+const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'sala'];
 /* v50: telas de partida e de exercício mostram o botão da rádio no topo */
 const TELAS_RADIO = ['jogo', 'fase', 'desafio', 'diarioJogar', 'torneioJogar'];
 /* v50: ícones desenhados dos botões do Início (embutidos pelo build.py; viram endereços blob: uma vez só).
@@ -13478,6 +13765,7 @@ const App = {
       case 'config': Partida.telaConfig(param === 'treino'); break;
       case 'jogo': Partida.iniciar(param || { modo: 'pc' }); break;
       case 'resumo': Analise.telaResumo(param); break;
+      case 'treinador': Treinador.tela(param); break;   // v64 (C1): revisão com o treinador
       case 'historico': Historico.tela(); break;
       case 'aprender': if (param === 'modulos' || param === 'desafios' || param === 'aberturas') { Aprender.modo = param; Aprender.telaLista(); } else Aprender.telaLista(param); break;
       case 'jogar': telaJogar(); break;
@@ -13535,7 +13823,7 @@ const App = {
     const tr = $('#topo-radio'), comRadio = TELAS_RADIO.includes(t);
     if (comRadio && !tr.firstChild) tr.innerHTML = imgIcone('radio') + Radio.ondas();
     tr.classList.toggle('oculto', !comRadio); Radio.atualizar();
-    const el = $('#tela'), anima = !['jogo', 'desafio', 'fase', 'resumo'].includes(t);
+    const el = $('#tela'), anima = !['jogo', 'desafio', 'fase', 'resumo', 'treinador'].includes(t);
     el.classList.remove('entra', 'so-fade'); void el.offsetWidth; el.classList.add(anima ? 'entra' : 'so-fade');
   }
 };
