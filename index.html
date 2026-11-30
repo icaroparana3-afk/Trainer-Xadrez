@@ -2636,6 +2636,27 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 .cr-r .ic,.cr-r svg{width:18px;height:18px}
 .cr-dica{margin:4px 0 14px}
 @media (prefers-reduced-motion:reduce){.cr-placar .cr-tempo.pouco{animation:none}}
+.ab-rev{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ab-rev.devido{border-color:#f5a524;background:linear-gradient(180deg,rgba(245,165,36,.14),transparent 70%),var(--sup)}
+.ab-rev-tx{display:flex;flex-direction:column;gap:3px}
+.ab-rev-tx b{display:flex;align-items:center;gap:8px;font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.15}
+.ab-rev-tx b .ic,.ab-rev-tx b svg{width:22px;height:22px;flex:none}
+.ab-rev-tx b svg.ph-l{color:#4fcf62}
+.ab-rev-tx small{font-size:var(--t1);font-weight:700;color:var(--txt2)}
+.ab-rev .bt{width:100%}
+.abas-apr .ab-q{position:absolute;top:2px;right:2px;margin:0;min-width:20px;height:20px;font-size:13px;padding:0 5px}
+.ab-item.devido{border-color:#f5a524}
+.ab-st{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:900;color:var(--txt2)}
+.ab-st.devido{color:#f5a524}
+.ab-mem{display:inline-flex;gap:2px}
+.ab-mem i{width:7px;height:7px;border-radius:50%;background:var(--aro)}
+.ab-mem i.on{background:#4fcf62}
+.ab-st-tela{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-weight:800}
+.ab-st-tela.devido{color:#f5a524}
+.ab-st-tela .ic{width:18px;height:18px}
+.ab-rev-fim{margin:2px 0 6px;text-align:center;font-weight:700;color:var(--txt2)}
+.ab-rev-fim .ic,.ab-rev-fim>svg{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.cartao.final .ab-rev-fim b{font-family:inherit;font-weight:900;font-size:inherit;color:var(--txt)}
 </style>
 </head>
 <body>
@@ -10043,7 +10064,7 @@ const Aprender = {
   htmlEstrelas(n) { return [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">${ic('estrela', i <= n ? 'cor-ouro' : 'cor-apagada')}</span>`).join(''); },
 
   modSel: null, modo: 'modulos', fxSel: null,
-  abas() { return `<div class="abas-rk abas-apr" role="tablist">${[['modulos', 'Módulos'], ['desafios', 'Desafios'], ['aberturas', 'Aberturas'], ['erros', 'Erros']].map(([id, n]) => { const q = id === 'erros' ? Erros.hoje().length : 0; return `<button role="tab" aria-selected="${this.modo === id}" class="${this.modo === id ? 'on' : ''}" data-modo="${id}"${id === 'erros' ? ` aria-label="Meus erros${q ? ': ' + q + ' para hoje' : ''}"` : ''}>${n}${q ? `<span class="ab-q">${q}</span>` : ''}</button>`; }).join('')}</div>`; },
+  abas() { return `<div class="abas-rk abas-apr" role="tablist">${[['modulos', 'Módulos'], ['desafios', 'Desafios'], ['aberturas', 'Aberturas'], ['erros', 'Erros']].map(([id, n]) => { const q = id === 'erros' ? Erros.hoje().length : id === 'aberturas' ? Aberturas.paraHoje().length : 0; return `<button role="tab" aria-selected="${this.modo === id}" class="${this.modo === id ? 'on' : ''}" data-modo="${id}"${id === 'erros' ? ` aria-label="Meus erros${q ? ': ' + q + ' para hoje' : ''}"` : id === 'aberturas' && q ? ` aria-label="Aberturas: ${q} para revisar hoje"` : ''}>${n}${q ? `<span class="ab-q">${q}</span>` : ''}</button>`; }).join('')}</div>`; },
   /* caminho em zigue-zague (o mesmo desenho para módulos e desafios) */
   geometria(n) {
     const OFF = [0, 64, 0, -64], DY = 106, Y0 = 128, pts = Array.from({ length: n }, (_, k) => ({ x: OFF[k % 4], y: Y0 + k * DY }));
@@ -10404,7 +10425,42 @@ const ABERTURAS = [
     linha: 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5' }
 ];
 
+/* C4 (v67): REVISÃO ESPAÇADA DAS ABERTURAS — toda abertura treinada entra na revisão.
+   Na revisão você joga a linha de memória: sem errar, ela volta mais tarde (1, 3, 7, 14 e 30 dias);
+   errou ou pediu dica, volta amanhã. Guardado em Dados.d.extras.abr (id -> { cx, p, u }):
+   cx = caixa (0 a 5), p = quando volta, u = última mudança (a nuvem fica com o mais novo de cada). */
+const AB_DIAS = [1, 1, 3, 7, 14, 30];        // dias até a próxima revisão, pela caixa
+const AB_MEMORIA = 4;                         // a partir desta caixa a abertura está "na memória"
+
 const Aberturas = {
+  agenda() {
+    const e = Dados.d.extras; if (!e.abr || typeof e.abr !== 'object') e.abr = {};
+    const g = e.abr;
+    // aberturas aprendidas antes da revisão existir entram nela aos poucos: até 3 por dia, a partir de hoje
+    let k = 0; const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    ABERTURAS.forEach(a => { if (this.estrelas(a.id) && !g[a.id]) { g[a.id] = { cx: 0, p: hoje.getTime() + Math.floor(k / 3) * DIA_MS, u: 0 }; k++; } });
+    return g;
+  },
+  rev(id) { return this.agenda()[id] || null; },
+  paraHoje() { const g = this.agenda(), agora = Date.now(); return ABERTURAS.filter(a => g[a.id] && (g[a.id].p || 0) <= agora).sort((x, y) => (g[x.id].p || 0) - (g[y.id].p || 0)); },
+  dias(id) { const r = this.rev(id); return r ? Math.ceil(((r.p || 0) - Date.now()) / DIA_MS) : null; },
+  quando(id) { const d = this.dias(id); return d == null ? '' : d <= 0 ? 'Revisar hoje' : d === 1 ? 'Revisão amanhã' : `Revisão em ${d} dias`; },
+  /* registra um treino da linha. Na data (ou a 1ª vez): sem erro sobe uma caixa; com erro volta ao começo (amanhã).
+     Antes da data: sem erro não muda nada (não dá para adiantar a revisão); com erro volta para amanhã. */
+  registrar(id, erros) {
+    const g = this.agenda(), agora = Date.now(), novo = !g[id], r = g[id] || (g[id] = { cx: 0, p: 0, u: 0 });
+    const devido = novo || (r.p || 0) <= agora, antes = r.cx || 0;
+    if (erros) r.cx = 0; else if (devido) r.cx = novo ? 1 : Math.min(antes + 1, AB_DIAS.length - 1);
+    if (erros || devido) { r.p = agora + AB_DIAS[r.cx] * DIA_MS; r.u = agora; }
+    Dados.salvar();
+    return { novo, devido, subiu: !erros && devido && !novo, cx: r.cx, dias: this.dias(id) };
+  },
+  /* junta dois aparelhos: de cada abertura vale a mudança mais nova */
+  juntar(a, b) {
+    const r = {}; a = a || {}; b = b || {};
+    for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) { const x = a[k], y = b[k]; r[k] = !x ? y : !y ? x : ((+y.u || 0) > (+x.u || 0) ? y : x); }
+    return r;
+  },
   estrelas(id) { const ab = Dados.d.extras.ab; return (ab && +ab[id]) || 0; },
   resumo() { let est = 0, feitas = 0; ABERTURAS.forEach(a => { const e = this.estrelas(a.id); est += e; if (e) feitas++; }); return { est, feitas, max: ABERTURAS.length * 3, total: ABERTURAS.length }; },
   lances(a) { return a.linha.split(' '); },
@@ -10426,18 +10482,29 @@ const Aberturas = {
     const r = this.resumo();
     App.cabecalho('Aprender', 'menu');
     const est = n => `<span class="est-mini">${[1, 2, 3].map(k => ic('estrela', k <= n ? 'cor-ouro' : 'cor-apagada')).join('')}</span>`;
-    const item = a => { const e = this.estrelas(a.id);
-      return `<button class="ab-item${e ? ' feita' : ''}" data-ab="${a.id}"><span class="ab-pc pc${a.cor}">${pecaSvg(a.peca, a.cor)}</span>
-        <span class="ab-tx"><b>${esc(a.nome)}</b><small>${esc(this.textoLinha(a, 6))}…</small></span>${est(e)}</button>`; };
+    const g = this.agenda(), hoje = this.paraHoje();
+    const mem = cx => `<span class="ab-mem" aria-hidden="true">${[1, 2, 3, 4].map(k => `<i class="${k <= cx ? 'on' : ''}"></i>`).join('')}</span>`;
+    const item = a => { const e = this.estrelas(a.id), r = g[a.id], d = this.dias(a.id);
+      const st = r ? `<span class="ab-st${d <= 0 ? ' devido' : ''}">${mem(r.cx)}${(r.cx || 0) >= AB_MEMORIA && d > 0 ? 'Na memória · ' : ''}${this.quando(a.id)}</span>` : '';
+      return `<button class="ab-item${e ? ' feita' : ''}${r && d <= 0 ? ' devido' : ''}" data-ab="${a.id}"><span class="ab-pc pc${a.cor}">${pecaSvg(a.peca, a.cor)}</span>
+        <span class="ab-tx"><b>${esc(a.nome)}</b><small>${esc(this.textoLinha(a, 6))}…</small>${st}</span>${est(e)}</button>`; };
+    const prox = ABERTURAS.filter(a => g[a.id]).sort((x, y) => g[x.id].p - g[y.id].p)[0];
+    const revisao = hoje.length
+      ? `<div class="cartao ab-rev devido"><div class="ab-rev-tx"><b>${ic('relogio', 'cor-ouro')}${hoje.length} abertura${hoje.length > 1 ? 's' : ''} para revisar hoje</b><small>Jogue a linha de memória. Sem errar, ela volta mais tarde; errou, volta amanhã.</small></div>
+          <button class="bt pri cheio" id="ab-revisar">Revisar agora (${hoje.length})</button></div>`
+      : prox ? `<div class="cartao ab-rev"><div class="ab-rev-tx"><b>${phIc('ok')}Nada para revisar hoje</b><small>Próxima revisão: ${esc(prox.nome)}, ${this.dias(prox.id) === 1 ? 'amanhã' : `daqui a ${this.dias(prox.id)} dias`}.</small></div></div>`
+      : `<div class="cartao ab-rev"><div class="ab-rev-tx"><b>${ic('relogio', 'cor-ouro')}Revisão das aberturas</b><small>Treine uma abertura e ela entra na revisão: o jogo pede a linha de novo em 1, 3, 7, 14 e 30 dias, até ficar na memória.</small></div></div>`;
     const grupo = (cor, nome) => `<h3 class="ab-grupo">${ic('escudo', cor === 'w' ? 'cor-branco' : 'cor-marrom')}${nome}</h3><div class="ab-lista">${ABERTURAS.filter(a => a.cor === cor).map(item).join('')}</div>`;
     $('#tela').innerHTML = `<div class="aprender">${Aprender.abas()}
       <section class="cab-mod cab-des"><div class="cm-tx"><span class="cm-etq">Treino de memória</span><h2 class="contorno">Aberturas</h2>
         <span class="barra ouro"><i style="width:${Math.round(r.est / r.max * 100)}%"></i></span></div>
         <div class="num-g">${r.feitas}<small>/${r.total}</small></div></section>
+      ${revisao}
       ${grupo('w', 'Jogando de brancas')}${grupo('b', 'Jogando de pretas')}
     </div>`;
     $('#tela').onclick = e => {
       const m = e.target.closest('[data-modo]'); if (m) { Aprender.modo = m.dataset.modo; Aprender.telaLista(); window.scrollTo(0, 0); return; }
+      if (e.target.closest('#ab-revisar')) { App.ir('abertura', { rev: true }); return; }
       const b = e.target.closest('[data-ab]'); if (b) App.ir('abertura', b.dataset.ab);
     };
     App.aoSair = () => { $('#tela').onclick = null; };
@@ -10445,6 +10512,11 @@ const Aberturas = {
 
   /* ---------- uma abertura: apresentação, treino e resultado ---------- */
   tela(id) {
+    if (id && typeof id === 'object') {                       // revisão do dia: uma abertura atrás da outra
+      const f = this.paraHoje();
+      if (!f.length) { App.ir('aprender', 'aberturas'); return; }
+      this.treinar(f[0].id, { rev: true, feitos: id.feitos || 0 }); return;
+    }
     const pos = ABERTURAS.findIndex(x => x.id === id); if (pos < 0) { App.ir('aprender', 'aberturas'); return; }
     const a = ABERTURAS[pos], e = this.estrelas(id), l = this.lances(a);
     App.cabecalho(a.nome, () => App.ir('aprender', 'aberturas'), a.cor === 'w' ? 'Brancas' : 'Pretas');
@@ -10457,16 +10529,18 @@ const Aberturas = {
         <p class="ab-linha" aria-label="Lances da abertura">${esc(this.textoLinha(a))}</p></div>
       <button class="bt pri grande" id="ab-treinar">Treinar (${meus} lances seus)</button>
       <button class="bt cheio" id="ab-ver">${ic('tocar', 'ic-tx')}Ver os lances</button></div>`;
+    const st = this.rev(id);
+    if (st) $('#ab-treinar').insertAdjacentHTML('beforebegin', `<p class="sub ab-st-tela${this.dias(id) <= 0 ? ' devido' : ''}">${ic('relogio', 'cor-ouro')}${this.quando(id)}${(st.cx || 0) >= AB_MEMORIA ? ' · já está na memória' : ''}</p>`);
     $('#ab-treinar').onclick = () => this.treinar(id);
     $('#ab-ver').onclick = () => Replay.abrir({ s: a.linha, w: a.cor === 'w' ? 'Você' : 'Adversário', b: a.cor === 'b' ? 'Você' : 'Adversário', r: null, mo: a.nome, t: 0, lado: a.cor, abertura: true }, () => App.ir('abertura', id));
   },
-  treinar(id) {
+  treinar(id, o = {}) {
     const pos = ABERTURAS.findIndex(x => x.id === id), a = ABERTURAS[pos], ex = this.exercicio(a);
     let erros = 0, exAtual = null;
-    App.cabecalho(a.nome, () => App.ir('abertura', id), 'Treino');
+    App.cabecalho(a.nome, o.rev ? () => App.ir('aprender', 'aberturas') : () => App.ir('abertura', id), o.rev ? 'Revisão' : 'Treino');
     App.aoSair = () => { if (exAtual) exAtual.destruir(); };
     $('#tela').innerHTML = `<div class="exercicio">
-      <div class="enunciado"><span class="en-num">${ic('livro', 'ic-tx')}</span><div><span>Jogue os lances da ${esc(a.nome)} de memória. ${a.cor === 'b' ? 'Você joga de pretas: as brancas começam.' : 'Você joga de brancas.'}</span><div class="passo-txt" id="passo-txt"></div></div></div>
+      <div class="enunciado"><span class="en-num">${ic('livro', 'ic-tx')}</span><div>${o.rev ? `<span class="en-tags">Revisão · ${this.paraHoje().length} para hoje</span>` : ''}<span>Jogue os lances da ${esc(a.nome)} de memória. ${a.cor === 'b' ? 'Você joga de pretas: as brancas começam.' : 'Você joga de brancas.'}</span><div class="passo-txt" id="passo-txt"></div></div></div>
       <div id="ex-host"></div>
       <div class="retorno info" id="retorno">Toque na peça e depois na casa de destino (ou arraste a peça).</div>
       <div class="fila-ex"><button class="bt" id="b-dica">${ic('lampada', 'cor-teal')}Dica</button><button class="bt pri oculto" id="b-cont">Concluir</button></div>
@@ -10479,7 +10553,7 @@ const Aberturas = {
       resolvido: () => { Som.tocar('acerto'); $('#b-cont').classList.remove('oculto'); $('#b-dica').classList.add('oculto'); }
     });
     $('#b-dica').onclick = () => { if (exAtual.dica()) { erros++; cont(); ret.className = 'retorno info'; ret.textContent = 'Dica: siga a seta azul (conta como um erro).'; } };
-    $('#b-cont').onclick = () => { if (exAtual) { exAtual.destruir(); exAtual = null; } this.fim(id, erros); };
+    $('#b-cont').onclick = () => { if (exAtual) { exAtual.destruir(); exAtual = null; } this.fim(id, erros, o); };
     window.scrollTo(0, 0);
   },
   /* guarda as estrelas e dá o prêmio (só quando melhora) */
@@ -10496,14 +10570,36 @@ const Aberturas = {
     }
     return { est, antes, moedas, xp };
   },
-  fim(id, erros) {
+  fim(id, erros, o = {}) {
     const pos = ABERTURAS.findIndex(x => x.id === id), a = ABERTURAS[pos], prox = ABERTURAS[pos + 1];
+    const rv = this.registrar(id, erros);                     // antes das estrelas: a 1ª vez não conta como revisão
     const r = this.premiar(id, erros), xp = r.xp || 0;       // XP.extra já conta a semana e o nível
+    if (rv.subiu) r.moedas += 5;                              // revisão no dia, sem erro: +5 moedas
+    const resta = o.rev ? this.paraHoje().length : 0, feitos = (o.feitos || 0) + 1;
+    const txRev = erros ? `${ic('relogio', 'cor-ouro')}Com ${erros} erro${erros > 1 ? 's' : ''}, ela volta para a revisão <b>amanhã</b>.`
+      : rv.subiu || rv.novo ? `${ic('relogio', 'cor-ouro')}${rv.cx >= AB_MEMORIA ? 'Na memória! ' : ''}Próxima revisão em <b>${rv.dias} dia${rv.dias > 1 ? 's' : ''}</b>.`
+      : `${ic('relogio', 'cor-ouro')}A revisão continua ${rv.dias === 1 ? 'para amanhã' : `daqui a ${rv.dias} dias`} (treinar antes não adianta a data).`;
     App.cabecalho(a.nome, () => App.ir('aprender', 'aberturas'));
+    if (o.rev) {
+      $('#tela').innerHTML = `<div class="estreito"><div class="cartao final ab-fim">
+        <h2 class="contorno">${erros ? 'Revisão feita' : 'Lembrou tudo!'}</h2><div class="est-g">${Aprender.htmlEstrelas(r.est)}</div>
+        ${r.moedas || xp ? `<p class="ganhos-fim">${r.moedas ? `<span class="ganho-chip">${ic('moeda', 'cor-moeda')}+${r.moedas}</span>` : ''}${xp ? `<span class="ganho-chip"><span class="xp">XP</span>+${xp}</span>` : ''}</p>` : ''}
+        <p class="ab-rev-fim">${txRev}</p>
+        ${resta ? '' : `<p class="sub">Revisão de hoje concluída: ${feitos} abertura${feitos > 1 ? 's' : ''}.</p>`}
+        <div class="pilha">${resta ? `<button class="bt pri cheio" id="ab-rprox">Próxima revisão (${resta})</button>` : ''}
+          <button class="bt cheio${resta ? '' : ' pri'}" id="ab-lista">Voltar às aberturas</button></div></div></div>`;
+      const bq = $('#ab-rprox'); if (bq) bq.onclick = () => App.ir('abertura', { rev: true, feitos });
+      $('#ab-lista').onclick = () => App.ir('aprender', 'aberturas');
+      window.scrollTo(0, 0); Som.tocar('fim');
+      if (r.moedas) Moedas.ganhar(r.moedas, rv.subiu ? 'revisão de abertura' : 'abertura treinada');
+      Conquistas.verificar();
+      return;
+    }
     $('#tela').innerHTML = `<div class="estreito"><div class="cartao final">
       <h2 class="contorno">Abertura concluída!</h2><div class="est-g">${Aprender.htmlEstrelas(r.est)}</div>
       ${r.moedas || xp ? `<p class="ganhos-fim">${r.moedas ? `<span class="ganho-chip">${ic('moeda', 'cor-moeda')}+${r.moedas}</span>` : ''}${xp ? `<span class="ganho-chip"><span class="xp">XP</span>+${xp}</span>` : ''}</p>` : ''}
       <p class="sub" style="margin-bottom:16px">${r.est === 3 ? 'Linha inteira sem errar. Você já sabe essa abertura!' : r.est === 2 ? 'Quase! Treine de novo sem erros nem dicas para ganhar 3 estrelas.' : 'Linha completa. Veja os lances de novo e repita para fixar.'}</p>
+      <p class="ab-rev-fim">${txRev}</p>
       <div class="pilha">${r.est < 3 ? '<button class="bt pri cheio" id="ab-rep">Treinar de novo</button>' : prox ? `<button class="bt pri cheio" id="ab-prox">Próxima: ${esc(prox.nome)}</button>` : ''}
         ${r.est === 3 ? '<button class="bt cheio" id="ab-rep">Treinar de novo</button>' : prox ? `<button class="bt cheio" id="ab-prox">Próxima: ${esc(prox.nome)}</button>` : ''}
         <button class="bt cheio" id="ab-lista">Voltar às aberturas</button></div></div></div>`;
@@ -10511,7 +10607,7 @@ const Aberturas = {
     const bp = $('#ab-prox'); if (bp) bp.onclick = () => App.ir('abertura', prox.id);
     $('#ab-lista').onclick = () => App.ir('aprender', 'aberturas');
     window.scrollTo(0, 0); Som.tocar('fim');
-    if (r.moedas) Moedas.ganhar(r.moedas, r.antes ? 'mais estrelas' : 'abertura treinada');
+    if (r.moedas) Moedas.ganhar(r.moedas, rv.subiu ? 'revisão de abertura' : r.antes ? 'mais estrelas' : 'abertura treinada');
     Conquistas.verificar();
   }
 };
@@ -10912,6 +11008,7 @@ const Nuvem = {
     a.partidas.forEach(p => { if (!vistos.has(p.t)) r.partidas.push(p); });
     r.partidas.sort((x, y) => x.t - y.t); r.partidas = r.partidas.slice(-80);
     if (a.extras.cr || r.extras.cr) r.extras.cr = Corrida.juntar(r.extras.cr, a.extras.cr);   // v66: recordes da corrida (o maior)
+    if (a.extras.abr || r.extras.abr) r.extras.abr = Aberturas.juntar(r.extras.abr, a.extras.abr);   // v67: revisão das aberturas (vale o mais novo de cada)
     r.erros = Erros.juntar(r.erros, a.erros);                           // v65: erros que viraram exercícios (vale o mais novo de cada)
     r.livro = Livro.juntar(r.livro, a.livro);                             // moedas e partidas: soma de todos os aparelhos
     for (const k in a.tags) r.tags[k] = Math.max(r.tags[k] || 0, a.tags[k]);
