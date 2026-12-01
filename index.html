@@ -2663,6 +2663,60 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 @media(max-width:480px){.bc-res.varios .bc-carta{flex-basis:calc((100% - 18px) / 4)}.bc-res.n2 .bc-carta,.bc-res.n3 .bc-carta{flex-basis:calc((100% - 12px) / 3)}}
 .bc.sem-bau .bc-res{margin-top:-40px}   
 #modal .cx.cx-fim .botoes{background:var(--bg)}
+.cr-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#f5a524;color:#3d2400;font-family:var(--f-txt,inherit);font-weight:900;font-size:13px;vertical-align:3px}
+.cr-rk-cab{margin-top:18px}
+.cr-rk-abas{margin:6px 0 10px}
+.cr-rk-fim{display:block;margin:2px 0 4px;text-align:center;font-weight:700;color:var(--txt2)}
+.cr-rk-fim .ic{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.cartao.final .cr-rk-fim b{font-family:inherit;font-weight:900;font-size:inherit;color:var(--txt)}
+.cr-rk-fim.ok{color:var(--txt)}
+.op-nivel .tx small{font-size:13px;font-weight:800;color:var(--txt2);line-height:1.2}
+.fala-rival{position:absolute;right:8px;top:50%;width:min(60%,320px);z-index:6;padding:6px 10px;border-radius:12px;background:var(--sup);border:2px solid var(--aro);box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:13px;font-weight:700;color:var(--txt);line-height:1.25;opacity:0;transform:translateY(-50%) scale(.94);transform-origin:0 50%;pointer-events:none;transition:opacity .2s,transform .2s;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fala-rival::before{content:"";position:absolute;left:-7px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--sup);border-left:2px solid var(--aro);border-bottom:2px solid var(--aro);transform:rotate(45deg)}
+.jogador:has(.relogio:not(.oculto)) .fala-rival{right:92px;width:min(48%,260px)}
+.fala-rival.on{opacity:1;transform:translateY(-50%)}
+.fala-rival b{color:var(--ouro)}
+@media (prefers-reduced-motion:reduce){.fala-rival{transition:none}}
+.fim-fala{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.22);text-align:left}
+.fim-fala-bot{width:44px;height:44px;flex:none}.fim-fala-bot svg{width:100%;height:100%}
+.fim-fala p{margin:0;font-size:var(--t1);font-weight:700;color:var(--txt2);line-height:1.3}
+.cx-fim .fim-fala b{font-family:inherit;font-size:inherit;font-weight:900;color:var(--ouro)}
+.camp-atalho{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:12px}
+.camp-bots{display:flex;flex:none}.camp-bots span{width:38px;height:38px;margin-right:-10px}.camp-bots span:last-child{margin-right:0}.camp-bots svg{width:100%;height:100%}
+.camp-atalho .tx{flex:1;min-width:0;display:flex;flex-direction:column}.camp-atalho .tx b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3)}
+.camp-atalho .etq{flex:none}
+.cab-mod.cab-camp{background:radial-gradient(120% 100% at 90% 0%,#9fd3ff 0,transparent 55%),linear-gradient(160deg,#45adff,#1f74c9);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.cab-camp .sub2{color:#e6f3ff;font-weight:800;font-size:var(--t1);line-height:1.35}
+.chefe-card{display:flex;flex-direction:column;gap:10px;margin-top:12px;border-color:#ffc83a;background:linear-gradient(180deg,rgba(255,200,58,.14),transparent 70%),var(--sup)}
+.chefe-card.feito{border-color:var(--aro)}
+.chefe-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chefe-etq{background:#3d2400;color:#ffc83a}.chefe-etq .ic{width:16px;height:16px}
+.chefe-corpo{display:flex;align-items:center;gap:12px}
+.chefe-bot{width:64px;height:64px;flex:none;display:inline-block}.chefe-bot svg{width:100%;height:100%}
+.chefe-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.chefe-tx b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.15}
+.chefe-tx small{font-size:var(--t1);font-weight:700;color:var(--txt2)}.chefe-tx small b{font-family:inherit;font-size:inherit;font-weight:900;color:var(--txt)}
+.chefe-tx .premio{display:flex;align-items:center;gap:4px;font-weight:900;font-size:var(--t1)}.chefe-tx .premio .ic{width:16px;height:16px}
+.pm-pop .chefe-bot{width:84px;height:84px;margin:0 auto 6px;display:block}
+.camp-lista{display:flex;flex-direction:column;gap:10px}
+.camp-it{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--sup);border:1.5px solid var(--aro)}
+.camp-it.atual{border-color:#ffc83a;box-shadow:0 0 0 2px rgba(255,200,58,.25)}
+.camp-it.trancado{opacity:.7}
+.camp-it.vencido{background:var(--sup2)}
+.camp-bot{position:relative;width:56px;height:56px;flex:none}.camp-bot svg{width:100%;height:100%}
+.camp-it.trancado .camp-bot>svg{filter:grayscale(1) brightness(.6)}
+.camp-cad{position:absolute;inset:0;display:grid;place-items:center}.camp-cad .ic{width:24px;height:24px}
+.camp-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.camp-tx b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.1}
+.camp-tx b small{font-family:var(--f-txt,inherit);font-weight:800;font-size:13px;color:var(--txt2)}
+.camp-niv{font-weight:900;font-size:12px;color:#fff;padding:1px 8px;border-radius:999px;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.camp-estilo{font-size:13px;font-weight:700;color:var(--txt2)}
+.camp-tx i{font-size:13px;font-weight:700;color:var(--txt2)}
+.camp-it>.bt{flex:none}
+.camp-ok{display:flex;flex-direction:column;align-items:center;flex:none;font-weight:900;color:var(--ok)}.camp-ok .ic{width:22px;height:22px}.camp-ok small{font-size:12px}
+.camp-trava{flex:none;max-width:84px;text-align:right;font-size:13px}
+.camp-fim{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-weight:700}.camp-fim .ic{width:24px;height:24px}
+@media (max-width:560px){.camp-it{flex-wrap:wrap;row-gap:8px}.camp-tx{flex:1 1 calc(100% - 70px)}.camp-it>.bt,.camp-ok,.camp-trava{margin-left:68px}.camp-ok{flex-direction:row;gap:4px}.camp-trava{max-width:none;text-align:left}}
 </style>
 </head>
 <body>
@@ -8353,6 +8407,8 @@ function registrarPartida(op) {
   if (op.san && op.san.length) reg.san = op.san.join(' ');     // lances da partida: permitem rever e analisar depois (histórico)
   if (op.adv) reg.adv = String(op.adv).slice(0, 20);
   if (op.treino) reg.treino = 1;
+  if (op.rival != null && op.rival !== op.nivel) reg.rival = op.rival;      // v70: o chefe da semana pode ser outro rival
+  if (op.chefe) reg.chefe = op.chefe;
   d.partidas.push(reg); if (d.partidas.length > 80) d.partidas = d.partidas.slice(-80);
   let moedas = 0;
   const valeu = op.plies >= 10;                              // partidas muito curtas não dão moedas
@@ -8408,6 +8464,7 @@ function telaFim(o) {
     m.innerHTML = `<div class="cx cx-fim res-${o.res}" role="dialog" aria-modal="true" aria-labelledby="fim-tit">${conf ? `<div class="confetes" aria-hidden="true">${conf}</div>` : ''}
       <div class="trofeu-fim ${o.res}">${o.res === 'v' ? `<svg class="raios" viewBox="0 0 152 152" aria-hidden="true">${raios}</svg>` : ''}<span>${icFim}</span></div>
       <div class="anima-entra" style="animation-delay:.45s"><h2 id="fim-tit">${esc(o.titulo)}</h2><p class="motivo">${esc(maiuscula(o.motivo))}.</p></div>
+      ${o.fala && o.fala.txt ? `<div class="fim-fala anima-entra" style="animation-delay:.55s"><span class="fim-fala-bot">${o.fala.bot}</span><p><b>${esc(o.fala.nome)}:</b> “${esc(o.fala.txt)}”</p></div>` : ''}
       ${nums.length ? `<div class="fim-nums anima-entra${nums.length > 3 ? ' n4' : ''}" style="animation-delay:.6s">${nums.join('')}</div>` : ''}
       ${classes ? `<div class="fim-classes anima-entra" style="animation-delay:.72s">${classes.map(x => `<div class="${x[2]}"><b>${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>` : ''}
       ${niveis.slice(-1).map(k => `<div class="fim-conq fim-nv" style="animation-delay:.9s;--nv:${XP.titulo(k).cor}"><span class="cq-ic">${XP.selo(k, 38)}</span><span><small>Subiu de nível!</small><b>Nível ${k} · ${XP.titulo(k).nome}</b></span><em>+${niveis.reduce((t, n) => t + XP.moedasNivel(n), 0)}</em></div>`).join('')}
@@ -8433,7 +8490,7 @@ function telaFim(o) {
 
 const Partida = {
   modo: 'pc', g: null, cor: 'w', nivel: 1, relogio: 0, tempos: null, tab: null, fim: true, ficha: 0, pensando: false,
-  av: { cp: 20, mate: null }, timer: null, ultTick: 0, dicas: 0, textoFim: '', sala: null, treino: false,
+  av: { cp: 20, mate: null }, timer: null, ultTick: 0, dicas: 0, textoFim: '', sala: null, treino: false, rival: null, chefe: null,
 
   /* ---------- tela de configuração (contra o computador) ---------- */
   telaConfig(treino) {
@@ -8446,7 +8503,7 @@ const Partida = {
       <div class="secao"><h2>Adversário</h2><span class="sub">${c.nivel + 1} de ${NIVEIS.length}</span></div>
       <div class="lista-niveis" id="op-nivel">
         ${NIVEIS.map((n, i) => `<button class="op op-nivel${i === c.nivel ? ' on' : ''}" data-v="${i}"><span class="num bot-num">${botNivel(i)}</span>
-          <span class="tx"><b>${n.nome}</b></span><span class="ganho">${ic('moeda', 'cor-moeda')}+${n.moedas}</span></button>`).join('')}</div>
+          <span class="tx"><b>${RIVAIS[i].nome}</b><small>${n.nome} · ${RIVAIS[i].apelido}</small></span><span class="ganho">${ic('moeda', 'cor-moeda')}+${n.moedas}</span></button>`).join('')}</div>
       <div class="secao"><h2>Suas peças</h2></div>
       <div class="opcoes c3" id="op-cor">
         <button class="op${c.cor === 'w' ? ' on' : ''}" data-v="w">Brancas</button>
@@ -8482,6 +8539,10 @@ const Partida = {
     this.g = new Chess(); this.dicas = 0; this.sala = null;
     this.fim = false; this.pensando = false; this.ficha++; this.av = { cp: 20, mate: null }; this.textoFim = '';
     this.treino = this.modo === 'pc' && !!(op.retomar ? op.retomar.treino : op.treino);
+    // v70 (D1): o rival (o chefe da semana pode ser outro rival que não o do nível)
+    this.rival = this.modo === 'pc' ? ((op.retomar ? op.retomar.rival : op.rival) ?? null) : null;
+    this.chefe = this.modo === 'pc' && !this.treino ? ((op.retomar ? op.retomar.chefe : op.chefe) || null) : null;
+    Rivais.ultFala = null;
     if (this.modo === 'pc') {
       const r = op.retomar;
       if (r) { this.cor = r.cor; this.nivel = r.nivel; this.relogio = r.relogio; this.tempos = Object.assign({}, r.tempos); this.dicas = r.dicas || 0; r.lances.forEach(s => this.g.move(s)); }
@@ -8497,12 +8558,12 @@ const Partida = {
       this.tempos = { w: this.relogio, b: this.relogio };
       (op.sala.lances || []).forEach(s => this.g.move(s));
     }
-    const titulo = this.modo === 'pc' ? (this.treino ? 'Treino · ' : 'Partida · ') + NIVEIS[this.nivel].nome : this.modo === 'local' ? 'Partida com amigo' : 'Online · sala ' + op.sala.codigo;
+    const titulo = this.modo === 'pc' ? (this.chefe ? 'Chefe · ' : this.treino ? 'Treino · ' : 'Partida · ') + Rivais.daPartida(this).nome : this.modo === 'local' ? 'Partida com amigo' : 'Online · sala ' + op.sala.codigo;
     App.cabecalho(titulo, () => this.sair(), this.relogio ? Math.round(this.relogio / 60) + ' min' : '');
     const btn = (id, ic, txt) => `<button class="bt" id="${id}" aria-label="${txt}">${ICONES[ic]}${txt}</button>`;
     // partida normal contra o computador não tem dica; a dica fica no modo treino
     const controles = this.modo === 'pc'
-      ? btn('b-desfazer', 'desfazer', 'Desfazer') + (this.treino ? btn('b-dica', 'dica', 'Dica') : '') + btn('b-virar', 'virar', 'Virar') + btn('b-desistir', 'desistir', 'Desistir') + btn('b-nova', 'nova', 'Nova')
+      ? (this.chefe ? '' : btn('b-desfazer', 'desfazer', 'Desfazer')) + (this.treino ? btn('b-dica', 'dica', 'Dica') : '') + btn('b-virar', 'virar', 'Virar') + btn('b-desistir', 'desistir', 'Desistir') + btn('b-nova', 'nova', 'Nova')
       : this.modo === 'local'
         ? btn('b-desfazer', 'desfazer', 'Desfazer') + btn('b-virar', 'virar', 'Virar') + btn('b-empate', 'empate', 'Empate') + btn('b-desistir', 'desistir', 'Desistir') + btn('b-nova', 'nova', 'Nova')
         : btn('b-voltar', 'desfazer', 'Voltar') + btn('b-virar', 'virar', 'Virar') + btn('b-empate', 'empate', 'Empate') + btn('b-desistir', 'desistir', 'Desistir') + btn('b-sair', 'sair', 'Sair');
@@ -8515,7 +8576,7 @@ const Partida = {
         ${this.modo === 'online' ? Chat.painel() : ''}
         <div class="status-cx"><div class="status" id="status"></div><div class="sub" id="motor-rot"></div></div>
         <div class="lances lances-partida" id="lances" aria-label="Lances da partida"></div>
-        <div class="controles${this.treino || this.modo !== 'pc' ? '' : ' c4'}">${controles}</div>
+        <div class="controles${this.treino || this.modo !== 'pc' ? '' : this.chefe ? ' c3' : ' c4'}">${controles}</div>
       </div></div>`;
     $('#tab-linha').classList.toggle('sem-barra', !comBarra);
     this.tab = new Tabuleiro($('#tab-linha'), {
@@ -8542,6 +8603,7 @@ const Partida = {
     if (this.relogio) { this.ultTick = performance.now(); this.timer = setInterval(() => this.tique(), 200); }
     if (this.modo === 'pc') {
       if (this.g.turn() !== this.cor) this.lanceComputador(); else this.pedirAvaliacao();
+      if (!this.g.history().length) setTimeout(() => { if (!this.fim && this.modo === 'pc' && this.g.history().length <= 2) Rivais.falar(Rivais.fala(this.rival ?? this.nivel, 'inicio', this.chefe)); }, 450);
     }
   },
   encerrar() {
@@ -8553,7 +8615,7 @@ const Partida = {
   salvarAndamento() {
     if (this.modo !== 'pc' || this.fim) return;
     if (!this.g.history().length) { Dados.gravarPartida(null); return; }
-    Dados.gravarPartida({ cor: this.cor, nivel: this.nivel, relogio: this.relogio, tempos: this.tempos, lances: this.g.history(), dicas: this.dicas, treino: this.treino, t: Date.now() });
+    Dados.gravarPartida({ cor: this.cor, nivel: this.nivel, relogio: this.relogio, tempos: this.tempos, lances: this.g.history(), dicas: this.dicas, treino: this.treino, rival: this.rival, chefe: this.chefe, t: Date.now() });
   },
   /* virar o tabuleiro. No online, com o tabuleiro virado as jogadas ficam travadas
      (assim um toque sem querer no tabuleiro de cabeça para baixo não vira um lance) */
@@ -8575,7 +8637,7 @@ const Partida = {
   nomes() {
     const p = Dados.d.perfil, eu = { foto: htmlAvatar(p.avatar, p.moldura, 30), nome: esc(nomeJogador()) + ' <small>' + corNome(this.cor) + '</small>' };
     eu.foto = htmlAvatar(p.avatar, p.moldura, 42);
-    if (this.modo === 'pc') return { [this.cor]: eu, [outraCor(this.cor)]: { foto: fotoPc(this.nivel), nome: 'Computador <small>' + NIVEIS[this.nivel].nome + '</small>' + (this.pensando ? '<span class="pensando"><i></i><i></i><i></i></span>' : '') } };
+    if (this.modo === 'pc') return { [this.cor]: eu, [outraCor(this.cor)]: { foto: fotoPc(this.nivel), nome: esc(Rivais.daPartida(this).nome) + ' <small>' + (this.chefe ? 'Chefe · ' : '') + NIVEIS[this.nivel].nome + '</small>' + (this.pensando ? '<span class="pensando"><i></i><i></i><i></i></span>' : '') } };
     if (this.modo === 'local') return { w: { foto: htmlAvatar('wk', '', 42), nome: 'Brancas' }, b: { foto: htmlAvatar('bk', '', 42), nome: 'Pretas' } };
     const s = this.sala || {}, j = c => { const x = c === 'w' ? s.brancas : s.pretas; return x ? { foto: htmlAvatar(x.avatar, x.moldura, 42), nome: esc(x.nome) + ' <small>' + corNome(c) + (c === this.cor ? ' · você' : '') + '</small>' } : { foto: `<span class="foto-pc" style="background:var(--sup2)">${ic('relogio', 'cor-cinza')}</span>`, nome: 'Aguardando… <small>' + corNome(c) + '</small>' }; };
     return { w: j('w'), b: j('b') };
@@ -8675,6 +8737,7 @@ const Partida = {
       return;
     }
     this.pintar();
+    Rivais.reagir(m);
   },
   async lanceComputador() {
     const ficha = this.ficha, g = this.g, n = NIVEIS[this.nivel], t0 = performance.now();
@@ -8682,14 +8745,18 @@ const Partida = {
     const legais = g.moves({ verbose: true });
     let uci = null;
     const ply = g.history().length;
+    // v70 (D1): o rival joga as aberturas do repertório dele enquanto a partida segue uma das linhas
+    const rv = this.rival ?? this.nivel;
+    if (ply < 18) { const s = Rivais.livro(rv, g.history()); const mm = s && g.move(s); if (mm) { g.undo(); uci = uciDe(mm); } }
     // pequena variação na abertura, para as partidas não serem sempre iguais
-    if (ply === 0) uci = uciDe(lanceDeSan(g, sorteia(['e4', 'e4', 'd4', 'd4', 'c4', 'Nf3'])));
+    if (uci) { /* já veio do repertório */ }
+    else if (ply === 0) uci = uciDe(lanceDeSan(g, sorteia(['e4', 'e4', 'd4', 'd4', 'c4', 'Nf3'])));
     else if (ply === 1) {
       const p = g.history()[0];
       const opc = p === 'e4' ? ['e5', 'e5', 'c5', 'e6', 'c6'] : p === 'd4' ? ['d5', 'd5', 'Nf6', 'Nf6'] : null;
       if (opc) uci = uciDe(lanceDeSan(g, sorteia(opc)));
     }
-    if (!uci && legais.length > 1 && Math.random() < n.erro) uci = uciDe(sorteia(legais));   // níveis fracos erram de propósito
+    if (!uci && legais.length > 1 && Math.random() < n.erro) uci = uciDe(Rivais.erro(rv, g, legais));   // níveis fracos erram de propósito (no estilo do rival)
     if (!uci) {
       const r = await Motor.analisar(g.fen(), { skill: n.skill, depth: n.depth, movetime: n.tempo, profSimples: n.ps });
       if (ficha !== this.ficha || this.fim) return;
@@ -8819,7 +8886,7 @@ const Partida = {
     // v62 (B8): um som para cada resultado (no jogo com amigo no mesmo aparelho, quem ganhou comemora)
     Som.tocar(vencedor == null ? 'empate' : this.modo === 'local' || vencedor === this.cor ? 'vitoria' : 'derrota'); vibrar(80);
     fecharDica();
-    const base = { lances, cor: this.cor, nivel: this.nivel, vencedor, motivo, titulo, modo: this.modo, treino: this.treino, foto: Conquistas.foto() };
+    const base = { lances, cor: this.cor, nivel: this.nivel, rival: this.rival, chefe: this.chefe, vencedor, motivo, titulo, modo: this.modo, treino: this.treino, foto: Conquistas.foto() };
     Conquistas.pausa = true;                       // os avisos de conquista aparecem juntos na tela de fim
     // fim no tabuleiro (mate, afogamento...): espera a animação aparecer antes de abrir a tela de fim
     const espera = efeitosLigados() && /xeque-mate|afogamento|insuficiente|repetição|50 lances/.test(motivo) ? 1500 : 0;
@@ -8827,7 +8894,7 @@ const Partida = {
     if (this.modo === 'pc') {
       base.mostrarFim = true;
       Dados.gravarPartida(null);
-      base.registro = registrarPartida({ modo: 'pc', nivel: this.nivel, cor: this.cor, vencedor, motivo, plies: lances.length, relogio: this.relogio, dicas: this.dicas, treino: this.treino, san: lances.map(m => m.san) });
+      base.registro = registrarPartida({ modo: 'pc', nivel: this.nivel, rival: this.rival, chefe: this.chefe, cor: this.cor, vencedor, motivo, plies: lances.length, relogio: this.relogio, dicas: this.dicas, treino: this.treino, san: lances.map(m => m.san) });
       ui(() => Analise.iniciar(base));
     } else if (this.modo === 'local') {
       base.cor = 'ambos';
@@ -9045,7 +9112,8 @@ const Analise = {
     fecharModal();
     if (!p.mostrarFim) { Conquistas.retomar([]); App.ir('resumo', r); return; }
     const res = p.vencedor == null ? 'e' : p.vencedor === p.cor ? 'v' : 'd';
-    const op = await telaFim({ res, titulo: p.titulo, motivo: p.motivo, prec: r.precisao, cont: r.falhou ? null : r.cont, foto: p.foto, botoes: [
+    await Rivais.premiarChefe(p, res);                       // v70 (D1): prêmio do chefe da semana
+    const op = await telaFim({ res, titulo: p.titulo, motivo: p.motivo, prec: r.precisao, cont: r.falhou ? null : r.cont, foto: p.foto, fala: Rivais.falaFim(p, res), botoes: [
       ...(r.falhou || !p.lances.length ? [{ txt: 'Ver análise dos lances', cls: 'pri', val: 'resumo' }] : [{ txt: 'Rever com o treinador', cls: 'pri', val: 'treinador' }, { txt: 'Análise completa', val: 'resumo' }]),
       { txt: 'Jogar de novo', val: 'novo' }, { txt: 'Menu', val: 'menu' }] });
     if (op === 'novo') App.ir('jogo', { modo: 'pc' }); else if (op === 'menu') App.ir('menu'); else if (op === 'treinador') App.ir('treinador', r); else App.ir('resumo', r);
@@ -10635,7 +10703,7 @@ const Replay = {
     const p = Dados.d.perfil, eu = dono ? (dono.nome || 'Jogador') : nomeJogador();
     const fotoEu = dono ? '' : htmlAvatar(p.avatar, p.moldura, 42);
     let adv = 'Adversário', fotoAdv = '';
-    if (reg.modo === 'pc') { const nv = NIVEIS[reg.nivel] || NIVEIS[0]; adv = 'Computador (' + nv.nome + ')'; fotoAdv = fotoPc(reg.nivel || 0); }
+    if (reg.modo === 'pc') { const nv = NIVEIS[reg.nivel] || NIVEIS[0]; adv = Rivais.daPartida(reg).nome + ' (' + nv.nome + ')'; fotoAdv = fotoPc(reg.nivel || 0); }
     else if (reg.modo === 'online') adv = reg.adv || 'Amigo';
     const local = reg.modo === 'local';
     const w = local ? 'Brancas' : reg.cor === 'w' ? eu : adv, b = local ? 'Pretas' : reg.cor === 'b' ? eu : adv;
@@ -11013,7 +11081,8 @@ const Nuvem = {
     const vistos = new Set(r.partidas.map(p => p.t));
     a.partidas.forEach(p => { if (!vistos.has(p.t)) r.partidas.push(p); });
     r.partidas.sort((x, y) => x.t - y.t); r.partidas = r.partidas.slice(-80);
-    if (a.extras.cr || r.extras.cr) r.extras.cr = Corrida.juntar(r.extras.cr, a.extras.cr);   // v66: recordes da corrida (o maior)
+    if (a.extras.cr || r.extras.cr) r.extras.cr = Corrida.juntar(r.extras.cr, a.extras.cr);
+    if (a.extras.chefe || r.extras.chefe) r.extras.chefe = Rivais.juntarChefe(r.extras.chefe, a.extras.chefe);   // v70: chefe da semana vencido   // v66: recordes da corrida (o maior)
     if (a.extras.abr || r.extras.abr) r.extras.abr = Aberturas.juntar(r.extras.abr, a.extras.abr);   // v67: revisão das aberturas (vale o mais novo de cada)
     r.erros = Erros.juntar(r.erros, a.erros);                           // v65: erros que viraram exercícios (vale o mais novo de cada)
     r.livro = Livro.juntar(r.livro, a.livro);                             // moedas e partidas: soma de todos os aparelhos
@@ -13209,6 +13278,9 @@ const Torneio = {
    O relógio para enquanto a resposta aparece e na troca de desafio.
    Guardado em Dados.d.extras.cr = { r3, rs, n, dia, nd } (recordes, corridas,
    e quantas corridas de hoje já deram moedas). Junta com a nuvem pelo maior.
+   v69: ranking do dia e da semana (só o modo 3 minutos). Com o servidor ligado e a conta
+   entrada, o servidor sorteia a ordem, confere cada lance e mede o tempo; só ele grava em
+   corridaDia/{dia}/r/{uid} e corridaSem/{semana}/r/{uid} (o melhor resultado de cada um).
    ========================================================================== */
 const CORRIDA_SEG = 180, CORRIDA_VIDAS = 3, CORRIDA_MOEDA_MAX = 30, CORRIDA_RECORDE = 25, CORRIDA_PAGAS_DIA = 3;
 const CORRIDA_MODOS = {
@@ -13252,21 +13324,48 @@ const Corrida = {
       <div class="cr-modos">${Object.keys(CORRIDA_MODOS).map(m => { const o = CORRIDA_MODOS[m], r = this.recorde(m); return `
         <button class="cr-modo" data-modo="${m}" aria-label="${o.nome}. Recorde: ${r}. Começar">
           <span class="cr-ic">${ic(o.ic, 'cor-branco')}</span>
-          <span class="cr-tx"><b>${o.nome}</b><small>${o.desc}</small></span>
+          <span class="cr-tx"><b>${o.nome}${m === '3' ? ' <span class="cr-chip">Ranking</span>' : ''}</b><small>${o.desc}</small></span>
           <span class="cr-rec"><small>Recorde</small><b>${r}</b></span></button>`; }).join('')}</div>
       <p class="sub cr-nota">${pagas < CORRIDA_PAGAS_DIA
         ? `Cada acerto vale 1 moeda (até ${CORRIDA_MOEDA_MAX} por corrida) e um recorde novo vale +${CORRIDA_RECORDE}. As ${CORRIDA_PAGAS_DIA} primeiras corridas do dia dão moedas: ${pagas ? `faltam ${CORRIDA_PAGAS_DIA - pagas}` : 'nenhuma usada ainda'}.`
         : `Você já fez as ${CORRIDA_PAGAS_DIA} corridas do dia que dão moedas. Pode continuar treinando e batendo recordes (o recorde novo ainda vale +${CORRIDA_RECORDE}).`}
-        ${c.n ? ` · ${c.n} corrida${c.n > 1 ? 's' : ''} no total.` : ''}</p></div>`;
-    $('#tela').onclick = e => { const b = e.target.closest('[data-modo]'); if (b) App.ir('corridaJogar', b.dataset.modo); };
+        ${c.n ? ` · ${c.n} corrida${c.n > 1 ? 's' : ''} no total.` : ''}</p>
+      <div class="secao cr-rk-cab"><h2>Ranking · 3 minutos</h2><span class="sub" id="cr-rk-n"></span></div>
+      <div class="abas-rk cr-rk-abas" role="tablist">${[['dia', 'Hoje'], ['sem', 'Semana']].map(([k, t]) => `<button role="tab" data-rk="${k}" aria-selected="${this.aba === k}" class="${this.aba === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div id="cr-rk" class="jg-lista"><p class="sub">Carregando…</p></div></div>`;
+    $('#tela').onclick = e => {
+      const b = e.target.closest('[data-modo]'); if (b) { App.ir('corridaJogar', b.dataset.modo); return; }
+      const a = e.target.closest('[data-rk]'); if (a) { this.aba = a.dataset.rk; $$('[data-rk]').forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-selected', x === a); }); this.pintarRanking(); return; }
+      const j = e.target.closest('[data-jogador]'); if (j) { Social.voltar = 'corrida'; App.ir('jogador', j.dataset.jogador); }
+    };
     App.aoSair = () => { $('#tela').onclick = null; };
+    this.pintarRanking();
+  },
+  aba: 'dia',
+  col(aba) { return Nuvem.db.collection(aba === 'sem' ? `corridaSem/${semanaTxt()}/r` : `corridaDia/${dataTxt()}/r`); },
+  async ranking(aba) { const s = await this.col(aba).orderBy('pts', 'desc').limit(50).get(); return s.docs.map(x => Object.assign({ uid: x.id }, x.data())); },
+  async pintarRanking() {
+    const el = $('#cr-rk'), aba = this.aba; if (!el) return;
+    const n = $('#cr-rk-n'); if (n) n.textContent = '';
+    if (!Servidor.configurado()) { el.innerHTML = '<p class="sub">O ranking da corrida precisa do servidor do jogo.</p>'; return; }
+    if (!Nuvem.usuario || !Nuvem.db) { el.innerHTML = '<p class="sub">Entre na sua conta para disputar o ranking da corrida de 3 minutos.</p>'; return; }
+    let l;
+    try { l = await this.ranking(aba); }
+    catch (e) { const x = $('#cr-rk'); if (x && this.aba === aba) x.innerHTML = `<p class="sub">${e && e.code === 'permission-denied' ? 'O ranking da corrida ainda não foi ativado (falta atualizar as regras do Firebase).' : 'Não consegui carregar o ranking. Confira a internet.'}</p>`; return; }
+    if (App.atual !== 'corrida' || this.aba !== aba || !$('#cr-rk')) return;
+    $('#cr-rk-n').textContent = l.length ? l.length + (l.length === 50 ? '+' : '') + ' jogador' + (l.length > 1 ? 'es' : '') : '';
+    $('#cr-rk').innerHTML = l.length ? l.map((x, i) => linhaCorrida(x, i)).join('')
+      : `<p class="sub">Ninguém correu ${aba === 'sem' ? 'nesta semana' : 'hoje'} ainda. Seja o primeiro!</p>`;
   },
 
   /* ---------- a corrida ---------- */
-  jogar(modo) {
+  async jogar(modo) {
     modo = modo === 's' ? 's' : '3';
-    const comRelogio = modo === '3', fila = this.ordem(), res = [], SEG = this.seg || CORRIDA_SEG;   // seg: os testes encurtam o relógio
-    let i = -1, erros = 0, exe = null, fim = false, gasto = 0, desde = Date.now(), pausado = true, troca = null;
+    const comRelogio = modo === '3', res = [], SEG = this.seg || CORRIDA_SEG;   // seg: os testes encurtam o relógio
+    let fila = this.ordem(), i = -1, erros = 0, exe = null, fim = false, gasto = 0, desde = Date.now(), pausado = true, troca = null;
+    // v69: com o servidor, cada lance vai para ele (na ordem) e a contagem dele é a que vale para o ranking
+    let srv = null, filaSrv = Promise.resolve(), srvFalhou = false, srvEstado = null;
+    const mandar = (rota, corpo) => { if (!srv || srvFalhou) return; filaSrv = filaSrv.then(() => srvFalhou ? null : Servidor.pedir(rota, corpo).then(r => { srvEstado = r.estado; }, () => { srvFalhou = true; })); };
     App.cabecalho('Corrida · ' + CORRIDA_MODOS[modo].nome, 'corrida');
     $('#tela').innerHTML = `<div class="exercicio corrida-jogo">
       <div class="prova-placar cr-placar"><span class="cr-tempo" id="cr-tempo">${ic(comRelogio ? 'relogio' : 'fogo', 'cor-branco')}<b>${comRelogio ? tempoRel(SEG) : 'Sem relógio'}</b></span>
@@ -13274,7 +13373,7 @@ const Corrida = {
         <span class="cr-vidas" id="cr-vidas" aria-label="Erros: 0 de ${CORRIDA_VIDAS}">${'<i></i>'.repeat(CORRIDA_VIDAS)}</span></div>
       <div class="enunciado"><span class="en-num" id="cr-lado" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#pc-k"/></svg></span><div><span class="en-tags" id="cr-tags"></span><span id="cr-en"></span></div></div>
       <div id="ex-host"></div>
-      <div class="retorno info" id="retorno">Valendo!</div>
+      <div class="retorno info" id="retorno">${comRelogio && Servidor.ativo() ? 'Preparando a corrida…' : 'Valendo!'}</div>
       <div class="fila-ex"><button class="bt" id="cr-parar">${ic('bandeira', 'cor-verm')}Encerrar</button></div></div>`;
     const ret = $('#retorno');
     const seg = () => gasto + (pausado ? 0 : (Date.now() - desde) / 1000);
@@ -13304,6 +13403,7 @@ const Corrida = {
         ? { t: 'seq', fen: p.fen, line: p.line, ok: '', err: '' }
         : { t: 'mate', n: p.k === 'm1' ? 1 : 2, fen: p.fen, sol: p.line, ok: '', err: '' };
       exe = criarExercicio(ex, $('#ex-host'), {
+        tentativa: uci => { if (!fim) mandar('/corrida/lance', { uci }); },
         msg: (tipo, txt) => { if (txt && tipo === 'info' && !errou) { ret.className = 'retorno info'; ret.textContent = txt; } },
         erro: () => {
           if (errou || fim) return; errou = true; erros++; pausar();
@@ -13325,26 +13425,55 @@ const Corrida = {
       });
       seguir();
     };
-    const acabar = motivo => {
+    const acabar = async motivo => {
       if (fim) return; fim = true; pausar();
       clearInterval(relogio); if (troca) clearTimeout(troca);
       if (exe) { exe.destruir(); exe = null; }
-      this.resultado(modo, res, motivo);
+      if (modalAberto()) fecharModal();
+      let info = null;
+      if (comRelogio && Servidor.configurado()) {
+        if (srv && !srvFalhou) {
+          ret.className = 'retorno info'; ret.textContent = 'Conferindo com o servidor…';
+          mandar('/corrida/fim', {});
+          await Promise.race([filaSrv, espera(8000)]);
+          info = !srvFalhou && srvEstado && srvEstado.fim ? { ok: true, est: srvEstado } : { ok: false, motivo: 'rede' };
+        } else info = { ok: false, motivo: !Nuvem.usuario ? 'conta' : 'rede' };
+        if (App.atual !== 'corridaJogar') return;
+      }
+      this.resultado(modo, res, motivo, info);
     };
     $('#cr-parar').onclick = async () => {
       if (fim) return;
-      const p0 = pausado; pausar();
+      const p0 = pausado; if (!comRelogio) pausar();      // no modo 3 minutos o relógio não para (o servidor também não para)
       const ok = await modal('Encerrar a corrida?', 'Os acertos até aqui contam para o recorde.', [{ txt: 'Continuar', val: false }, { txt: 'Encerrar', cls: 'perigo', val: true }]);
       if (fim) return;
       if (ok) acabar('parou'); else if (!p0) seguir();
     };
     // sair no meio (voltar, outra aba): a corrida não conta
     App.aoSair = () => { if (!fim) { fim = true; clearInterval(relogio); if (troca) clearTimeout(troca); if (exe) exe.destruir(); } };
+    if (comRelogio && Servidor.ativo()) {
+      // o servidor sorteia a ordem dos desafios; sem resposta em 8 s a corrida vale só no aparelho
+      const r = await Promise.race([Servidor.pedir('/corrida/inicio', { perfil: Servidor.perfil() }).catch(() => null), espera(8000).then(() => null)]);
+      if (fim) return;
+      const ordem = r && Array.isArray(r.ordem) ? r.ordem.map(id => PUZZLES.find(p => p.id === id)).filter(Boolean) : [];
+      if (ordem.length) { fila = ordem; srv = true; } else { srvFalhou = true; srv = true; }
+    }
     proximo();
   },
 
+  /* o que a corrida de 3 minutos valeu no ranking */
+  textoRanking(info) {
+    if (!info.ok) return info.motivo === 'conta' ? `${ic('ranking', 'cor-cinza')}Entre na sua conta para a corrida contar no ranking.` : `${ic('ranking', 'cor-cinza')}Sem conexão com o servidor: esta corrida não entra no ranking.`;
+    const e = info.est, n = e.acertos;
+    if (!e.valida) return `${ic('ranking', 'cor-cinza')}O servidor não aceitou esta corrida no ranking.`;
+    return `${ic('ranking', 'cor-ouro')}Ranking: <b>${n} acerto${n === 1 ? '' : 's'}</b> conferido${n === 1 ? '' : 's'} pelo servidor.`;
+  },
+  async posicao() {
+    try { const l = await this.ranking('dia'), k = l.findIndex(x => Nuvem.usuario && x.uid === Nuvem.usuario.uid); return k >= 0 ? k + 1 : 0; } catch (e) { return 0; }
+  },
+
   /* ---------- fim: placar, recorde, moedas e os desafios da corrida ---------- */
-  resultado(modo, res, motivo) {
+  resultado(modo, res, motivo, info) {
     const c = this.d(), n = res.filter(x => x.ok).length, chave = modo === 's' ? 'rs' : 'r3', antes = c[chave];
     const recorde = n > antes;
     if (recorde) c[chave] = n;
@@ -13363,18 +13492,218 @@ const Corrida = {
       <div class="cr-placar-g"><b>${n}</b><small>acerto${n === 1 ? '' : 's'}</small></div>
       ${recorde && n ? `<p class="cr-novo">${ic('trofeu', 'cor-ouro')}<b>Recorde novo!</b>${antes ? ` <span class="sub">antes: ${antes}</span>` : ''}</p>` : `<p class="sub">Seu recorde no modo ${CORRIDA_MODOS[modo].nome}: <b>${c[chave]}</b></p>`}
       ${moedas ? `<p class="ganhos-fim"><span class="ganho-chip">${ic('moeda', 'cor-moeda')}+${moedas}</span></p>` : ''}
+      ${info ? `<p class="cr-rk-fim${info.ok && info.est.valida ? ' ok' : ''}" id="cr-rk-fim">${this.textoRanking(info)}</p>` : ''}
       ${res.length ? `<div class="cr-res" aria-label="Desafios da corrida">${res.map((x, k) => `<button class="cr-r ${x.ok ? 'ok' : 'err'}" data-pz="${x.id}" title="Abrir o desafio ${x.id}" aria-label="Desafio ${k + 1}: ${x.ok ? 'acertou' : 'errou'}. Abrir">${ic(x.ok ? 'ok' : 'fechar', 'cor-branco')}</button>`).join('')}</div>
         <p class="sub cr-dica">${erradas.length ? 'Toque num desafio vermelho para tentar com calma, com dica e explicação.' : 'Toque num desafio para ver de novo.'}</p>` : ''}
       <div class="pilha"><button class="bt pri cheio" id="cr-de-novo">Jogar de novo</button><button class="bt cheio" id="cr-voltar">Voltar</button></div></div></div>`;
     $('#cr-de-novo').onclick = () => App.ir('corridaJogar', modo);
     $('#cr-voltar').onclick = () => App.ir('corrida');
+    if (info && info.ok && info.est.valida && info.est.acertos) this.posicao().then(pos => { const el = $('#cr-rk-fim'); if (el && pos) el.innerHTML = this.textoRanking(info) + ` Você está em <b>${pos}º lugar</b> hoje.`; });
     $('#tela').onclick = e => { const b = e.target.closest('[data-pz]'); if (b) App.ir('desafio', +b.dataset.pz); };
     App.aoSair = () => { $('#tela').onclick = null; };
     window.scrollTo(0, 0);
     Conquistas.verificar();
   }
 };
+/* linha do ranking da corrida (o mesmo desenho do ranking do desafio do dia) */
+function linhaCorrida(x, i) {
+  const eu = Nuvem.usuario && x.uid === Nuvem.usuario.uid, n = x.pts || 0;
+  return `<div class="jg-it rk-it${eu ? ' eu' : ''}${i < 3 ? ' top' + (i + 1) : ''}" data-jogador="${esc(x.uid)}" role="button" tabindex="0"><span class="rk-pos">${i + 1}</span>
+    <span class="rk-av">${htmlAvatar(x.a || 'wn', Premios.moldDe({ uid: x.uid, moldura: x.mo }), 38)}${XP.selo(x.nv || 1, 18)}</span>
+    <span class="rk-tx"><b>${esc(x.n || 'Jogador')}${eu ? ' <em>você</em>' : ''}</b><small>${x.erros != null ? `${x.erros} erro${x.erros === 1 ? '' : 's'}` : 'corrida de 3 minutos'}</small></span><span class="rk-val">${n}<small>acerto${n === 1 ? '' : 's'}</small></span></div>`;
+}
 function tempoRel(s) { s = Math.ceil(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+/* ==========================================================================
+   D1 (v70): RIVAIS DO CLUBE — cada nível do computador é um personagem
+   (o robô do nível, escolhido pelo dono, com nome, jeito de jogar e falas).
+   - jeito de jogar: repertório de aberturas próprio e, nos níveis que erram
+     de propósito, erros "com estilo" (a Bia sai com a dama, o Seu Jorge troca peças)
+   - falas: no começo, ao dar xeque, ao capturar, ao perder peça e no fim
+   - Campanha do Clube: trilha com os 6 rivais (vencido = venceu aquele nível)
+   - Chefe da semana: um rival joga um nível acima do seu melhor e dá um
+     prêmio especial na primeira vitória da semana (Dados.d.extras.chefe)
+   ========================================================================== */
+const RIVAIS = [
+  { id: 'tonho', nome: 'Tonho', apelido: 'o Distraído', cidade: 'Campina Grande (PB)', estilo: 'Mexe as peças sem pensar muito',
+    livro: ['e4 e5 Nf3 Nc6', 'Nc3 d5 e4', 'h3 e5 e4', 'e4 a6 d4', 'd4 h6 e4', 'a3 e5 e4'],
+    falas: { inicio: ['Opa! Já é a minha vez? Bora!', 'Eu jogo rapidinho, tá? Não reparo nas peças.'],
+      xeque: ['Xeque! Acho que é xeque... é sim!', 'Olha só, dei xeque sem querer!'],
+      captura: ['Peguei! Nem vi que tava ali.', 'Essa veio de brinde!'],
+      perde: ['Opa! Essa peça era minha?', 'Ih, esqueci dela ali...'],
+      vence: ['Ganhei? Nem eu acredito!', 'Sorte de principiante, vai.'],
+      perdeu: ['Ah, me distraí de novo. Bela partida!', 'Na próxima eu presto atenção, prometo.'],
+      empate: ['Empate! Tá bom demais pra mim.'] } },
+  { id: 'bia', nome: 'Bia', apelido: 'a Curiosa', cidade: 'Salvador (BA)', estilo: 'Adora sair cedo com a dama',
+    livro: ['e4 e5 Qh5 Nc6 Bc4', 'e4 e5 Qf3 Nc6 Bc4', 'e4 d5 exd5 Qxd5 Nc3 Qa5', 'd4 d5 Qd3 Nf6', 'e4 c5 Qh5'],
+    falas: { inicio: ['E se eu levar a dama pra passear?', 'Oi! Vamos ver o que a minha dama apronta hoje.'],
+      xeque: ['Xeque! A dama não perdoa!', 'Achei um xeque, achei!'],
+      captura: ['Hum, essa peça ficou dando sopa!', 'A dama voltou com presente!'],
+      perde: ['Ué! Não vi esse lance.', 'Tá, essa eu aprendi.'],
+      vence: ['Ganhei! Viu como a dama resolve?', 'Que partida divertida! E eu ganhei!'],
+      perdeu: ['Parabéns! Acho que tirei a dama cedo demais...', 'Você jogou bem! Me ensina depois?'],
+      empate: ['Empatamos! Gostei.'] },
+    prefere: 'q' },
+  { id: 'jorge', nome: 'Seu Jorge', apelido: 'o Retranqueiro', cidade: 'Porto Alegre (RS)', estilo: 'Defende tudo e troca as peças',
+    livro: ['d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3', 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7', 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5', 'Nf3 d5 d4 Nf6 Bf4'],
+    falas: { inicio: ['Devagar com o andor, que o santo é de barro.', 'Bah, vamos com calma. Primeiro a defesa.'],
+      xeque: ['Xeque, tchê. Sem pressa.', 'Um xequezinho, só pra organizar.'],
+      captura: ['Troca justa, nada mais.', 'Tirei essa do caminho.'],
+      perde: ['Bah! Essa eu não segurei.', 'Hmm, furou a retranca.'],
+      vence: ['Defesa ganha campeonato, guri.', 'Devagar e sempre. Ganhei.'],
+      perdeu: ['Bah, tu furou a minha retranca. Parabéns!', 'Bem jogado. Amanhã eu reforço a defesa.'],
+      empate: ['Empate é resultado, tchê.', 'Um empate bem defendido. Gostei.'] },
+    prefere: 'troca' },
+  { id: 'rafa', nome: 'Rafa', apelido: 'o Atacante', cidade: 'Rio de Janeiro (RJ)', estilo: 'Vai pra cima do seu rei',
+    livro: ['e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O', 'e4 e5 f4 exf4 Nf3 g5', 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6', 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5'],
+    falas: { inicio: ['Seu rei tá muito tranquilo aí...', 'Hoje é ataque do primeiro ao último lance!'],
+      xeque: ['Xeque! Corre, rei, corre!', 'Xeque! Tô chegando!'],
+      captura: ['Abri caminho pro ataque!', 'Essa caiu! Agora vem o rei.'],
+      perde: ['Pô, sacrifício que não deu certo.', 'Tudo bem, o ataque continua!'],
+      vence: ['Ataque é a melhor defesa!', 'Falei que ia pra cima!'],
+      perdeu: ['Pô, você segurou o meu ataque. Respeito!', 'Boa defesa! Revanche já!'],
+      empate: ['Empate? Ataquei, mas você aguentou.'] },
+    prefere: 'ataque' },
+  { id: 'lurdes', nome: 'Dona Lurdes', apelido: 'a Professora', cidade: 'Belo Horizonte (MG)', estilo: 'Joga certinho e explica tudo',
+    livro: ['d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3', 'c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O', 'e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7', 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5', 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7'],
+    falas: { inicio: ['Primeiro o centro, depois o resto, meu bem.', 'Vamos lá. Desenvolva as peças antes de atacar, viu?'],
+      xeque: ['Xeque, querido. Olhe sempre para o seu rei.', 'Xeque! Viu a diagonal aberta?'],
+      captura: ['Peça sem defesa é peça perdida, uai.', 'Essa ficou sozinha. Lição anotada?'],
+      perde: ['Muito bem! Achou o lance.', 'Isso! Agora sim você está pensando.'],
+      vence: ['Boa aula hoje. Reveja os seus erros, tá?', 'Ganhei, mas você está aprendendo rápido.'],
+      perdeu: ['Parabéns! Nota dez, meu bem.', 'Aluno superando a professora. Que orgulho!'],
+      empate: ['Empate merecido. Bom trabalho.'] } },
+  { id: 'ary', nome: 'Mestre Ary', apelido: 'o Campeão do Clube', cidade: 'São Paulo (SP)', estilo: 'Não perdoa nenhum erro',
+    livro: ['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6', 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5', 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3', 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5'],
+    falas: { inicio: ['Quarenta anos de clube. Mostre o que aprendeu.', 'Sente-se. Cada lance conta.'],
+      xeque: ['Xeque.', 'Xeque. Pense bem na resposta.'],
+      captura: ['Um erro custa caro neste tabuleiro.', 'Obrigado pelo presente.'],
+      perde: ['Hum. Lance forte.', 'Interessante. Você estudou.'],
+      vence: ['Boa tentativa. Volte quando estiver pronto.', 'O tabuleiro não mente.'],
+      perdeu: ['Você venceu o campeão do clube. Merece o meu respeito.', 'Partida de mestre. Parabéns!'],
+      empate: ['Um empate contra mim já é uma conquista.'] } }
+];
+const CHEFE_FALAS = { inicio: ['Esta semana eu sou o chefe do clube. Treinei muito!', 'Chefe da semana na área. Preparado?'] };
+const CHEFE_GEMAS = 15;
+
+const Rivais = {
+  de(n) { return RIVAIS[Math.max(0, Math.min(5, n | 0))]; },
+  /* quem é o adversário de uma partida contra o computador (o chefe pode ser outro rival que não o do nível) */
+  daPartida(o) { return this.de(o && o.rival != null ? o.rival : o ? o.nivel : 0); },
+  nomeCurto(o) { return this.daPartida(o).nome; },
+  /* próximo lance do repertório do rival, se a partida ainda está dentro de uma das linhas dele */
+  livro(n, hist) {
+    const r = this.de(n), ok = [];
+    for (const l of r.livro) { const s = l.split(' '); if (s.length > hist.length && hist.every((x, i) => x === s[i])) ok.push(s[hist.length]); }
+    return ok.length ? sorteia(ok) : null;
+  },
+  /* lance "errado de propósito" (níveis fracos), no estilo do rival */
+  erro(n, g, legais) {
+    const r = this.de(n), val = t => VALOR[t] || 0;
+    let pref = [];
+    if (r.prefere === 'q') pref = legais.filter(m => m.piece === 'q');
+    else if (r.prefere === 'troca') pref = legais.filter(m => m.captured && val(m.captured) === val(m.piece)).concat(legais.filter(m => m.piece === 'p' && !m.captured));
+    else if (r.prefere === 'ataque') pref = legais.filter(m => /[+#]/.test(m.san) || m.captured);
+    return pref.length && Math.random() < 0.7 ? sorteia(pref) : sorteia(legais);
+  },
+  fala(n, tipo, chefe) {
+    const l = (chefe && CHEFE_FALAS[tipo]) || this.de(n).falas[tipo] || [];
+    return l.length ? sorteia(l) : '';
+  },
+
+  /* ---------- balão de fala na partida ---------- */
+  falar(txt) {
+    if (!txt || typeof Partida === 'undefined' || Partida.modo !== 'pc') return;
+    const corBot = outraCor(Partida.cor), linha = outraCor(Partida.tab.ori) === corBot ? $('#j-cima') : $('#j-baixo');
+    if (!linha) return;
+    let b = $('.fala-rival', linha);
+    if (!b) { b = document.createElement('div'); b.className = 'fala-rival'; b.setAttribute('role', 'status'); b.onclick = () => b.classList.remove('on'); linha.appendChild(b); }
+    b.classList.toggle('baixo', linha.id === 'j-baixo');
+    b.innerHTML = `<b>${esc(this.daPartida(Partida).nome)}:</b> ${esc(txt)}`;
+    b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+    clearTimeout(this.tFala); this.tFala = setTimeout(() => b.classList.remove('on'), 3600);
+    this.ultFala = Partida.g.history().length;
+  },
+  /* reage a um lance da partida (do computador ou seu) */
+  reagir(m) {
+    if (Partida.modo !== 'pc' || Partida.fim || !m) return;
+    const n = Partida.rival != null ? Partida.rival : Partida.nivel, ply = Partida.g.history().length, corBot = outraCor(Partida.cor);
+    if (this.ultFala != null && ply - this.ultFala < 3) return;          // não fala toda hora
+    const grande = m.captured && (VALOR[m.captured] || 0) >= 3;
+    let tipo = null;
+    if (m.color === corBot) { if (/\+/.test(m.san) && Math.random() < 0.5) tipo = 'xeque'; else if (grande && Math.random() < 0.7) tipo = 'captura'; }
+    else if (grande && Math.random() < 0.6) tipo = 'perde';
+    if (tipo) this.falar(this.fala(n, tipo));
+  },
+  /* fala do fim, mostrada na tela de fim de partida */
+  falaFim(p, res) {
+    if (!p || p.modo !== 'pc') return null;
+    const r = this.daPartida(p), n = p.rival != null ? p.rival : p.nivel;
+    return { bot: botNivel(p.nivel), nome: r.nome, txt: this.fala(n, res === 'v' ? 'perdeu' : res === 'd' ? 'vence' : 'empate') };
+  },
+
+  /* ---------- campanha ---------- */
+  vencidos() { const pn = (Livro.meu().pn || []); return NIVEIS.map((_, i) => ((pn[i] || {}).v || 0) > 0); },
+  melhor() { const v = this.vencidos(); return v.lastIndexOf(true); },
+  liberado(i) { return i === 0 || this.vencidos()[i - 1] || Dev.tudo; },
+  desafiar(i, chefe) {
+    const c = Dados.d.cfg; c.nivel = chefe ? chefe.nivel : i; Dados.salvar();
+    Dados.gravarPartida(null);
+    App.ir('jogo', { modo: 'pc', rival: chefe ? chefe.rival : i, chefe: chefe ? chefe.sem : null });
+  },
+
+  /* ---------- chefe da semana ---------- */
+  chefe() {
+    const sem = semanaTxt(), nivel = Math.max(1, Math.min(5, this.melhor() + 1));
+    return { sem, nivel, rival: hashTxt('chefe' + sem) % RIVAIS.length, fim: Torneio.fim() };
+  },
+  chefeVencido(sem = semanaTxt()) { const x = Dados.d.extras.chefe; return !!(x && x.sem === sem && x.v); },
+  /* junta dois aparelhos: vale a semana mais recente; na mesma semana, quem venceu */
+  juntarChefe(a, b) { a = a || {}; b = b || {}; if ((a.sem || '') !== (b.sem || '')) return (a.sem || '') > (b.sem || '') ? a : b; return { sem: a.sem, v: a.v || b.v ? 1 : 0 }; },
+  /* prêmio do chefe: na primeira vitória da semana (contada pela partida terminada, não por treino) */
+  async premiarChefe(p, res) {
+    if (!p || !p.chefe || p.treino || res !== 'v' || p.chefe !== semanaTxt() || this.chefeVencido() || (p.lances || []).length < 10) return false;
+    Dados.d.extras.chefe = { sem: p.chefe, v: 1 };
+    const l = Livro.meu(); l.gg = (l.gg || 0) + CHEFE_GEMAS; Livro.recalcular(); Dados.salvar(); App.atualizarTopo(true);
+    const bau = p.nivel >= 4 ? 'real' : 'prata';
+    await modal('Você venceu o chefe da semana!', `<div class="pm-pop"><span class="chefe-bot">${botNivel(p.nivel)}</span><p>${esc(this.daPartida(p).nome)} era o chefe desta semana. O prêmio é um <b>baú ${bau === 'real' ? 'real' : 'de prata'}</b> e <b>${CHEFE_GEMAS} diamantes</b>!</p></div>`, [{ txt: 'Abrir o baú', cls: 'pri', val: 1 }], true);
+    await Loja.abrirBau(bau, 1, false, [{ tipo: 'gemas', n: CHEFE_GEMAS, rar: 'raro' }]);
+    return true;
+  },
+
+  /* ---------- tela da campanha ---------- */
+  tela() {
+    const v = this.vencidos(), feitos = v.filter(Boolean).length, ch = this.chefe(), cr = this.de(ch.rival), chV = this.chefeVencido();
+    App.cabecalho('Campanha do Clube', 'jogar');
+    const proximo = v.findIndex(x => !x);
+    $('#tela').innerHTML = `<div class="estreito campanha">
+      <section class="cab-mod cab-camp"><div class="cm-tx"><span class="cm-etq">Rivais do Clube</span><h2 class="contorno">Campanha</h2>
+        <span class="sub2">Vença os 6 rivais do clube, do Tonho ao Mestre Ary. Cada um tem o seu jeito de jogar.</span>
+        <span class="barra ouro"><i style="width:${Math.round(feitos / 6 * 100)}%"></i></span></div><div class="num-g">${feitos}<small>/6</small></div></section>
+      <section class="cartao chefe-card${chV ? ' feito' : ''}">
+        <div class="chefe-topo"><span class="etq chefe-etq">${ic('coroa', 'cor-ouro')}Chefe da semana</span><span class="sub">acaba em ${tempoCurto(ch.fim - Date.now())}</span></div>
+        <div class="chefe-corpo"><span class="chefe-bot">${botNivel(ch.nivel)}</span>
+          <div class="chefe-tx"><b>${esc(cr.nome)}, ${esc(cr.apelido)}</b><small>Esta semana joga no nível <b>${NIVEIS[ch.nivel].nome}</b></small>
+            <span class="premio">${chV ? `${ic('ok', 'cor-verde')}Vencido nesta semana!` : `Prêmio: baú ${ch.nivel >= 4 ? 'real' : 'de prata'} + ${ic('gema', 'cor-gema')}${CHEFE_GEMAS}`}</span></div></div>
+        <button class="bt ${chV ? '' : 'pri '}cheio" id="cp-chefe">${chV ? 'Jogar de novo (sem prêmio)' : 'Desafiar o chefe'}</button></section>
+      <div class="secao"><h2>Os rivais</h2></div>
+      <div class="camp-lista">${RIVAIS.map((r, i) => { const ok = v[i], lib = this.liberado(i), atual = i === proximo;
+        return `<div class="camp-it${ok ? ' vencido' : ''}${atual ? ' atual' : ''}${lib ? '' : ' trancado'}">
+          <span class="camp-bot">${botNivel(i)}${lib ? '' : `<span class="camp-cad">${ic('cadeado', 'cor-cinza')}</span>`}</span>
+          <div class="camp-tx"><b>${esc(r.nome)} <small>${esc(r.apelido)}</small></b><span class="camp-niv" style="background:${COR_NIVEL[i]}">${NIVEIS[i].nome}</span>
+            <span class="camp-estilo">${esc(r.estilo)} · ${esc(r.cidade)}</span><i>“${esc(r.falas.inicio[0])}”</i></div>
+          ${ok ? `<span class="camp-ok">${ic('ok', 'cor-verde')}<small>Vencido</small></span><button class="bt peq" data-rival="${i}">Revanche</button>`
+            : lib ? `<button class="bt pri peq" data-rival="${i}">Desafiar</button>` : `<span class="camp-trava sub">Vença ${esc(RIVAIS[i - 1].nome)}</span>`}
+        </div>`; }).join('')}</div>
+      ${feitos === 6 ? `<p class="camp-fim">${ic('trofeu', 'cor-ouro')}<b>Campanha completa!</b> Você venceu todos os rivais do clube.</p>` : ''}</div>`;
+    $('#tela').onclick = e => {
+      if (modalAberto()) return;
+      if (e.target.closest('#cp-chefe')) { this.desafiar(0, ch); return; }
+      const b = e.target.closest('[data-rival]'); if (b) this.desafiar(+b.dataset.rival);
+    };
+    App.aoSair = () => { $('#tela').onclick = null; };
+  }
+};
 
 /* =====================================================================
    MODO DESENVOLVEDOR
@@ -14395,7 +14724,8 @@ const App = {
       case 'guilda': Guilda.tela(); break;
       case 'diario': Diario.tela(); break;
       case 'diarioJogar': Diario.jogar(); break;
-      case 'corrida': Corrida.tela(); break;              // v66 (C3): corrida de desafios
+      case 'corrida': Corrida.tela(); break;
+      case 'campanha': Rivais.tela(); break;              // v70 (D1): campanha do clube e chefe da semana              // v66 (C3): corrida de desafios
       case 'corridaJogar': Corrida.jogar(param); break;
       case 'torneio': Torneio.tela(); break;
       case 'torneioJogar': Torneio.jogar(param); break;
@@ -14416,7 +14746,7 @@ const App = {
   },
   /* barra de navegação inferior e animação de entrada da tela */
   ABAS: { menu: 'menu', aprender: 'aprender', desafios: 'aprender', erro: 'aprender', corrida: 'aprender', corridaJogar: 'aprender', jogar: 'jogar', config: 'jogar', amigos: 'jogar', ranking: 'jogar', conquistas: 'conquistas', loja: 'loja',
-    diario: 'jogar', torneio: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
+    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
   montarNav() {
     const b = (id, nome, i) => `<button data-ir="${id}">${ic(i)}${nome}</button>`;
     $('#nav-inf').innerHTML = b('menu', 'Início', 'inicio') + b('aprender', 'Aprender', 'aprender') +
@@ -14534,7 +14864,7 @@ function proximaFase() {
   }
   return null;
 }
-const jogoSalvoTxt = s => `${s.treino ? 'Treino' : 'Partida'} · ${NIVEIS[s.nivel].nome} · lance ${Math.floor(s.lances.length / 2) + 1}`;
+const jogoSalvoTxt = s => `${s.chefe ? 'Chefe' : s.treino ? 'Treino' : 'Partida'} · ${Rivais.daPartida(s).nome} (${NIVEIS[s.nivel].nome}) · lance ${Math.floor(s.lances.length / 2) + 1}`;
 const fimDoDia = () => { const a = new Date(); a.setHours(24, 0, 0, 0); return a - Date.now(); };
 function telaMenu() {
   App.cabecalho('TrainerX', null);
@@ -14585,7 +14915,7 @@ function telaMenu() {
       </div>
     </div>
     <button class="modo-sel" data-modo-pc><span class="ic-mini bot-mini">${botNivel(salva ? salva.nivel : c.nivel)}</span>
-      <span>${salva ? (salva.treino ? 'Treino' : 'Em andamento') : 'Computador'} · <b>${NIVEIS[salva ? salva.nivel : c.nivel].nome}</b></span>${ic('baixo', 'ic-tx')}</button>
+      <span>${salva ? (salva.treino ? 'Treino' : 'Em andamento') : NIVEIS[c.nivel].nome} · <b>${Rivais.daPartida(salva || c).nome}</b></span>${ic('baixo', 'ic-tx')}</button>
     ${salva ? '<button class="bt pri grande" id="m-continuar">Continuar</button>' : '<button class="bt pri grande" id="m-jogar">Jogar</button>'}
     ${continuar}
   </div>`;
@@ -14606,7 +14936,7 @@ function telaMenu() {
 function pintarModoSel() {
   const m = $('.home .modo-sel'); if (!m) return;
   const salva = Dados.lerPartida(), c = Dados.d.cfg, nv = salva ? salva.nivel : c.nivel;
-  m.innerHTML = `<span class="ic-mini bot-mini">${botNivel(nv)}</span><span>${salva ? (salva.treino ? 'Treino' : 'Em andamento') : 'Computador'} · <b>${NIVEIS[nv].nome}</b></span>${ic('baixo', 'ic-tx')}`;
+  m.innerHTML = `<span class="ic-mini bot-mini">${botNivel(nv)}</span><span>${salva ? (salva.treino ? 'Treino' : 'Em andamento') : NIVEIS[nv].nome} · <b>${Rivais.daPartida(salva || c).nome}</b></span>${ic('baixo', 'ic-tx')}`;
 }
 /* folha rápida: adversário, cor e relógio (sem sair do Início) */
 function folhaPartida() {
@@ -14615,7 +14945,7 @@ function folhaPartida() {
   const f = Folha.abrir(`<h3>Contra o computador</h3>
     ${salva ? `<div class="cartao destaque continuar-jg" style="margin-top:14px"><span class="tx"><b>Partida em andamento</b><span class="sub">${jogoSalvoTxt(salva)}</span></span><button class="bt pri peq" data-f="continuar">Continuar</button></div>` : ''}
     <div class="grupo-op"><b>Adversário</b><div class="lista-niveis">${NIVEIS.map((n, i) => `<button class="op-nivel${i === c.nivel ? ' on' : ''}" data-g="nivel" data-v="${i}">
-      <span class="num bot-num">${botNivel(i)}</span><span class="tx"><b>${n.nome}</b></span>
+      <span class="num bot-num">${botNivel(i)}</span><span class="tx"><b>${RIVAIS[i].nome}</b><small>${n.nome} · ${RIVAIS[i].apelido}</small></span>
       <span class="ganho">${ic('moeda', 'cor-moeda')}+${n.moedas}</span></button>`).join('')}</div></div>
     <div class="grupo-op"><b>Suas peças</b><div class="opcoes c3">${op('cor', 'w', 'Brancas', 'você começa', c.cor === 'w')}${op('cor', 'b', 'Pretas', 'ele começa', c.cor === 'b')}${op('cor', 'a', 'Sorteio', 'tanto faz', c.cor === 'a')}</div></div>
     <div class="grupo-op"><b>Relógio</b><div class="opcoes c3">${op('relogio', 0, 'Sem tempo', 'com calma', c.relogio === 0)}${op('relogio', 600, '10 min', 'cada lado', c.relogio === 600)}${op('relogio', 300, '5 min', 'cada lado', c.relogio === 300)}</div></div>
@@ -14646,6 +14976,9 @@ function telaJogar() {
       <span class="rodape"><span><span class="pips" aria-hidden="true">${NIVEIS.map((_, i) => `<i class="${i <= c.nivel ? 'on' : ''}"></i>`).join('')}</span><span class="nivel-nome contorno">${NIVEIS[c.nivel].nome}</span></span>
       <span class="bt pri">Jogar</span></span>
     </button>
+    ${(() => { const v = Rivais.vencidos().filter(Boolean).length, ch = Rivais.chefe(), chV = Rivais.chefeVencido(); return `<button class="cartao camp-atalho" data-ir="campanha">
+      <span class="camp-bots" aria-hidden="true">${[0, 1, 2].map(k => `<span>${botNivel(Math.min(5, Math.max(0, Rivais.melhor()) + k))}</span>`).join('')}</span>
+      <span class="tx"><b>Campanha do Clube</b><span class="sub">${v} de 6 rivais vencidos · chefe da semana: ${esc(RIVAIS[ch.rival].nome)}${chV ? ' (vencido)' : ''}</span></span>${chV ? '' : '<span class="etq verm">Chefe</span>'}${ic('seta')}</button>`; })()}
     <div class="grade2">
       <button class="cartao ladrilho" data-ir="amigos"><span class="ic-quadro">${ic('globo', 'cor-verde')}</span><span class="tx"><b>Online</b><span class="sub">${u ? (onAgora ? `<i class="ponto-on"></i>${onAgora} ${onAgora > 1 ? 'amigos' : 'amigo'}` : `${d.ranque.pts} pontos`) : 'Precisa de conta'}</span></span>${conv ? `<span class="bolinha">${conv}</span>` : ''}</button>
       <button class="cartao ladrilho" data-ir="config" data-param="treino"><span class="ic-quadro">${ic('lampada', 'cor-teal')}</span><span class="tx"><b>Treino</b></span></button>
