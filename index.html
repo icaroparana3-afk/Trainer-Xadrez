@@ -2829,6 +2829,52 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 .gr-como b{font-family:var(--f-tit);font-weight:400;font-size:16px}
 .gr-como small{font-size:13px;font-weight:700;color:var(--txt2)}
 .gr-nota{margin:10px 0 0}
+.cab-mod.cab-escola{background:radial-gradient(120% 100% at 90% 0%,#a8e6ff 0,transparent 55%),linear-gradient(160deg,#2a9bd6,#16639c);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.cab-escola .sub2{color:#e3f5ff;font-weight:800;font-size:var(--t1);line-height:1.35}
+.es-ic{width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35)}.es-ic .ic{width:36px;height:36px}
+.es-entrar h3{margin:0 0 4px}.es-entrar .fila{margin-top:10px;gap:8px}
+.es-cod{flex:1;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.es-turma{display:flex;flex-direction:column;gap:12px}
+.es-turma-cab{display:flex;align-items:center;gap:12px}
+.es-turma-cab>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.es-turma-cab b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.15}
+.es-turma-cab small{font-size:13px;font-weight:700;color:var(--txt2)}
+.es-turma-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(160deg,#2a9bd6,#16639c)}.es-turma-ic .ic{width:26px;height:26px}
+.es-turma .gd-nums{margin:0}
+.es-codigo{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--sup2)}
+.es-codigo span{font-size:13px;font-weight:800;color:var(--txt2)}
+.es-codigo b{flex:1;font-family:var(--f-tit);font-weight:400;font-size:24px;letter-spacing:.14em}
+.es-aberta{display:flex;align-items:center;gap:8px;font-size:var(--t1);font-weight:700;color:var(--txt2)}
+.es-aberta input{width:20px;height:20px;flex:none}
+.es-tarefa{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.es-tarefa.pronta{opacity:.75}
+.es-tar-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.es-tar-cab b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.15}
+.es-prazo{flex:none;font-size:13px;font-weight:900;color:var(--txt2)}
+.es-prazo.hoje{color:#f5a524}.es-prazo.atrasada{color:var(--ruim)}
+.es-ok{display:flex;align-items:center;gap:4px;flex:none;font-weight:900;color:var(--ok)}.es-ok .ic{width:18px;height:18px}
+.es-itens{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.es-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:12px;background:var(--sup2);border:1.5px solid var(--aro);color:var(--txt);font-weight:800;text-align:left}
+.es-item .ic{width:20px;height:20px;flex:none}
+.es-item.feito{opacity:.7}
+.es-tar-rod{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.es-sair,.es-apagar{margin-top:14px}
+.es-prof-it{width:100%;text-align:left;background:none;border:none;color:var(--txt)}
+.es-aluno summary{list-style:none;cursor:pointer}.es-aluno summary::-webkit-details-marker{display:none}
+.es-aluno-det{display:flex;flex-direction:column;gap:6px;padding:4px 10px 12px 58px}
+.es-al-tar{display:flex;justify-content:space-between;gap:8px;font-size:var(--t1);font-weight:700}
+.es-al-tar b{font-weight:900;color:var(--txt2)}.es-al-tar b.ok{color:var(--ok)}
+.es-aluno-det .bt{align-self:flex-start;margin-top:6px}
+.es-esc-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.es-grupo{margin-bottom:10px;border:1.5px solid var(--aro);border-radius:14px;padding:8px 10px}
+.es-grupo summary{font-weight:900;cursor:pointer;padding:4px 0}
+.es-mod{margin-top:8px}.es-mod>small{font-size:13px;font-weight:800;color:var(--txt2)}
+.es-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.es-chip{min-height:40px;padding:4px 12px;border-radius:999px;background:var(--sup2);border:1.5px solid var(--aro);color:var(--txt);font-weight:800;font-size:14px}
+.es-chip.pz{display:flex;flex-direction:column;align-items:center;line-height:1.05;min-width:56px;border-radius:12px}
+.es-chip.pz small{font-size:11px;font-weight:800;color:var(--txt2)}
+.es-chip.on{background:#2a9bd6;border-color:#8fd3ff;color:#fff}.es-chip.on small{color:#e3f5ff}
+#folha #es-tit,#folha #es-ate{width:100%;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -5054,6 +5100,7 @@ const Dados = {
       diario: null,                                          // desafio do dia: {ult, res, seq, melhor, total, pend, comecou}
       torneio: null,                                         // torneio da semana: {s, r: {i: resultado}, comecou, pend}
       guilda: null,                                          // {id, nome, tag, ic, cor, t} — a guilda do jogador
+      escola: {},                                            // v73: { turma, nome, tarefas, prof: [códigos], t } — Modo Escola
       guildaPedido: null,                                    // {g, nome, t} — pedido para entrar numa guilda fechada
       premios: {},                                           // prêmios do ranking: 'w2026-W46' -> posição (1 a 3), 'm2026-11' -> 1
       loja: {},                                              // loja: {gratis, bg: {baú: quando abriu grátis}, pd: {baú: aberturas sem o item garantido}, oferta, boas, troca}
@@ -5070,7 +5117,7 @@ const Dados = {
     if (!Array.isArray(p.partidas)) p.partidas = [];
     if (!Array.isArray(p.erros)) p.erros = [];
     if (!Array.isArray(p.desafios.hist)) p.desafios.hist = [p.desafios.pontos];
-    ['fases', 'tags', 'itens', 'conquistas', 'livro', 'amigos', 'premios', 'loja'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
+    ['fases', 'tags', 'itens', 'conquistas', 'livro', 'amigos', 'premios', 'loja', 'escola'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
     if (!Object.keys(p.livro).length) Livro.migrar(p);
     if (!(o.extras && o.extras.flags && o.extras.flags.xp2)) { p.extras.flags = Object.assign({}, p.extras.flags); delete p.extras.flags.xp2; }   // dados de antes da curva nova
     if (!(o.extras && o.extras.flags && o.extras.flags.xp3)) { p.extras.flags = Object.assign({}, p.extras.flags); delete p.extras.flags.xp3; }   // v47: curva mais longa
@@ -5093,6 +5140,7 @@ const Dados = {
     this.d.atualizadoEm = Date.now();
     try { localStorage.setItem(this.CHAVE, JSON.stringify(this.d)); } catch (e) { /* modo privado etc.: o app continua funcionando sem salvar */ }
     if (sincronizar && typeof Nuvem !== 'undefined') Nuvem.agendar();
+    if (typeof Escola !== 'undefined') Escola.mudou();   // v73: o professor vê o progresso do aluno
   },
   zerar() {
     this.d = this.padrao();
@@ -7166,6 +7214,7 @@ const Perfil = {
         ${tile('data-ir-tela="stats"', 'cor-dest', ic('ranking', 'cor-azul'), 'Estatísticas', e.vitorias + ' vitória' + (e.vitorias === 1 ? '' : 's'))}
         ${tile('data-quadro="av"', 'cor-info', ic('estrela', 'cor-ouro'), 'Visual', 'Ícone e selos')}
         ${tile('data-ir-tela="guilda"', 'cor-dest', d.guilda && d.guilda.id ? htmlEmblema(d.guilda, 30) : ic('escudo', 'cor-azul'), 'Guilda', d.guilda && d.guilda.id ? esc(d.guilda.nome) : d.guildaPedido ? 'Pedido enviado' : 'Jogue em equipe')}
+        ${(() => { const es = d.escola || {}, pend = es.turma ? (es.tarefas || []).filter(t => Escola.feitosDe(t) < Escola.itens(t).length).length : 0; return tile('data-ir-tela="escola"', 'cor-info', ic('livro', 'cor-azul') + (pend ? `<i class="selo-n">${pend}</i>` : ''), 'Escola', es.turma ? (pend ? pend + (pend > 1 ? ' tarefas' : ' tarefa') + ' para fazer' : esc(es.nome || 'Minha turma')) : (es.prof || []).length ? 'Minhas turmas' : 'Turmas e tarefas'); })()}
         ${tile('data-ir-tela="conta"', u ? 'cor-ok' : 'cor-ruim', ic(u ? 'ok' : 'cadeado', u ? 'cor-verde' : 'cor-verm'), 'Conta', u ? 'Conectada' : 'Entrar')}
       </div></div>`;
     Avisos.selos();
@@ -11201,6 +11250,7 @@ const Nuvem = {
     r.partidas.sort((x, y) => x.t - y.t); r.partidas = r.partidas.slice(-80);
     if (a.extras.cr || r.extras.cr) r.extras.cr = Corrida.juntar(r.extras.cr, a.extras.cr);
     if (a.extras.chefe || r.extras.chefe) r.extras.chefe = Rivais.juntarChefe(r.extras.chefe, a.extras.chefe);   // v70: chefe da semana vencido   // v66: recordes da corrida (o maior)
+    if (a.escola || r.escola) r.escola = Escola.juntar(r.escola, a.escola);   // v73 (D4): turma do aluno e turmas do professor
     if (a.extras.tr || r.extras.tr) r.extras.tr = Torre.juntar(r.extras.tr, a.extras.tr);   // v71 (D2): Torre do Rei (recordes e a subida em andamento)
     if (a.extras.abr || r.extras.abr) r.extras.abr = Aberturas.juntar(r.extras.abr, a.extras.abr);   // v67: revisão das aberturas (vale o mais novo de cada)
     r.erros = Erros.juntar(r.erros, a.erros);                           // v65: erros que viraram exercícios (vale o mais novo de cada)
@@ -12331,7 +12381,9 @@ const Avisos = {
       `<button class="bt peq" data-pd-nao="${esc(p.id)}">Recusar</button><button class="bt peq pri" data-pd-sim="${esc(p.id)}">Aceitar</button>`, 'novo') }));
     Convites.lista.forEach(c => l.push({ t: c.criadoEm, h: linha(c.deAvatar, c.deMoldura, `<b>${esc(c.deNome)}</b> te convidou para uma partida <span class="sub">(${c.tempo ? c.tempo / 60 + ' min' : 'sem tempo'})</span>`, qd(c.criadoEm),
       `<button class="bt peq" data-cv-nao="${esc(c.id)}">Recusar</button><button class="bt peq pri" data-cv-sim="${esc(c.id)}">Aceitar</button>`, 'novo') }));
-    this.itens.forEach(x => l.push({ t: x.t, h: x.tipo === 'guilda'
+    this.itens.forEach(x => l.push({ t: x.t, h: x.tipo === 'escola'
+      ? `<div class="av-it ${x.lido ? '' : 'novo'}">${ic('livro', 'cor-azul')}<div class="av-tx"><p>${x.html}</p><small>${qd(x.t)}</small></div></div>`
+      : x.tipo === 'guilda'
       ? `<div class="av-it ${x.lido ? '' : 'novo'}">${x.avatar ? htmlAvatar(x.avatar, x.moldura || '', 42) : htmlEmblema(x.g, 42)}<div class="av-tx"><p>${x.html}</p><small>${qd(x.t)}</small><div class="fila"><button class="bt peq" data-ir-guilda>Ver guilda</button></div></div></div>`
       : x.tipo === 'online'
       ? linha(x.avatar, x.moldura, `<b>${esc(x.nome)}</b> está online! Vamos desafiá-lo?`, qd(x.t), `<button class="bt peq pri" data-desafiar="${esc(x.uid)}">Desafiar</button>`, x.lido ? '' : 'novo')
@@ -13206,6 +13258,315 @@ const Guerra = {
     await Loja.abrirBau(p.bau, 1, false, [{ tipo: 'gemas', n: p.g, rar: 'raro' }]);
   }
 };
+
+/* ==========================================================================
+   D4 (v73): MODO ESCOLA — o professor cria uma turma (código de 6 letras), passa tarefas
+   (fases do Aprender e desafios táticos, com prazo) e vê o progresso de cada aluno; ranking da sala.
+   Firebase:
+     turmas/{código}       = { nome, prof, profNome, aberta, tarefas: [{ id, tit, fs: [fases], pz: [desafios], ate, t }], t }
+                             (só o professor grava)
+     turmas/{código}/p/{uid} = progresso do aluno { n, a, mo, nv, xp, ok, tar: { tarefa: feitos }, t }
+                             (o aluno grava o dele; entra só se a turma estiver aberta; o professor pode tirar)
+   Neste aparelho: Dados.d.escola = { turma, nome, tarefas (cópia), prof: [códigos], t }.
+   O progresso vem do que o aluno já fez no jogo (fase com 1 estrela ou mais, desafio resolvido).
+   ========================================================================== */
+const TURMA_MAX_PROF = 5, TAREFA_MAX_ITENS = 12, TAREFAS_MAX = 30;
+
+const Escola = {
+  aba: 'alunos',
+  d() { const d = Dados.d; if (!d.escola || typeof d.escola !== 'object') d.escola = {}; const e = d.escola; if (!Array.isArray(e.prof)) e.prof = []; if (!Array.isArray(e.tarefas)) e.tarefas = []; e.turma = e.turma || null; return e; },
+  uid() { return Nuvem.usuario ? Nuvem.usuario.uid : null; },
+  col() { return Nuvem.db.collection('turmas'); },
+  alunos(cod) { return Nuvem.db.collection(`turmas/${cod}/p`); },
+  /* junta dois aparelhos: turmas de professor somadas; a turma de aluno mais recente */
+  juntar(a, b) {
+    a = a || {}; b = b || {};
+    const novo = (+a.t || 0) >= (+b.t || 0) ? a : b;
+    return { turma: novo.turma || null, nome: novo.nome || '', tarefas: novo.tarefas || [], t: Math.max(+a.t || 0, +b.t || 0), prof: [...new Set([].concat(a.prof || [], b.prof || []))].slice(0, TURMA_MAX_PROF) };
+  },
+
+  /* ---------- o que está feito ---------- */
+  feito(tipo, id) { return tipo === 'pz' ? !!Dados.d.desafios.feitos[id] : (Dados.d.fases[id] || 0) >= 1; },
+  itens(t) { return (t.fs || []).map(id => ({ tipo: 'fs', id })).concat((t.pz || []).map(id => ({ tipo: 'pz', id }))); },
+  feitosDe(t) { return this.itens(t).filter(x => this.feito(x.tipo, x.id)).length; },
+  nomeItem(x) {
+    if (x.tipo === 'pz') { const p = PUZZLES.find(z => z.id === x.id); return p ? `Desafio ${p.id} · ${Desafios.tipo(p.k)}` : 'Desafio ' + x.id; }
+    const f = Aprender.todas().find(z => z.fase.id === x.id); return f ? 'Fase: ' + f.fase.nome : x.id;
+  },
+  progresso() {
+    const e = this.d(), tar = {}; let ok = 0;
+    e.tarefas.forEach(t => { const n = this.feitosDe(t); tar[t.id] = n; ok += n; });
+    const p = Dados.d.perfil;
+    return { n: nomeJogador().slice(0, 20), a: p.avatar || 'wn', mo: Premios.moldDe({ uid: this.uid(), moldura: p.moldura }), nv: XP.nivel(XP.total()).n, xp: XP.total(), ok, tar };
+  },
+  /* manda o progresso do aluno quando muda (chamado depois de salvar os dados, com atraso) */
+  mudou() {
+    const e = Dados.d.escola; if (!e || !e.turma || !this.uid() || !Nuvem.db) return;
+    clearTimeout(this.tMudou); this.tMudou = setTimeout(() => this.publicar(), this.atraso != null ? this.atraso : 4000);
+  },
+  async publicar(forcar) {
+    const e = this.d(); if (!e.turma || !this.uid() || !Nuvem.db || navigator.onLine === false) return;
+    const pr = this.progresso(), ass = JSON.stringify([pr.ok, pr.tar, pr.nv, pr.n, pr.a]);
+    if (!forcar && ass === this.ultAss) return;
+    try { await this.alunos(e.turma).doc(this.uid()).update(Object.assign(pr, { t: Date.now() })); this.ultAss = ass; }
+    catch (err) { if (err && err.code === 'not-found') this.removido(); }
+  },
+  /* o professor tirou o aluno da turma (ou apagou a turma) */
+  removido() {
+    const e = this.d(); if (!e.turma) return;
+    const nome = e.nome || 'a turma';
+    Object.assign(e, { turma: null, nome: '', tarefas: [], t: Date.now() }); Dados.salvar();
+    Avisos.add({ id: 'escola-fora-' + Date.now(), tipo: 'escola', html: `Você não faz mais parte da turma <b>${esc(nome)}</b>.` });
+  },
+
+  /* ---------- tela principal ---------- */
+  msg(tit, txt, bt) { $('#tela').innerHTML = `<div class="pilha estreito"><div class="cartao final">${ic('livro', 'cor-azul ic-final')}<b>${tit}</b><p class="sub" style="margin:6px 0 12px">${txt}</p>${bt || ''}</div></div>`; },
+  async tela() {
+    App.cabecalho('Escola', 'perfil');
+    if (!Nuvem.configurada()) return this.msg('Escola indisponível', 'Este aparelho não está ligado à nuvem do jogo.');
+    for (let k = 0; k < 40 && Nuvem.estado === 'carregando'; k++) await espera(150);
+    if (!this.uid()) { this.msg('Entre na sua conta', 'As turmas precisam de uma conta, para o professor ver o seu progresso.', '<button class="bt pri" data-ir-conta>Entrar ou criar conta</button>'); $('#tela').onclick = ev => { if (ev.target.closest('[data-ir-conta]')) App.ir('conta'); }; return; }
+    if (navigator.onLine === false) return this.msg('Sem internet', 'A escola precisa de internet.');
+    const e = this.d();
+    $('#tela').innerHTML = `<div class="pilha estreito escola">
+      <section class="cab-mod cab-escola"><div class="cm-tx"><span class="cm-etq">Modo Escola</span><h2 class="contorno">Escola</h2>
+        <span class="sub2">O professor cria uma turma, passa tarefas e acompanha cada aluno. O aluno entra com o código da turma.</span></div>
+        <div class="es-ic" aria-hidden="true">${ic('livro', 'cor-branco')}</div></section>
+      <div id="es-aluno"><div class="cartao"><p class="sub">Carregando…</p></div></div>
+      <div class="secao"><h2>Sou professor</h2><span class="sub">até ${TURMA_MAX_PROF} turmas</span></div>
+      <div id="es-prof" class="jg-lista"><p class="sub">Carregando…</p></div>
+      ${e.prof.length < TURMA_MAX_PROF ? `<button class="linha-menu cor-dest" data-criar-turma><span class="ic2">${phIc('mais')}</span><span class="tx"><b>Criar turma</b><small>Você recebe um código para passar aos alunos</small></span>${SETA}</button>` : ''}</div>`;
+    $('#tela').onclick = ev => this.clique(ev);
+    App.aoSair = () => { $('#tela').onclick = null; };
+    this.pintarAluno(); this.pintarProf();
+  },
+  async pintarAluno() {
+    const e = this.d(), el = $('#es-aluno'); if (!el) return;
+    if (!e.turma) {
+      el.innerHTML = `<div class="cartao es-entrar"><h3>Sou aluno</h3><p class="sub">Digite o código que o professor passou.</p>
+        <div class="fila"><input class="campo es-cod" id="es-cod" maxlength="6" placeholder="Código da turma" autocomplete="off" autocapitalize="characters" enterkeyhint="go"><button class="bt pri" id="es-entrar">Entrar</button></div></div>`;
+      const ir = () => this.entrar($('#es-cod').value);
+      $('#es-entrar').onclick = ir; $('#es-cod').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); ir(); } });
+      return;
+    }
+    let t = null, eu = null, lista = [];
+    try {
+      const [s, me] = await Promise.all([this.col().doc(e.turma).get(), this.alunos(e.turma).doc(this.uid()).get()]);
+      t = s.exists ? s.data() : null; eu = me.exists;
+      if (t && eu) { lista = (await this.alunos(e.turma).get()).docs.map(x => Object.assign({ uid: x.id }, x.data())); }
+    } catch (err) { if ($('#es-aluno')) $('#es-aluno').innerHTML = `<div class="cartao"><p class="sub">${err && err.code === 'permission-denied' ? 'A escola ainda não foi ativada (falta atualizar as regras do Firebase).' : 'Não consegui carregar a turma. Confira a internet.'}</p></div>`; return; }
+    if (App.atual !== 'escola' || !$('#es-aluno')) return;
+    if (!t || !eu) { this.removido(); this.pintarAluno(); return; }
+    e.nome = t.nome; e.tarefas = (t.tarefas || []).slice(0, TAREFAS_MAX); Dados.salvar(false);
+    await this.publicar(true);
+    const meu = this.progresso(); lista = lista.map(x => x.uid === this.uid() ? Object.assign(x, meu) : x);
+    const pend = e.tarefas.filter(x => this.feitosDe(x) < this.itens(x).length), prontas = e.tarefas.filter(x => this.feitosDe(x) >= this.itens(x).length);
+    $('#es-aluno').innerHTML = `<div class="cartao es-turma"><div class="es-turma-cab"><span class="es-turma-ic">${ic('livro', 'cor-branco')}</span><div><b>${esc(t.nome)}</b><small>Professor(a): ${esc(t.profNome || '—')} · código ${esc(e.turma)}</small></div></div>
+        <div class="gd-nums"><div><b>${pend.length}</b><small>tarefa${pend.length === 1 ? '' : 's'} para fazer</small></div><div><b>${prontas.length}</b><small>pronta${prontas.length === 1 ? '' : 's'}</small></div><div><b>${this.posicao(lista)}º</b><small>na sala</small></div></div></div>
+      <div class="secao"><h2>Tarefas</h2></div>
+      ${e.tarefas.length ? pend.concat(prontas).map(x => this.htmlTarefa(x)).join('') : '<div class="cartao"><p class="sub">O professor ainda não passou nenhuma tarefa.</p></div>'}
+      <div class="secao"><h2>Ranking da sala</h2><span class="sub">tarefas feitas</span></div>
+      <div class="cartao"><div class="jg-lista">${this.htmlRanking(lista, e.tarefas)}</div></div>
+      <button class="bt cheio perigo es-sair" data-sair-turma>Sair da turma</button>`;
+  },
+  posicao(lista) { const l = this.ordenar(lista), i = l.findIndex(x => x.uid === this.uid()); return i >= 0 ? i + 1 : '–'; },
+  ordenar(lista) { return lista.slice().sort((a, b) => (b.ok || 0) - (a.ok || 0) || (b.xp || 0) - (a.xp || 0)); },
+  prazo(ate) {
+    if (!ate) return '';
+    const hoje = dataTxt(), [a, m, d] = ate.split('-');
+    return ate < hoje ? `<span class="es-prazo atrasada">prazo era ${d}/${m}</span>` : ate === hoje ? '<span class="es-prazo hoje">prazo: hoje</span>' : `<span class="es-prazo">até ${d}/${m}</span>`;
+  },
+  htmlTarefa(t) {
+    const it = this.itens(t), n = this.feitosDe(t), pronta = n >= it.length;
+    return `<div class="cartao es-tarefa${pronta ? ' pronta' : ''}"><div class="es-tar-cab"><b>${esc(t.tit)}</b>${pronta ? `<span class="es-ok">${ic('ok', 'cor-verde')}Pronta</span>` : this.prazo(t.ate)}</div>
+      <span class="barra"><i style="width:${it.length ? Math.round(n / it.length * 100) : 0}%"></i></span><small class="sub">${n} de ${it.length} feito${it.length === 1 ? '' : 's'}</small>
+      <div class="es-itens">${it.map(x => { const f = this.feito(x.tipo, x.id); return `<button class="es-item${f ? ' feito' : ''}" data-item="${x.tipo}:${esc(String(x.id))}">${ic(f ? 'ok' : x.tipo === 'pz' ? 'alvo' : 'livro', f ? 'cor-verde' : 'cor-azul')}<span>${esc(this.nomeItem(x))}</span></button>`; }).join('')}</div></div>`;
+  },
+  htmlRanking(lista, tarefas) {
+    const total = (tarefas || []).reduce((s, t) => s + this.itens(t).length, 0), u = this.uid();
+    if (!lista.length) return '<p class="sub">Nenhum aluno na turma ainda.</p>';
+    return this.ordenar(lista).map((x, i) => `<div class="jg-it rk-it${x.uid === u ? ' eu' : ''}${i < 3 ? ' top' + (i + 1) : ''}"><span class="rk-pos">${i + 1}</span>
+      <span class="rk-av">${htmlAvatar(x.a || 'wn', x.mo || '', 38)}${XP.selo(x.nv || 1, 18)}</span>
+      <span class="rk-tx"><b>${esc(x.n || 'Aluno')}${x.uid === u ? ' <em>você</em>' : ''}</b><small>Nível ${x.nv || 1}</small></span><span class="rk-val">${x.ok || 0}<small>de ${total}</small></span></div>`).join('');
+  },
+  async pintarProf() {
+    const e = this.d(), el = $('#es-prof'); if (!el) return;
+    if (!e.prof.length) { el.innerHTML = '<p class="sub">Você ainda não criou nenhuma turma.</p>'; return; }
+    let l = [];
+    try { l = (await this.col().where('prof', '==', this.uid()).get()).docs.map(x => Object.assign({ cod: x.id }, x.data())); }
+    catch (err) { if ($('#es-prof')) $('#es-prof').innerHTML = `<p class="sub">${err && err.code === 'permission-denied' ? 'A escola ainda não foi ativada (falta atualizar as regras do Firebase).' : 'Não consegui carregar as suas turmas.'}</p>`; return; }
+    if (App.atual !== 'escola' || !$('#es-prof')) return;
+    e.prof = l.map(x => x.cod).slice(0, TURMA_MAX_PROF); Dados.salvar(false);
+    el.innerHTML = l.length ? l.map(x => `<button class="jg-it es-prof-it" data-turma="${esc(x.cod)}"><span class="es-turma-ic">${ic('livro', 'cor-branco')}</span><span class="rk-tx"><b>${esc(x.nome)}</b><small>código ${esc(x.cod)} · ${(x.tarefas || []).length} tarefa${(x.tarefas || []).length === 1 ? '' : 's'}${x.aberta ? '' : ' · entrada fechada'}</small></span>${SETA}</button>`).join('') : '<p class="sub">Você ainda não criou nenhuma turma.</p>';
+  },
+  async entrar(cod) {
+    cod = String(cod || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (cod.length !== 6) { aviso('O código da turma tem 6 letras e números.'); return false; }
+    try {
+      const s = await this.col().doc(cod).get();
+      if (!s.exists) { aviso('Não achei nenhuma turma com esse código.'); return false; }
+      const t = s.data();
+      if (!t.aberta) { aviso('Essa turma está com a entrada fechada. Fale com o professor.'); return false; }
+      if (t.prof === this.uid()) { aviso('Essa turma é sua: você é o professor dela.'); return false; }
+      const e = this.d();
+      if (e.turma && e.turma !== cod && !(await modal('Trocar de turma?', `Você está na turma <b>${esc(e.nome)}</b>. Entrando nesta, você sai da outra.`, [{ txt: 'Cancelar', val: false }, { txt: 'Trocar', cls: 'pri', val: true }], true))) return false;
+      if (e.turma && e.turma !== cod) { try { await this.alunos(e.turma).doc(this.uid()).delete(); } catch (err) { /* já não estava */ } }
+      Object.assign(e, { turma: cod, nome: t.nome, tarefas: (t.tarefas || []).slice(0, TAREFAS_MAX), t: Date.now() });
+      await this.alunos(cod).doc(this.uid()).set(Object.assign(this.progresso(), { t: Date.now() }));
+      this.ultAss = null; Dados.salvar(); Som.tocar('acerto');
+      aviso(`Você entrou na turma ${t.nome}!`);
+      if (App.atual === 'escola') this.pintarAluno();
+      return true;
+    } catch (err) { aviso(err && err.code === 'permission-denied' ? 'Não consegui entrar: a escola ainda não foi ativada no Firebase.' : 'Não consegui entrar: ' + msgErro(err)); return false; }
+  },
+  async sair() {
+    const e = this.d(); if (!e.turma) return;
+    if (!(await modal('Sair da turma?', `Você vai deixar a turma <b>${esc(e.nome)}</b>. Pode entrar de novo com o código, se ela estiver aberta.`, [{ txt: 'Cancelar', val: false }, { txt: 'Sair', cls: 'perigo', val: true }], true))) return;
+    try { await this.alunos(e.turma).doc(this.uid()).delete(); } catch (err) { /* sem internet: sai daqui mesmo assim */ }
+    Object.assign(e, { turma: null, nome: '', tarefas: [], t: Date.now() }); Dados.salvar();
+    if (App.atual === 'escola') this.pintarAluno();
+  },
+  async criar() {
+    const e = this.d(); if (e.prof.length >= TURMA_MAX_PROF) { aviso(`Você já tem ${TURMA_MAX_PROF} turmas.`); return; }
+    const nome = await this.pedirNome();
+    if (!nome) return;
+    if (Moderacao.ofensivo(nome)) { aviso(Moderacao.MSG, 4500); return; }
+    for (let k = 0; k < 5; k++) {
+      const cod = codigoGuilda();
+      try {
+        const s = await this.col().doc(cod).get(); if (s.exists) continue;
+        await this.col().doc(cod).set({ nome: nome.slice(0, 30), prof: this.uid(), profNome: nomeJogador().slice(0, 20), aberta: true, tarefas: [], criada: Date.now(), t: Date.now() });
+        e.prof.push(cod); Dados.salvar(); Som.tocar('acerto');
+        App.ir('escolaTurma', cod); return;
+      } catch (err) { aviso(err && err.code === 'permission-denied' ? 'Não consegui criar: a escola ainda não foi ativada no Firebase.' : 'Não consegui criar a turma: ' + msgErro(err)); return; }
+    }
+  },
+  async pedirNome() {
+    let v = '';
+    const p = modal('Nova turma', '<p>Nome da turma (por exemplo: 6º ano B, Clube de xadrez)</p><input class="campo" id="es-nome" maxlength="30" autocomplete="off" style="margin-top:8px;width:100%">', [{ txt: 'Cancelar', val: false }, { txt: 'Criar', cls: 'pri', val: true }], true);
+    await espera(30); const i = $('#es-nome'); if (i) { i.focus(); i.addEventListener('input', () => { v = i.value; }); }
+    return (await p) ? v.trim() : '';
+  },
+  clique(ev) {
+    const q = a => ev.target.closest('[' + a + ']');
+    if (q('data-criar-turma')) { this.criar(); return; }
+    if (q('data-sair-turma')) { this.sair(); return; }
+    const t = q('data-turma'); if (t) { App.ir('escolaTurma', t.dataset.turma); return; }
+    const it = q('data-item'); if (it) { const [tipo, id] = it.dataset.item.split(':'); if (tipo === 'pz') App.ir('desafio', +id); else App.ir('fase', id); }
+  },
+
+  /* ---------- turma do professor ---------- */
+  async telaTurma(cod) {
+    this.cod = cod;
+    App.cabecalho('Turma', 'escola');
+    $('#tela').innerHTML = '<div class="pilha estreito"><div class="cartao final"><p class="sub">Carregando…</p></div></div>';
+    let t, lista;
+    try {
+      const s = await this.col().doc(cod).get(); t = s.exists ? s.data() : null;
+      if (t && t.prof === this.uid()) lista = (await this.alunos(cod).get()).docs.map(x => Object.assign({ uid: x.id }, x.data()));
+    } catch (err) { if (App.atual === 'escolaTurma') this.msg('Não consegui carregar a turma', err && err.code === 'permission-denied' ? 'Falta atualizar as regras do Firebase.' : 'Confira a internet.'); return; }
+    if (App.atual !== 'escolaTurma' || this.cod !== cod) return;
+    if (!t || t.prof !== this.uid()) { const e = this.d(); e.prof = e.prof.filter(x => x !== cod); Dados.salvar(); this.msg('Turma não encontrada', 'Ela foi apagada ou não é sua.'); return; }
+    this.turma = t; this.lista = lista;
+    App.cabecalho(t.nome, 'escola');
+    $('#tela').innerHTML = `<div class="pilha estreito escola">
+      <div class="cartao es-turma"><div class="es-turma-cab"><span class="es-turma-ic">${ic('livro', 'cor-branco')}</span><div><b>${esc(t.nome)}</b><small>Passe o código para os alunos entrarem</small></div></div>
+        <div class="es-codigo"><span>Código</span><b>${esc(cod)}</b><button class="bt peq" data-copiar-cod>Copiar</button></div>
+        <div class="gd-nums"><div><b>${lista.length}</b><small>aluno${lista.length === 1 ? '' : 's'}</small></div><div><b>${(t.tarefas || []).length}</b><small>tarefa${(t.tarefas || []).length === 1 ? '' : 's'}</small></div><div><b>${this.mediaTurma(t, lista)}%</b><small>feito, em média</small></div></div>
+        <label class="es-aberta"><input type="checkbox" id="es-aberta"${t.aberta ? ' checked' : ''}> Entrada aberta (novos alunos podem entrar com o código)</label></div>
+      <div class="abas">${[['alunos', 'Alunos'], ['tarefas', 'Tarefas'], ['ranking', 'Ranking']].map(([a, n]) => `<button class="aba${this.aba === a ? ' on' : ''}" data-aba="${a}">${n}</button>`).join('')}</div>
+      <div id="es-corpo"></div>
+      <button class="bt cheio perigo es-apagar" data-apagar-turma>Apagar a turma</button></div>`;
+    this.pintarTurma();
+    $('#es-aberta').onchange = async ev => { const v = ev.target.checked; try { await this.col().doc(cod).update({ aberta: v, t: Date.now() }); t.aberta = v; aviso(v ? 'Entrada aberta.' : 'Entrada fechada: ninguém novo entra.'); } catch (err) { ev.target.checked = !v; aviso('Não consegui mudar: ' + msgErro(err)); } };
+    $('#tela').onclick = ev => this.cliqueTurma(ev);
+    App.aoSair = () => { $('#tela').onclick = null; };
+  },
+  mediaTurma(t, lista) {
+    const total = (t.tarefas || []).reduce((s, x) => s + this.itens(x).length, 0);
+    if (!total || !lista.length) return 0;
+    return Math.round(lista.reduce((s, x) => s + Math.min(total, x.ok || 0), 0) / (total * lista.length) * 100);
+  },
+  feitosAluno(x, tar) { return Math.min(this.itens(tar).length, ((x.tar || {})[tar.id]) || 0); },
+  pintarTurma() {
+    const el = $('#es-corpo'), t = this.turma, lista = this.lista; if (!el) return;
+    const tarefas = t.tarefas || [];
+    if (this.aba === 'ranking') { el.innerHTML = `<div class="cartao"><div class="jg-lista">${this.htmlRanking(lista, tarefas)}</div></div>`; return; }
+    if (this.aba === 'tarefas') {
+      el.innerHTML = `<button class="bt pri cheio" data-nova-tarefa${tarefas.length >= TAREFAS_MAX ? ' disabled' : ''}>${phIc('mais')}Nova tarefa</button>
+        ${tarefas.length ? tarefas.slice().reverse().map(x => { const n = this.itens(x).length, prontos = lista.filter(a => this.feitosAluno(a, x) >= n).length;
+          return `<div class="cartao es-tarefa prof"><div class="es-tar-cab"><b>${esc(x.tit)}</b>${this.prazo(x.ate)}</div>
+            <small class="sub">${n} ite${n === 1 ? 'm' : 'ns'}: ${this.itens(x).map(i => esc(this.nomeItem(i))).join(' · ')}</small>
+            <span class="barra"><i style="width:${lista.length ? Math.round(prontos / lista.length * 100) : 0}%"></i></span>
+            <div class="es-tar-rod"><small class="sub">${prontos} de ${lista.length} aluno${lista.length === 1 ? '' : 's'} terminaram</small><button class="bt peq perigo" data-apagar-tarefa="${esc(x.id)}">Apagar</button></div></div>`; }).join('')
+          : '<div class="cartao"><p class="sub">Nenhuma tarefa ainda. Crie a primeira: escolha fases do Aprender e desafios táticos.</p></div>'}`;
+      return;
+    }
+    el.innerHTML = lista.length ? `<div class="cartao"><div class="jg-lista">${this.ordenar(lista).map(x => `<details class="es-aluno"><summary class="jg-it"><span class="rk-av">${htmlAvatar(x.a || 'wn', x.mo || '', 38)}${XP.selo(x.nv || 1, 18)}</span>
+        <span class="rk-tx"><b>${esc(x.n || 'Aluno')}</b><small>${x.t ? 'ativo ' + quandoFoi(x.t) : 'ainda não começou'}</small></span><span class="rk-val">${x.ok || 0}<small>feitos</small></span></summary>
+        <div class="es-aluno-det">${tarefas.length ? tarefas.map(tr => { const n = this.itens(tr).length, f = this.feitosAluno(x, tr); return `<div class="es-al-tar"><span>${esc(tr.tit)}</span><b class="${f >= n ? 'ok' : ''}">${f}/${n}</b></div>`; }).join('') : '<p class="sub">Nenhuma tarefa ainda.</p>'}
+          <button class="bt peq perigo" data-tirar="${esc(x.uid)}">Tirar da turma</button></div></details>`).join('')}</div></div>`
+      : `<div class="cartao"><p class="sub">Nenhum aluno ainda. Passe o código <b>${esc(this.cod)}</b> para eles entrarem em Perfil > Escola.</p></div>`;
+  },
+  async cliqueTurma(ev) {
+    const q = a => ev.target.closest('[' + a + ']'), cod = this.cod, t = this.turma;
+    const a = q('data-aba'); if (a) { this.aba = a.dataset.aba; $$('.abas .aba').forEach(b => b.classList.toggle('on', b === a)); this.pintarTurma(); return; }
+    if (q('data-copiar-cod')) { try { await navigator.clipboard.writeText(cod); aviso('Código copiado!'); } catch (err) { aviso('Código da turma: ' + cod, 5000); } return; }
+    if (q('data-nova-tarefa')) { this.novaTarefa(); return; }
+    const at = q('data-apagar-tarefa');
+    if (at) {
+      const x = (t.tarefas || []).find(y => y.id === at.dataset.apagarTarefa); if (!x) return;
+      if (!(await modal('Apagar a tarefa?', `A tarefa <b>${esc(x.tit)}</b> sai da lista dos alunos.`, [{ txt: 'Cancelar', val: false }, { txt: 'Apagar', cls: 'perigo', val: true }], true))) return;
+      const nova = (t.tarefas || []).filter(y => y.id !== x.id);
+      try { await this.col().doc(cod).update({ tarefas: nova, t: Date.now() }); t.tarefas = nova; this.pintarTurma(); } catch (err) { aviso('Não consegui apagar: ' + msgErro(err)); }
+      return;
+    }
+    const ti = q('data-tirar');
+    if (ti) {
+      const al = this.lista.find(y => y.uid === ti.dataset.tirar); if (!al) return;
+      if (!(await modal('Tirar da turma?', `<b>${esc(al.n || 'Aluno')}</b> sai da turma. Se a entrada estiver aberta, pode voltar com o código.`, [{ txt: 'Cancelar', val: false }, { txt: 'Tirar', cls: 'perigo', val: true }], true))) return;
+      try { await this.alunos(cod).doc(al.uid).delete(); this.lista = this.lista.filter(y => y !== al); this.pintarTurma(); } catch (err) { aviso('Não consegui tirar: ' + msgErro(err)); }
+      return;
+    }
+    if (q('data-apagar-turma')) {
+      if (!(await modal('Apagar a turma?', `A turma <b>${esc(t.nome)}</b>, as tarefas e o progresso dos alunos serão apagados. Isso não tem volta.`, [{ txt: 'Cancelar', val: false }, { txt: 'Apagar', cls: 'perigo', val: true }], true))) return;
+      try {
+        for (const al of this.lista) await this.alunos(cod).doc(al.uid).delete();
+        await this.col().doc(cod).delete();
+        const e = this.d(); e.prof = e.prof.filter(y => y !== cod); Dados.salvar();
+        aviso('Turma apagada.'); App.ir('escola');
+      } catch (err) { aviso('Não consegui apagar: ' + msgErro(err)); }
+    }
+  },
+  /* ---------- nova tarefa: escolher fases e desafios ---------- */
+  novaTarefa() {
+    const sel = new Set(), cont = () => { const n = sel.size, b = $('#es-salvar'); $('#es-n').textContent = `${n} de ${TAREFA_MAX_ITENS} escolhidos`; if (b) b.disabled = !n; };
+    const f = Folha.abrir(`<h3>Nova tarefa</h3>
+      <label class="sub" for="es-tit">Título</label><input class="campo" id="es-tit" maxlength="40" placeholder="Ex.: Mates em 1 para sexta" autocomplete="off">
+      <label class="sub" for="es-ate">Prazo (opcional)</label><input class="campo" type="date" id="es-ate" min="${dataTxt()}">
+      <div class="es-esc-cab"><b>Escolha o que os alunos vão fazer</b><span class="sub" id="es-n"></span></div>
+      <details class="es-grupo" open><summary>Fases do Aprender</summary>${MODULOS.map(m => `<div class="es-mod"><small>${esc(m.nome)}</small><div class="es-chips">${m.fases.map(x => `<button class="es-chip" data-esc="fs:${esc(x.id)}">${esc(x.nome)}</button>`).join('')}</div></div>`).join('')}</details>
+      <details class="es-grupo"><summary>Desafios táticos</summary>${[0, 1, 2].map(fx => `<div class="es-mod"><small>${Desafios.NOMES[fx]}</small><div class="es-chips">${PUZZLES.filter(p => Desafios.faixa(p.r) === fx).map(p => `<button class="es-chip pz" data-esc="pz:${p.id}" title="${Desafios.tipo(p.k)}">${p.id}<small>${p.k === 'm1' ? 'mate 1' : p.k === 'm2' ? 'mate 2' : 'ganho'}</small></button>`).join('')}</div></div>`).join('')}</details>
+      <button class="bt pri cheio" id="es-salvar" disabled>Passar a tarefa</button>`);
+    cont();
+    f.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-esc]');
+      if (b) { const k = b.dataset.esc; if (sel.has(k)) sel.delete(k); else if (sel.size >= TAREFA_MAX_ITENS) { aviso(`No máximo ${TAREFA_MAX_ITENS} itens por tarefa.`); return; } else sel.add(k); b.classList.toggle('on', sel.has(k)); cont(); return; }
+      if (ev.target.closest('#es-salvar')) this.salvarTarefa(sel);
+    });
+  },
+  async salvarTarefa(sel) {
+    const tit = ($('#es-tit').value || '').trim().slice(0, 40) || 'Tarefa ' + ((this.turma.tarefas || []).length + 1);
+    if (Moderacao.ofensivo(tit)) { aviso(Moderacao.MSG, 4500); return; }
+    const l = [...sel], tar = { id: Date.now().toString(36), tit, fs: l.filter(x => x.startsWith('fs:')).map(x => x.slice(3)), pz: l.filter(x => x.startsWith('pz:')).map(x => +x.slice(3)), ate: $('#es-ate').value || '', t: Date.now() };
+    if (!tar.fs.length && !tar.pz.length) return;
+    const nova = (this.turma.tarefas || []).concat(tar).slice(-TAREFAS_MAX);
+    try { await this.col().doc(this.cod).update({ tarefas: nova, t: Date.now() }); this.turma.tarefas = nova; Folha.fechar(); aviso('Tarefa passada para a turma!'); this.aba = 'tarefas'; this.telaTurma(this.cod); }
+    catch (err) { aviso('Não consegui salvar: ' + msgErro(err)); }
+  }
+};
+/* "há 5 min", "ontem", "12/03" */
+function quandoFoi(t) { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : m < 2880 ? 'ontem' : 'em ' + new Date(t).toLocaleDateString('pt-BR').slice(0, 5); }
 
 /* ==========================================================================
    DESAFIO DO DIA (o mesmo problema para todos, ranking do dia)
@@ -15398,7 +15759,7 @@ const imgIcone = n => `<img class="at-img" src="${urlIcone(n)}" alt="" draggable
 const App = {
   atual: null, aoSair: null, voltarPara: null, origem: {}, voltando: false, empilhado: false, ignorarPop: false, ultima: null, paramAtual: undefined,
   /* telas que podem ser reabertas pelo gesto de "avançar" sem perder nada */
-  TELA_SEGURA: ['jogar', 'aprender', 'desafios', 'conquistas', 'loja', 'perfil', 'visual', 'conta', 'guilda', 'diario', 'torneio', 'stats', 'historico', 'ajustes', 'missoes', 'ranking', 'social', 'amigos', 'avisos', 'config', 'abertura', 'fase'],
+  TELA_SEGURA: ['jogar', 'aprender', 'desafios', 'conquistas', 'loja', 'perfil', 'visual', 'conta', 'guilda', 'diario', 'torneio', 'stats', 'historico', 'ajustes', 'missoes', 'ranking', 'social', 'amigos', 'avisos', 'config', 'abertura', 'fase', 'escola', 'escolaTurma'],
 
   cabecalho(titulo, voltar, lado) {
     $('#titulo').textContent = titulo;
@@ -15472,6 +15833,8 @@ const App = {
       case 'diarioJogar': Diario.jogar(); break;
       case 'corrida': Corrida.tela(); break;
       case 'campanha': Rivais.tela(); break;
+      case 'escola': Escola.tela(); break;                 // v73 (D4): Modo Escola
+      case 'escolaTurma': Escola.telaTurma(param); break;
       case 'torre': Torre.tela(); break;                  // v71 (D2): Torre do Rei
       case 'torreJogar': Torre.jogar(); break;              // v70 (D1): campanha do clube e chefe da semana              // v66 (C3): corrida de desafios
       case 'corridaJogar': Corrida.jogar(param); break;
@@ -15494,7 +15857,7 @@ const App = {
   },
   /* barra de navegação inferior e animação de entrada da tela */
   ABAS: { menu: 'menu', aprender: 'aprender', desafios: 'aprender', erro: 'aprender', corrida: 'aprender', corridaJogar: 'aprender', jogar: 'jogar', config: 'jogar', amigos: 'jogar', ranking: 'jogar', conquistas: 'conquistas', loja: 'loja',
-    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', torre: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
+    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', torre: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', escola: 'perfil', escolaTurma: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
   montarNav() {
     const b = (id, nome, i) => `<button data-ir="${id}">${ic(i)}${nome}</button>`;
     $('#nav-inf').innerHTML = b('menu', 'Início', 'inicio') + b('aprender', 'Aprender', 'aprender') +
