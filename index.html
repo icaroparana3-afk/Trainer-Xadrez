@@ -2875,6 +2875,105 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 .es-chip.pz small{font-size:11px;font-weight:800;color:var(--txt2)}
 .es-chip.on{background:#2a9bd6;border-color:#8fd3ff;color:#fff}.es-chip.on small{color:#e3f5ff}
 #folha #es-tit,#folha #es-ate{width:100%;margin:4px 0 10px}
+.cab-mod.cab-temp{background:radial-gradient(120% 100% at 90% 0%,color-mix(in srgb,var(--tc) 45%,#fff) 0,transparent 55%),linear-gradient(160deg,var(--tc),color-mix(in srgb,var(--tc) 60%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.cab-temp .sub2{color:#fff;opacity:.92;font-weight:800;font-size:var(--t1);line-height:1.35}
+.tp-fim{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.28);font-size:13px;font-weight:900;color:#fff}.tp-fim .ic{width:15px;height:15px}
+.cab-mod .tp-nv{display:flex;flex-direction:column;align-items:center;flex:none}
+.cab-mod .tp-nv span{font-family:Nunito,system-ui,sans-serif;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:none}
+.tp-pts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.tp-pts b{font-family:var(--f-tit);font-weight:400;font-size:var(--t4)}
+.tp-ant{display:flex;flex-direction:column;gap:6px;margin-top:12px;border-color:#f5a524}
+.tp-ant p{margin:0}
+.tp-ant-l{display:flex;flex-wrap:wrap;gap:8px}.tp-ant-l .bt{display:inline-flex;align-items:center;gap:6px}.tp-ant-l .ic{width:18px;height:18px}
+.tp-trilha{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tp-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:var(--sup);border:1.5px solid var(--aro);opacity:.75}
+.tp-it.alc{opacity:1;border-color:#f5a524;box-shadow:0 0 0 3px rgba(245,165,36,.2)}
+.tp-it.pego{opacity:1;border-color:var(--aro);box-shadow:none;background:var(--sup2)}
+.tp-it.final{border-width:2px;border-color:#ffc83a}
+.tp-n{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--sup2);font-family:var(--f-tit);font-size:16px}
+.tp-ic{width:40px;height:40px;flex:none;display:grid;place-items:center}.tp-ic .ic{width:30px;height:30px}
+.tp-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.tp-tx b{font-family:var(--f-tit);font-weight:400;font-size:16px}
+.tp-tx small{font-size:13px;font-weight:800;color:var(--txt2)}
+.tp-ok{display:flex;flex-direction:column;align-items:center;flex:none;font-weight:900;color:var(--ok)}.tp-ok .ic{width:22px;height:22px}.tp-ok small{font-size:12px}
+.tp-trava .ic{width:22px;height:22px}
+.tp-it>.bt{flex:none}
+.tp-anel{display:block;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 7px transparent;-webkit-mask:radial-gradient(circle,transparent 10px,#000 11px);mask:radial-gradient(circle,transparent 10px,#000 11px)}
+.tp-mini{display:grid;grid-template-columns:1fr 1fr;width:34px;height:34px;border-radius:6px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-mini i:nth-child(odd){background:var(--a)}.tp-mini i:nth-child(even){background:var(--b)}
+.tp-mini.grande{grid-template-columns:repeat(4,1fr);width:120px;height:120px;margin:0 auto 8px;border-radius:12px}
+.tp-mini.grande i:nth-child(8n+1),.tp-mini.grande i:nth-child(8n+3){background:var(--a)}
+.tp-mini.grande i:nth-child(8n+2),.tp-mini.grande i:nth-child(8n+4){background:var(--b)}
+.tp-mini.grande i:nth-child(8n+5),.tp-mini.grande i:nth-child(8n+7){background:var(--b)}
+.tp-mini.grande i:nth-child(8n+6),.tp-mini.grande i:nth-child(8n){background:var(--a)}
+.tp-nota{margin:12px 2px 0}
+.tp-cartao{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:10px;position:relative}
+.tp-cartao .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.tp-cartao .tx b{font-family:var(--f-tit);font-weight:400;font-size:var(--t3)}
+.tp-cartao .tp-mini{width:44px;height:44px;border-radius:10px}
+.tp-cartao .barra i{background:var(--tc)}
+.cartao.tp-cartao .bolinha{position:static;flex:none;transform:none;margin:0}
+.tp-cartao .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar.mold-apb{--anel:conic-gradient(from var(--ang),#7a4a1e,#d08a4e,#ffd9b0,#b06a32,#7a4a1e);--cor-ap:#e0905a;--brilho-ap:transparent}
+.avatar.mold-app{--anel:conic-gradient(from var(--ang),#6c7684,#ffffff,#a9b2bf,#eef2f7,#6c7684);--cor-ap:#e8edf3;--brilho-ap:rgba(220,230,245,.5)}
+.avatar.mold-apo{--anel:conic-gradient(from var(--ang),#8a6508,#ffe27a,#fff8d6,#d4a017,#ffe27a,#8a6508);--cor-ap:#ffd34a;--brilho-ap:rgba(255,200,60,.55)}
+.avatar:is(.mold-apb,.mold-app,.mold-apo){background-image:radial-gradient(circle at 30% 25%,#4a556b,#20262f),var(--anel);animation:anelGira 5s linear infinite;box-shadow:0 0 0 calc(var(--av)*.03) #1a120c,0 0 0 calc(var(--av)*.065) var(--cor-ap),0 0 calc(var(--av)*.22) var(--brilho-ap)}
+.avatar.av-b:is(.mold-apb,.mold-app,.mold-apo){background-image:radial-gradient(circle at 30% 25%,#e3e8ef,#9aa3b2),var(--anel)}
+.avatar.av-g:is(.mold-apb,.mold-app,.mold-apo){background-image:radial-gradient(circle at 30% 25%,#4b3a1c,#1f170a),var(--anel)}
+.avatar.av-x:is(.mold-apb,.mold-app,.mold-apo){background-image:radial-gradient(circle at 30% 25%,#2b4c5a,#0f1d24),var(--anel)}
+.avatar.av-r:is(.mold-apb,.mold-app,.mold-apo){background-image:radial-gradient(circle at 30% 25%,#5a1a26,#220a10),var(--anel)}
+.avatar:is(.mold-apb,.mold-app,.mold-apo)::before,.avatar:is(.mold-apb,.mold-app,.mold-apo)::after{content:"";position:absolute;right:calc(var(--av)*-.2);bottom:calc(var(--av)*-.2);width:calc(var(--av)*.42);height:calc(var(--av)*.42);pointer-events:none;animation:estrelaAp 2.6s ease-in-out infinite}
+.avatar:is(.mold-apb,.mold-app,.mold-apo)::before{border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 65%);animation-name:brilhoAp}
+.avatar:is(.mold-apb,.mold-app,.mold-apo)::after{background:linear-gradient(135deg,#fff,var(--cor-ap) 55%);-webkit-mask:var(--mask-estrela) center/contain no-repeat;mask:var(--mask-estrela) center/contain no-repeat}
+:root{--mask-estrela:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 36 36'%3E%3Cpath d='M16 0C17.4 10.2 21.8 14.6 32 16C21.8 17.4 17.4 21.8 16 32C14.6 21.8 10.2 17.4 0 16C10.2 14.6 14.6 10.2 16 0Z'/%3E%3C/svg%3E")}
+@keyframes estrelaAp{0%,62%,100%{transform:scale(.82) rotate(0)}76%{transform:scale(1.18) rotate(45deg)}}
+@keyframes brilhoAp{0%,58%,100%{opacity:0;transform:scale(.5)}76%{opacity:1;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.avatar:is(.mold-apb,.mold-app,.mold-apo),.avatar:is(.mold-apb,.mold-app,.mold-apo)::before,.avatar:is(.mold-apb,.mold-app,.mold-apo)::after{animation:none}}
+.selo-x.selo-apb{color:#2b1405;background:linear-gradient(135deg,#f3c08e,#b8743a)}
+.selo-x.selo-app{color:#1d2430;background:linear-gradient(135deg,#ffffff,#a9b2bf)}
+.selo-x.selo-apo{color:#2a1300;background:linear-gradient(135deg,#fff3b0,#e6a21b);box-shadow:0 0 8px rgba(255,200,60,.45)}
+.ap-tela .ph-l{width:20px;height:20px;fill:currentColor;flex:none}
+.ap-intro{display:flex;gap:14px;align-items:flex-start}
+.ap-intro h2{margin:0 0 6px;font-family:var(--f-tit);font-weight:400;font-size:var(--t3);line-height:1.15}
+.ap-intro p{margin:0}
+.ap-coracao{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(232,80,110,.16);color:#e8506e}
+.ap-coracao .ph-l{width:28px;height:28px}
+.ap-obrigado{display:flex;align-items:center;gap:16px;padding-top:16px;border-color:#f5a524}
+.ap-obrigado div{display:flex;flex-direction:column;gap:2px}.ap-obrigado b{font-family:var(--f-tit);font-weight:400;font-size:18px}
+.ap-obrigado small{color:var(--txt2);font-weight:700;font-size:14px}
+.ap-nv{display:flex;flex-direction:column;gap:12px;border-color:color-mix(in srgb,var(--ap) 55%,var(--aro))}
+.ap-nv.tem{opacity:.9}
+.ap-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ap-nome{font-family:var(--f-tit);font-weight:400;font-size:var(--t3);color:var(--ap);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.ap-preco{font-family:var(--f-tit);font-size:20px}
+.ap-prev{display:flex;align-items:center;gap:18px;padding:14px 4px 4px;flex-wrap:wrap}
+.ap-tab .mini-tab{width:58px;height:58px}
+.ap-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ap-lista li{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.ap-lista .ic{width:18px;height:18px;flex:none;margin-top:1px}
+.ap-bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.ap-ja{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:12px;background:var(--sup2);font-weight:900}.ap-ja .ic{width:20px;height:20px}
+.ap-nota{margin:0 2px}
+.ap-loja{display:flex;align-items:center;gap:12px;margin:14px 0 4px;border-color:color-mix(in srgb,#e8506e 45%,var(--aro))}
+.ap-loja .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ap-loja .tx b{font-family:var(--f-tit);font-weight:400;font-size:18px}
+.ap-loja .tx small{color:var(--txt2);font-weight:700;line-height:1.3;font-size:14px}
+.ap-loja .ph-l{width:28px;height:28px;fill:currentColor}
+.ap-folha h3{margin:0 0 4px;font-family:var(--f-tit);font-weight:400;font-size:var(--t3);color:var(--ap)}
+.ap-passos{margin:10px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:14px}
+.ap-passos li{line-height:1.4}
+.ap-passos li>.sub{display:block;margin-top:8px}
+.ap-caixa{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--sup2);border:1.5px solid var(--aro)}
+.ap-caixa small{grid-column:1 / -1;font-weight:800;color:var(--txt2);font-size:13px}
+.ap-caixa code{font:700 13px/1.35 ui-monospace,Consolas,monospace;word-break:break-all;max-height:4.2em;overflow:hidden;user-select:all;-webkit-user-select:all}
+.ap-caixa .bt,.ap-enviar{display:inline-flex;align-items:center;gap:6px}
+.ap-caixa .ph-l,.ap-enviar .ph-l{width:16px;height:16px;fill:currentColor}
+.ap-caixa .bt.copiado{background:var(--ok);color:#fff}
+.ap-enviar{margin-top:8px;text-decoration:none;justify-content:center}
+.ap-pop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:14px}
+.ap-pop .ap-lista{text-align:left}
+.ap-dev-l{display:flex;flex-direction:column;gap:4px;font-weight:800}
+.ap-dev-l span{font-size:14px;color:var(--txt2)}
+.ap-dev-aviso{margin:0;padding:8px 10px;border-radius:10px;background:rgba(245,165,36,.12)}
+.adm-ap-sit{margin:-2px 0 0}
 </style>
 </head>
 <body>
@@ -5035,6 +5134,8 @@ const PHL = {   // lapis=pencil-simple(bold) sacola=shopping-bag(bold) pessoa=us
   robo: '<path d="M72,104a16,16,0,1,1,16,16A16,16,0,0,1,72,104Zm96,16a16,16,0,1,0-16-16A16,16,0,0,0,168,120Zm68-40V192a36,36,0,0,1-36,36H56a36,36,0,0,1-36-36V80A36,36,0,0,1,56,44h60V16a12,12,0,0,1,24,0V44h60A36,36,0,0,1,236,80Zm-24,0a12,12,0,0,0-12-12H56A12,12,0,0,0,44,80V192a12,12,0,0,0,12,12H200a12,12,0,0,0,12-12Zm-12,82a30,30,0,0,1-30,30H86a30,30,0,0,1,0-60h84A30,30,0,0,1,200,162Zm-80-6v12h16V156ZM86,168H96V156H86a6,6,0,0,0,0,12Zm90-6a6,6,0,0,0-6-6H160v12h10A6,6,0,0,0,176,162Z"/>',
   globo: '<path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z"/>',
   pessoas: '<path d="M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z"/>',
+  coracao: '<path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/>',
+  copiar: '<path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/>',
   seta: '<path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/>',
 };
 const phIc = (n, cls = '') => `<svg viewBox="0 0 256 256" class="ph-l${cls ? ' ' + cls : ''}" aria-hidden="true">${PHL[n]}</svg>`;
@@ -5141,6 +5242,7 @@ const Dados = {
     try { localStorage.setItem(this.CHAVE, JSON.stringify(this.d)); } catch (e) { /* modo privado etc.: o app continua funcionando sem salvar */ }
     if (sincronizar && typeof Nuvem !== 'undefined') Nuvem.agendar();
     if (typeof Escola !== 'undefined') Escola.mudou();   // v73: o professor vê o progresso do aluno
+    if (typeof Temporada !== 'undefined') Temporada.atualizar();   // v74: pontos da temporada (XP do mês)
   },
   zerar() {
     this.d = this.padrao();
@@ -5803,6 +5905,7 @@ const IC = {
   presente: '<g transform="scale(.125)"><path class="a ph" d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16h60a4,4,0,0,0,4-4V120H40V88h80v32h16V88h80v32H136v92a4,4,0,0,0,4,4h60a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM84.51,59a13.69,13.69,0,0,1-4.5-10A16.62,16.62,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92C109.71,70.39,94,67.43,84.51,59Zm87,0c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08,13.69,13.69,0,0,1,171.49,59Z"/></g>',
   fechar: '<g transform="scale(.125)"><path class="a ph" d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></g>',
   computador: '<g transform="scale(.125)"><path class="a ph" d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48ZM172,96a12,12,0,1,1-12,12A12,12,0,0,1,172,96ZM96,184H80a16,16,0,0,1,0-32H96ZM84,120a12,12,0,1,1,12-12A12,12,0,0,1,84,120Zm60,64H112V152h32Zm32,0H160V152h16a16,16,0,0,1,0,32Z"/></g>',
+  coracao: '<g transform="scale(.125)"><path class="a ph" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></g>',
   coroa: '<g transform="scale(.125)"><path class="a ph" d="M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z"/></g>',
   raio: '<g transform="scale(.125)"><path class="a ph" d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></g>',
   engrenagem: '<path class="a" d="M13.5 3.5h5l.8 3.6 2.6 1.1 3.1-2 3.5 3.5-2 3.1 1.1 2.6 3.6.8v5l-3.6.8-1.1 2.6 2 3.1-3.5 3.5-3.1-2-2.6 1.1-.8 3.6h-5l-.8-3.6-2.6-1.1-3.1 2-3.5-3.5 2-3.1-1.1-2.6-3.6-.8v-5l3.6-.8 1.1-2.6-2-3.1 3.5-3.5 3.1 2 2.6-1.1z"/><circle class="b" cx="16" cy="16" r="4.5"/>'
@@ -6875,6 +6978,7 @@ const moldurasNivel = () => MOLDURAS.filter(m => m.nivel && temMoldura(m.id)).ma
 const temAvatar = id => { const a = AVATARES.find(x => x.id === id); if (!a) return false; if (Dev.tudo || Dados.d.itens['av-' + id]) return true;
   if (a.trofeu) return !!Dados.d.conquistas['tr-' + a.trofeu]; return a.preco === 0 && !a.bau; };
 const temMoldura = id => { const m = MOLDURAS.find(x => x.id === id); if (!m) return false; if (m.rei) return Premios.souRei(); if (Dev.tudo) return true;
+  if (m.temp || m.ap) return !!Dados.d.itens['mold-' + id];   // v74: moldura de temporada (só pela trilha); v75: do apoiador
   if (m.loja) return !!Dados.d.itens['mold-' + id];
   if (m.nivel) return ((Dados.d.porNivel[m.nivel] || {}).v || 0) >= 1;
   return !m.trofeu || !!Dados.d.conquistas['tr-' + m.trofeu]; };
@@ -7215,6 +7319,7 @@ const Perfil = {
         ${tile('data-quadro="av"', 'cor-info', ic('estrela', 'cor-ouro'), 'Visual', 'Ícone e selos')}
         ${tile('data-ir-tela="guilda"', 'cor-dest', d.guilda && d.guilda.id ? htmlEmblema(d.guilda, 30) : ic('escudo', 'cor-azul'), 'Guilda', d.guilda && d.guilda.id ? esc(d.guilda.nome) : d.guildaPedido ? 'Pedido enviado' : 'Jogue em equipe')}
         ${(() => { const es = d.escola || {}, pend = es.turma ? (es.tarefas || []).filter(t => Escola.feitosDe(t) < Escola.itens(t).length).length : 0; return tile('data-ir-tela="escola"', 'cor-info', ic('livro', 'cor-azul') + (pend ? `<i class="selo-n">${pend}</i>` : ''), 'Escola', es.turma ? (pend ? pend + (pend > 1 ? ' tarefas' : ' tarefa') + ' para fazer' : esc(es.nome || 'Minha turma')) : (es.prof || []).length ? 'Minhas turmas' : 'Turmas e tarefas'); })()}
+        ${(() => { const n = Apoio.nivel(); return tile('data-ir-tela="apoio"', 'cor-dest', ic('coracao', 'cor-verm'), n ? 'Apoiador' : 'Apoiar', n ? 'Nível ' + Apoio.nv(n).nome : 'Ajude o jogo'); })()}
         ${tile('data-ir-tela="conta"', u ? 'cor-ok' : 'cor-ruim', ic(u ? 'ok' : 'cadeado', u ? 'cor-verde' : 'cor-verm'), 'Conta', u ? 'Conectada' : 'Entrar')}
       </div></div>`;
     Avisos.selos();
@@ -7404,7 +7509,7 @@ const OFERTA_MELHOR = 400, OFERTA_MEDIA = 250;
 function catalogo() {
   const l = [];
   AVATARES.forEach(a => { if (!a.trofeu) l.push({ chave: 'av-' + a.id, tipo: 'av', id: a.id, nome: a.nome, preco: a.preco || 0, gemas: a.moeda === 'g', bau: !!a.bau, gratis: a.preco === 0 && !a.bau, rar: a.rar || rarPorPreco(a.preco || 0), tem: () => temAvatar(a.id) }); });
-  TABULEIROS.forEach(t => l.push({ chave: 'tab-' + t.id, tipo: 'tab', id: t.id, nome: t.nome, preco: t.preco || 0, gemas: t.moeda === 'g', bau: !!t.bau, gratis: t.preco === 0 && !t.bau, rar: t.rar || rarPorPreco(t.preco || 0), tem: () => temTabuleiro(t.id) }));
+  TABULEIROS.filter(t => !t.temp && !t.ap).forEach(t => l.push({ chave: 'tab-' + t.id, tipo: 'tab', id: t.id, nome: t.nome, preco: t.preco || 0, gemas: t.moeda === 'g', bau: !!t.bau, gratis: t.preco === 0 && !t.bau, rar: t.rar || rarPorPreco(t.preco || 0), tem: () => temTabuleiro(t.id) }));
   MOLDURAS.forEach(m => { if (m.loja) l.push({ chave: 'mold-' + m.id, tipo: 'mold', id: m.id, nome: m.nome, preco: m.preco || 0, gemas: m.moeda === 'g', bau: !!m.bau, rar: m.rar, tem: () => temMoldura(m.id) }); });
   return l;
 }
@@ -7577,6 +7682,7 @@ const Loja = {
         <div class="lj-pac-itens">${mini(htmlAvatar(Dados.d.perfil.avatar, B.moldura, 44), 'Moldura Carvalho')}${mini(svgBau('prata'), 'Baú de prata')}${mini(svgMoedas(3), '+' + fmtN(B.moedas))}</div>
         <div class="lj-pac-rodape"><span class="lj-preco-velho"><span class="lj-velho">${ic('gema', 'cor-gema')}${fmtN(B.preco * 2)}</span><span class="lj-desc">-50%</span></span><button class="bt pri lj-preco-bt" data-boas="1">${precoTxt(B.preco, true)}</button></div></section>`;
     }
+    h += Apoio.cartaoLoja();
     h += fita('', 'Grátis');
     h += `<div class="lj-grade">${this.cartaGratis()}${BAUS.filter(b => b.gratisH).map(b => {
       const f = this.faltaBau(b);
@@ -11250,6 +11356,8 @@ const Nuvem = {
     r.partidas.sort((x, y) => x.t - y.t); r.partidas = r.partidas.slice(-80);
     if (a.extras.cr || r.extras.cr) r.extras.cr = Corrida.juntar(r.extras.cr, a.extras.cr);
     if (a.extras.chefe || r.extras.chefe) r.extras.chefe = Rivais.juntarChefe(r.extras.chefe, a.extras.chefe);   // v70: chefe da semana vencido   // v66: recordes da corrida (o maior)
+    if (a.extras.temp || r.extras.temp) r.extras.temp = Temporada.juntar(r.extras.temp, a.extras.temp);   // v74 (D5): trilha da temporada
+    if (a.extras.apVisto || r.extras.apVisto) r.extras.apVisto = Math.max(r.extras.apVisto || 0, a.extras.apVisto || 0);   // v75 (D6): apoio já agradecido
     if (a.escola || r.escola) r.escola = Escola.juntar(r.escola, a.escola);   // v73 (D4): turma do aluno e turmas do professor
     if (a.extras.tr || r.extras.tr) r.extras.tr = Torre.juntar(r.extras.tr, a.extras.tr);   // v71 (D2): Torre do Rei (recordes e a subida em andamento)
     if (a.extras.abr || r.extras.abr) r.extras.abr = Aberturas.juntar(r.extras.abr, a.extras.abr);   // v67: revisão das aberturas (vale o mais novo de cada)
@@ -14812,6 +14920,412 @@ const Torre = {
   }
 };
 
+/* ==========================================================================
+   D5 (v74): TEMPORADAS — cada mês é uma temporada com tema e uma trilha de 12 prêmios grátis
+   (moedas, diamantes, baús, a moldura da temporada e, no fim, o tabuleiro exclusivo do mês).
+   Os pontos da temporada são o XP ganho no mês. O tabuleiro e a moldura de cada temporada só
+   saem na trilha daquele mês (não aparecem na loja nem nos baús).
+   Guardado em Dados.d.extras.temp = { mes, base, pts, ok: ['AAAA-MM:nível'], passadas: { 'AAAA-MM': pts } }.
+   Os prêmios da temporada passada ainda podem ser pegos até o fim do mês seguinte.
+   ========================================================================== */
+const TEMAS_TEMPORADA = {
+  1: { nome: 'Verão', clara: '#f7e6c4', escura: '#2fa3b5', anel: ['#fff2c8', '#f2b544', '#2fa3b5', '#9be3ee'], cor: '#2fa3b5' },
+  2: { nome: 'Carnaval', clara: '#fff0d4', escura: '#8e44c9', anel: ['#ffe066', '#e2442f', '#8e44c9', '#3fb27f'], cor: '#8e44c9' },
+  3: { nome: 'Outono', clara: '#f5e2c6', escura: '#c4652a', anel: ['#ffd9a0', '#e08a3c', '#9a4a1c', '#f2b544'], cor: '#c4652a' },
+  4: { nome: 'Chocolate', clara: '#f3e0ca', escura: '#8f5a37', anel: ['#f6dcc0', '#a8693f', '#4a2a16', '#d9a273'], cor: '#8a5232' },
+  5: { nome: 'Flores', clara: '#fde7ee', escura: '#d0577d', anel: ['#ffd6e4', '#e8709a', '#3fb27f', '#ffb3c9'], cor: '#d0577d' },
+  6: { nome: 'Festa Junina', clara: '#f6e3a8', escura: '#b5452b', anel: ['#ffe27a', '#e2442f', '#2f6fe0', '#3fb27f'], cor: '#b5452b' },
+  7: { nome: 'Inverno', clara: '#eef4fb', escura: '#5d86b5', anel: ['#ffffff', '#bcd8f2', '#5d86b5', '#2c4f7c'], cor: '#5d86b5' },
+  8: { nome: 'Pipas', clara: '#e6f3fb', escura: '#e0833a', anel: ['#9fd3ff', '#e0833a', '#e2442f', '#ffd36e'], cor: '#e0833a' },
+  9: { nome: 'Primavera', clara: '#f3f8e2', escura: '#6aa84f', anel: ['#fff27a', '#9ad66b', '#3f8a35', '#ffb3c9'], cor: '#6aa84f' },
+  10: { nome: 'Dia das Crianças', clara: '#fff3c4', escura: '#3c8de0', anel: ['#ffe066', '#3c8de0', '#e2442f', '#3fb27f'], cor: '#3c8de0' },
+  11: { nome: 'Céu estrelado', clara: '#dde1f3', escura: '#4c56a3', anel: ['#fff1b3', '#c9a2ff', '#2f3770', '#151a3d'], cor: '#4a4fa0' },
+  12: { nome: 'Festas', clara: '#f6efe0', escura: '#b8322f', anel: ['#fff1b3', '#e2442f', '#1f8a4c', '#f2b544'], cor: '#b8322f', coord: '#f2c94c' }
+};
+const TRILHA = [
+  { pts: 200, tipo: 'moedas', n: 100 }, { pts: 500, tipo: 'gemas', n: 10 }, { pts: 900, tipo: 'bau', id: 'madeira' },
+  { pts: 1500, tipo: 'moedas', n: 200 }, { pts: 2200, tipo: 'gemas', n: 20 }, { pts: 3000, tipo: 'moldura' },
+  { pts: 4000, tipo: 'bau', id: 'prata' }, { pts: 5200, tipo: 'moedas', n: 400 }, { pts: 6600, tipo: 'gemas', n: 40 },
+  { pts: 8200, tipo: 'bau', id: 'prata' }, { pts: 10000, tipo: 'bau', id: 'real' }, { pts: 12000, tipo: 'tabuleiro' }
+];
+const INICIO_TEMPORADA = '2026-12';
+const MESES_NOME = ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const mesAntes = m => { const [a, b] = m.split('-').map(Number); return b === 1 ? `${a - 1}-12` : `${a}-${String(b - 1).padStart(2, '0')}`; };
+const mesDepois = m => { const [a, b] = m.split('-').map(Number); return b === 12 ? `${a + 1}-01` : `${a}-${String(b + 1).padStart(2, '0')}`; };
+const idTemporada = m => 'tp' + m.replace('-', '');
+const temaDe = m => TEMAS_TEMPORADA[+m.slice(5, 7)];
+const nomeTemporada = m => `${temaDe(m).nome} ${m.slice(0, 4)}`;
+/* o tabuleiro e a moldura de cada temporada (do começo até o mês que vem), fora da loja e dos baús */
+(function registrarTemporadas() {
+  const fim = mesDepois(mesTxt()), css = [];
+  for (let m = INICIO_TEMPORADA, k = 0; k < 120 && m <= fim; k++, m = mesDepois(m)) {
+    const t = temaDe(m), id = idTemporada(m);
+    // bau: true = não é grátis nem vendido (os preços da loja dão 0 a quem não tem preço); só a trilha entrega
+    TABULEIROS.push({ id, nome: nomeTemporada(m), temp: m, bau: true, rar: 'lendario', clara: t.clara, escura: t.escura, coordClara: t.escura, coordEscura: t.coord || t.clara });
+    MOLDURAS.push({ id, nome: nomeTemporada(m), temp: m, rar: 'lendario' });
+    css.push(`.avatar.mold-${id}{--anel:linear-gradient(135deg,${t.anel.join(',')});background-image:radial-gradient(circle at 30% 25%,#4a556b,#20262f),var(--anel)}`);
+  }
+  const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
+})();
+
+const Temporada = {
+  d() {
+    const x = Dados.d.extras; if (!x.temp || typeof x.temp !== 'object') x.temp = {};
+    const t = x.temp; t.pts = +t.pts || 0; t.base = +t.base || 0; if (!Array.isArray(t.ok)) t.ok = []; if (!t.passadas || typeof t.passadas !== 'object') t.passadas = {};
+    return t;
+  },
+  /* os pontos da temporada são o XP ganho no mês (chamado depois de salvar os dados) */
+  atualizar() {
+    const mes = mesTxt(); if (mes < INICIO_TEMPORADA) return;
+    const t = this.d(), xp = XP.total();
+    if (!t.mes) { t.mes = mes; t.base = xp; t.pts = 0; return; }
+    if (t.mes !== mes) {
+      if (t.mes < mes) { t.passadas[t.mes] = Math.max(t.passadas[t.mes] || 0, t.pts); Object.keys(t.passadas).sort().slice(0, -2).forEach(k => delete t.passadas[k]); }
+      t.mes = mes; t.base = xp; t.pts = 0; return;
+    }
+    t.pts = Math.max(t.pts, xp - t.base);
+  },
+  pts(mes = mesTxt()) { const t = this.d(); return mes === t.mes ? t.pts : t.passadas[mes] || 0; },
+  nivel(mes = mesTxt()) { const p = this.pts(mes); return TRILHA.filter(x => p >= x.pts).length; },
+  pego(mes, n) { return this.d().ok.includes(mes + ':' + n); },
+  /* prêmios alcançados e ainda não pegos: os desta temporada e os da passada */
+  pendentes() {
+    const out = [];
+    for (const mes of [mesAntes(mesTxt()), mesTxt()]) { if (mes < INICIO_TEMPORADA) continue; TRILHA.forEach((x, i) => { if (this.pts(mes) >= x.pts && !this.pego(mes, i)) out.push({ mes, n: i }); }); }
+    return out;
+  },
+  fim() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime(); },
+  /* junta dois aparelhos: o mês mais novo; no mesmo mês, a base menor e os pontos maiores; prêmios pegos somados */
+  juntar(a, b) {
+    a = a || {}; b = b || {};
+    const r = { ok: [...new Set([].concat(a.ok || [], b.ok || []))].slice(-80), passadas: Object.assign({}, a.passadas || {}) };
+    for (const k in b.passadas || {}) r.passadas[k] = Math.max(r.passadas[k] || 0, b.passadas[k]);
+    const ma = a.mes || '', mb = b.mes || '';
+    if (ma === mb) Object.assign(r, { mes: ma || undefined, base: Math.min(+a.base || 0, +b.base || 0), pts: Math.max(+a.pts || 0, +b.pts || 0) });
+    else {
+      const n = ma > mb ? a : b, v = ma > mb ? b : a;
+      Object.assign(r, { mes: n.mes, base: +n.base || 0, pts: +n.pts || 0 });
+      if (v.mes) r.passadas[v.mes] = Math.max(r.passadas[v.mes] || 0, +v.pts || 0);
+    }
+    return r;
+  },
+  textoPremio(x, mes) {
+    if (x.tipo === 'moedas') return { ic: ic('moeda', 'cor-moeda'), txt: `${x.n} moedas` };
+    if (x.tipo === 'gemas') return { ic: ic('gema', 'cor-gema'), txt: `${x.n} diamantes` };
+    if (x.tipo === 'bau') return { ic: ic('bau', 'cor-bau'), txt: NOME_BAU[x.id] };
+    const t = temaDe(mes);
+    if (x.tipo === 'moldura') return { ic: `<span class="tp-anel" style="background:linear-gradient(135deg,${t.anel.join(',')})"></span>`, txt: 'Moldura ' + t.nome };
+    return { ic: `<span class="tp-mini" style="--a:${t.clara};--b:${t.escura}"><i></i><i></i><i></i><i></i></span>`, txt: 'Tabuleiro ' + t.nome };
+  },
+  /* entrega um prêmio da trilha */
+  async pegar(mes, n) {
+    if (this.pegando || this.pego(mes, n) || !TRILHA[n] || this.pts(mes) < TRILHA[n].pts) return;
+    this.pegando = true;
+    try {
+      const x = TRILHA[n], t = this.d(), d = Dados.d, id = idTemporada(mes);
+      t.ok.push(mes + ':' + n); t.ok = t.ok.slice(-80);
+      if (x.tipo === 'moedas') { Dados.salvar(); Moedas.ganhar(x.n, 'trilha da temporada'); }
+      else if (x.tipo === 'gemas') { const l = Livro.meu(); l.gg = (l.gg || 0) + x.n; Livro.recalcular(); Dados.salvar(); App.atualizarTopo(true); aviso(`+${x.n} diamantes · trilha da temporada`); Som.tocar('moeda'); }
+      else if (x.tipo === 'bau') { Dados.salvar(); await Loja.abrirBau(x.id, 1, false, []); }
+      else {
+        const tab = x.tipo === 'tabuleiro', tm = temaDe(mes);
+        d.itens[(tab ? 'tab-' : 'mold-') + id] = 1; Dados.salvar(); Som.tocar('conquista');
+        const fig = tab ? `<span class="tp-mini grande" style="--a:${tm.clara};--b:${tm.escura}">${'<i></i>'.repeat(16)}</span>` : htmlAvatar(d.perfil.avatar, id, 96);
+        const usar = await modal(tab ? 'Tabuleiro exclusivo!' : 'Moldura da temporada!', `<div class="pm-pop">${fig}<p>Você ganhou ${tab ? 'o tabuleiro' : 'a moldura'} <b>${esc(nomeTemporada(mes))}</b>. ${tab ? 'Ele' : 'Ela'} só sai na trilha desta temporada.</p></div>`,
+          [{ txt: 'Depois', val: false }, { txt: 'Usar agora', cls: 'pri', val: true }], true);
+        if (usar) { if (tab) { d.tabuleiro = id; aplicarVisual(); } else { d.perfil.moldura = id; if (Nuvem.publicarPerfil) Nuvem.publicarPerfil(); } Dados.salvar(); App.atualizarTopo(); }
+      }
+    } finally { this.pegando = false; }
+    if (App.atual === 'temporada') this.tela();
+  },
+
+  /* ---------- tela ---------- */
+  tela() {
+    this.atualizar();
+    const mes = mesTxt();
+    App.cabecalho('Temporada', 'menu');
+    if (mes < INICIO_TEMPORADA) { $('#tela').innerHTML = '<div class="pilha estreito"><div class="cartao final"><b>As temporadas começam em dezembro</b></div></div>'; return; }
+    const t = temaDe(mes), pts = this.pts(mes), nv = this.nivel(mes), prox = TRILHA[nv], antes = nv ? TRILHA[nv - 1].pts : 0;
+    const ant = mesAntes(mes), pendAnt = TRILHA.map((x, i) => i).filter(i => ant >= INICIO_TEMPORADA && this.pts(ant) >= TRILHA[i].pts && !this.pego(ant, i));
+    $('#tela').innerHTML = `<div class="estreito temporada">
+      <section class="cab-mod cab-temp" style="--tc:${t.cor}"><div class="cm-tx"><span class="cm-etq">Temporada de ${MESES_NOME[+mes.slice(5)]}</span><h2 class="contorno">${esc(t.nome)}</h2>
+        <span class="sub2">Todo XP que você ganha neste mês vale pontos na trilha. São ${TRILHA.length} prêmios grátis, e o último é o tabuleiro exclusivo da temporada.</span>
+        <span class="tp-fim">${ic('relogio', 'cor-branco')}acaba em ${tempoCurto(this.fim() - Date.now())}</span></div>
+        <div class="num-g tp-nv">${nv}<small>/${TRILHA.length}</small><span>nível</span></div></section>
+      <div class="cartao tp-pts"><div><b>${fmtN(pts)}</b> pontos</div><span class="barra"><i style="width:${prox ? Math.round((pts - antes) / (prox.pts - antes) * 100) : 100}%"></i></span>
+        <small class="sub">${prox ? `Faltam ${fmtN(prox.pts - pts)} para o nível ${nv + 1}` : 'Trilha completa! Parabéns.'}</small></div>
+      ${pendAnt.length ? `<div class="cartao tp-ant"><b>Prêmios da temporada passada (${esc(temaDe(ant).nome)})</b><p class="sub">Você chegou neles e ainda não pegou. Dá para pegar até o fim deste mês.</p>
+        <div class="tp-ant-l">${pendAnt.map(i => { const p = this.textoPremio(TRILHA[i], ant); return `<button class="bt peq pri" data-pegar="${ant}:${i}">${p.ic}${esc(p.txt)}</button>`; }).join('')}</div></div>` : ''}
+      <ol class="tp-trilha" aria-label="Trilha de prêmios">${TRILHA.map((x, i) => { const p = this.textoPremio(x, mes), alc = pts >= x.pts, pego = this.pego(mes, i);
+        return `<li class="tp-it${alc ? ' alc' : ''}${pego ? ' pego' : ''}${i === TRILHA.length - 1 ? ' final' : ''}"><span class="tp-n">${i + 1}</span><span class="tp-ic">${p.ic}</span>
+          <span class="tp-tx"><b>${esc(p.txt)}</b><small>${fmtN(x.pts)} pontos</small></span>
+          ${pego ? `<span class="tp-ok">${ic('ok', 'cor-verde')}<small>Pego</small></span>` : alc ? `<button class="bt pri peq" data-pegar="${mes}:${i}">Pegar</button>` : `<span class="tp-trava">${ic('cadeado', 'cor-cinza')}</span>`}</li>`; }).join('')}</ol>
+      <p class="sub tp-nota">O tabuleiro e a moldura de cada temporada não aparecem na loja nem nos baús: só quem chega na trilha daquele mês ganha.</p></div>`;
+    $('#tela').onclick = ev => { if (modalAberto()) return; const b = ev.target.closest('[data-pegar]'); if (b) { const [m, n] = b.dataset.pegar.split(':'); this.pegar(m, +n); } };
+    App.aoSair = () => { $('#tela').onclick = null; };
+  },
+  /* cartão da tela inicial */
+  cartao() {
+    const mes = mesTxt(); if (mes < INICIO_TEMPORADA) return '';
+    this.atualizar();
+    const t = temaDe(mes), nv = this.nivel(mes), pend = this.pendentes().length;
+    return `<button class="cartao tp-cartao" data-ir="temporada" style="--tc:${t.cor}"><span class="tp-mini" style="--a:${t.clara};--b:${t.escura}"><i></i><i></i><i></i><i></i></span>
+      <span class="tx"><b>Temporada ${esc(t.nome)}</b><span class="sub">Nível ${nv} de ${TRILHA.length} na trilha</span></span>
+      ${pend ? `<span class="bolinha">${pend}</span>` : ''}${ic('seta')}</button>`;
+  }
+};
+
+/* =====================================================================
+   v75 (D6): APOIE O TRAINERX — monetização só cosmética
+   - Nada que ensina fica bloqueado e não há anúncio. Não se vende diamante nem baú
+     (baú é sorteio; a lei ECA Digital proíbe caixa de recompensa paga em jogo que criança usa).
+   - 3 níveis (Bronze, Prata e Ouro). Cada nível traz os itens dos níveis de baixo.
+   - Pagamento por Pix manual: a tela mostra a chave Pix do desenvolvedor (ele mesmo digita em
+     Modo dev > Apoio) e o código "copia e cola" com o valor. O jogador manda o comprovante;
+     o desenvolvedor abre o jogador no modo dev e toca "Dar apoio" (grava em ajustes/{uid},
+     o mesmo caminho que já dá moedas e itens — regra do Firestore: só o desenvolvedor grava).
+   - Itens: 'ap-bronze' / 'ap-prata' / 'ap-ouro' marcam o nível; as molduras e os tabuleiros são
+     itens normais (mold-apb, mold-app, mold-apo, tab-app, tab-apo) que não aparecem na loja nem nos baús.
+   ===================================================================== */
+const NIVEIS_APOIO = [
+  { id: 'bronze', nome: 'Bronze', preco: 9.9, cor: '#d08a4e', itens: ['mold-apb'] },
+  { id: 'prata', nome: 'Prata', preco: 19.9, cor: '#c3ccd8', itens: ['mold-apb', 'mold-app', 'tab-app'] },
+  { id: 'ouro', nome: 'Ouro', preco: 39.9, cor: '#f5c33b', itens: ['mold-apb', 'mold-app', 'tab-app', 'mold-apo', 'tab-apo'] }
+];
+
+(function registrarApoio() {
+  // bau: true = não é grátis nem vendido na loja (os preços da loja dão 0 a quem não tem preço)
+  TABULEIROS.push(
+    { id: 'app', nome: 'Prata do apoiador', ap: 'prata', bau: true, rar: 'lendario',
+      clara: 'radial-gradient(circle at 25% 20%,#ffffff 0,#eef1f6 50%,#dfe4ec 100%)',
+      escura: 'linear-gradient(135deg,#9aa6b8,#6f7c90)', coordClara: '#6f7c90', coordEscura: '#eef1f6',
+      pecas: { wf: '#ffffff', ws: '#4b5566', wd: '#4b5566', bf: '#2a3140', bs: '#d9e0ea', bd: '#d9e0ea' } },
+    { id: 'apo', nome: 'Ouro do apoiador', ap: 'ouro', bau: true, rar: 'lendario',
+      clara: 'linear-gradient(135deg,#fbecc0,#f0d27e)', escura: 'linear-gradient(135deg,#3d2a1c,#22170f)', coordClara: '#7a5418', coordEscura: '#f0d27e',
+      pecas: { wf: '#fff6d8', ws: '#8a6510', wd: '#8a6510', bf: '#2b1d12', bs: '#f0c24a', bd: '#f0c24a' } }
+  );
+  MOLDURAS.push(
+    { id: 'apb', nome: 'Estrela de bronze', ap: 'bronze', rar: 'epico' },
+    { id: 'app', nome: 'Estrela de prata', ap: 'prata', rar: 'lendario' },
+    { id: 'apo', nome: 'Estrela de ouro', ap: 'ouro', rar: 'lendario' }
+  );
+  // selo ao lado do nome: mostra só o nível mais alto
+  const nivel = d => Apoio.nivel(d);
+  SELOS.splice(2, 0,
+    { id: 'apo', txt: 'Apoiador', desc: 'Apoia o TrainerX (nível Ouro)', tem: d => nivel(d) === 'ouro' },
+    { id: 'app', txt: 'Apoiador', desc: 'Apoia o TrainerX (nível Prata)', tem: d => nivel(d) === 'prata' },
+    { id: 'apb', txt: 'Apoiador', desc: 'Apoia o TrainerX (nível Bronze)', tem: d => nivel(d) === 'bronze' });
+  SELO_IC.apo = SELO_IC.app = SELO_IC.apb = 'coroa';
+})();
+
+/* ---------- Pix "copia e cola" (BR Code do Banco Central, Pix estático com valor) ---------- */
+const Pix = {
+  campo: (id, v) => id + String(v.length).padStart(2, '0') + v,
+  crc(s) {   // CRC16-CCITT (0xFFFF, polinômio 0x1021)
+    let c = 0xFFFF;
+    for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
+    return c.toString(16).toUpperCase().padStart(4, '0');
+  },
+  /* nome e cidade do recebedor: sem acento e no tamanho que o Pix aceita */
+  limpar: (s, n) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 .-]/g, '').replace(/\s+/g, ' ').trim().slice(0, n).trim(),
+  /* arruma a chave conforme o tipo; devolve '' se não parece válida */
+  chave(tipo, v) {
+    v = String(v || '').trim(); const dg = v.replace(/\D/g, '');
+    if (tipo === 'cpf') return dg.length === 11 || dg.length === 14 ? dg : '';
+    if (tipo === 'cel') { const n = dg.length >= 12 && dg.startsWith('55') ? dg : '55' + dg; return n.length === 12 || n.length === 13 ? '+' + n : ''; }
+    if (tipo === 'email') { v = v.toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && v.length <= 77 ? v : ''; }
+    v = v.toLowerCase(); return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v) ? v : '';
+  },
+  codigo({ chave, nome, cidade, valor, txid }) {
+    const f = this.campo, id = String(txid || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***';
+    const s = f('00', '01') + f('26', f('00', 'br.gov.bcb.pix') + f('01', chave)) + f('52', '0000') + f('53', '986') + (valor > 0 ? f('54', valor.toFixed(2)) : '')
+      + f('58', 'BR') + f('59', this.limpar(nome, 25) || 'TRAINERX') + f('60', this.limpar(cidade, 15) || 'BRASIL') + f('62', f('05', id)) + '6304';
+    return s + this.crc(s);
+  }
+};
+
+/* o que cada nível traz de novo (para mostrar na tela) */
+const ITENS_APOIO = {
+  bronze: ['Moldura <b>Estrela de bronze</b>', 'Selo <b>Apoiador</b> ao lado do nome (aparece no ranking e na guilda)'],
+  prata: ['Moldura <b>Estrela de prata</b>', 'Tabuleiro <b>Prata do apoiador</b>, com peças prateadas', 'Selo <b>Apoiador</b> prateado', 'Tudo do Bronze'],
+  ouro: ['Moldura <b>Estrela de ouro</b>, com brilho', 'Tabuleiro <b>Ouro do apoiador</b>, com peças douradas', 'Selo <b>Apoiador</b> dourado', 'Tudo do Prata e do Bronze']
+};
+const MOLD_APOIO = { bronze: 'apb', prata: 'app', ouro: 'apo' };
+const TAB_APOIO = { prata: 'app', ouro: 'apo' };
+
+const Apoio = {
+  CHAVE: 'trainer-xadrez-apoio', cfg: undefined,
+  nivel(d = Dados.d) { const it = (d && d.itens) || {}; return it['ap-ouro'] ? 'ouro' : it['ap-prata'] ? 'prata' : it['ap-bronze'] ? 'bronze' : ''; },
+  idx: n => NIVEIS_APOIO.findIndex(x => x.id === n),
+  nv: id => NIVEIS_APOIO.find(x => x.id === id),
+  /* configuração do Pix (config/apoio, gravada pelo desenvolvedor); a cópia fica no aparelho */
+  config() {
+    if (this.cfg === undefined) { try { this.cfg = JSON.parse(localStorage.getItem(this.CHAVE) || 'null'); } catch (e) { this.cfg = null; } }
+    return this.cfg;
+  },
+  async ler() {
+    if (!Nuvem.db) return this.config();
+    try {
+      const s = await Promise.race([Nuvem.db.collection('config').doc('apoio').get(), espera(8000).then(() => { throw new Error('tempo'); })]);
+      this.cfg = s.exists ? s.data() : null;
+      try { if (this.cfg) localStorage.setItem(this.CHAVE, JSON.stringify(this.cfg)); else localStorage.removeItem(this.CHAVE); } catch (e) { /* ignora */ }
+    } catch (e) { /* sem internet: usa a cópia */ }
+    return this.config();
+  },
+  aberto() { const c = this.config(); return !!(c && c.chave); },
+  preco(id) { const c = this.config(), v = c && c.precos && +c.precos[id]; return v > 0 ? v : this.nv(id).preco; },
+  reais: v => 'R$ ' + v.toFixed(2).replace('.', ','),
+  /* quanto pagar: quem já é apoiador paga só a diferença para subir de nível */
+  aPagar(id) { const at = this.nivel(); if (!at || this.idx(at) >= this.idx(id)) return this.preco(id); return Math.max(0, Math.round((this.preco(id) - this.preco(at)) * 100) / 100); },
+
+  /* cartão na aba Destaques da loja */
+  cartaoLoja() {
+    const at = this.nivel();
+    return `<section class="cartao ap-loja"><span class="ap-coracao">${phIc('coracao')}</span><span class="tx"><b>Apoie o TrainerX</b>
+      <small>${at ? `Você é apoiador ${this.nv(at).nome}. Obrigado!` : 'Molduras, tabuleiros e o selo Apoiador. Só enfeite, nada que dá vantagem.'}</small></span>
+      <button class="bt pri peq" data-ir-lj="apoio">${at ? 'Ver' : 'Apoiar'}</button></section>`;
+  },
+  tela() {
+    App.cabecalho('Apoie o TrainerX', 'loja');
+    this.pintar();
+    if (!this.lendo) { this.lendo = true; this.ler().then(() => { this.lendo = false; if (App.atual === 'apoio' && !Folha.aberta()) this.pintar(); }); }
+  },
+  pintar() {
+    const d = Dados.d, at = this.nivel(), av = d.perfil.avatar || 'wn';
+    const card = n => {
+      const tem = !!at && this.idx(at) >= this.idx(n.id), t = TAB_APOIO[n.id] && TABULEIROS.find(x => x.id === TAB_APOIO[n.id]), valor = this.aPagar(n.id), sobe = !!at && !tem;
+      return `<section class="cartao ap-nv ap-${n.id}${tem ? ' tem' : ''}" style="--ap:${n.cor}">
+        <div class="ap-cab"><b class="ap-nome">${n.nome}</b><span class="ap-preco">${this.reais(this.preco(n.id))}</span></div>
+        <div class="ap-prev">${htmlAvatar(av, MOLD_APOIO[n.id], 64)}${t ? `<span class="ap-tab">${Loja.miniTabuleiro(t)}</span>` : ''}${Selos.um(MOLD_APOIO[n.id])}</div>
+        <ul class="ap-lista">${ITENS_APOIO[n.id].map(x => `<li>${ic('ok', 'cor-verde')}<span>${x}</span></li>`).join('')}</ul>
+        ${tem ? `<div class="ap-ja">${ic('ok', 'cor-verde')}<b>Você já tem</b></div>`
+          : `<button class="bt pri ap-bt" data-apoiar="${n.id}">${phIc('coracao')}<span>${sobe ? `Subir para ${n.nome} · ${this.reais(valor)}` : `Apoiar com Pix · ${this.reais(valor)}`}</span></button>`}
+      </section>`;
+    };
+    $('#tela').innerHTML = `<div class="pilha estreito ap-tela">
+      <div class="cartao ap-intro"><span class="ap-coracao">${phIc('coracao')}</span><div>
+        <h2>O TrainerX é grátis e sem anúncios</h2>
+        <p>Tudo que ensina continua grátis para sempre. Quem quiser ajudar a manter o jogo ganha itens só de enfeite: eles não dão vantagem em partida, ranking nem torneio.</p></div></div>
+      ${at ? `<div class="cartao ap-obrigado">${htmlAvatar(av, MOLD_APOIO[at], 52)}<div><b>Você é apoiador ${this.nv(at).nome}. Obrigado!</b><small>As molduras e os tabuleiros estão em Perfil &gt; Visual.</small></div></div>` : ''}
+      ${NIVEIS_APOIO.map(card).join('')}
+      <p class="sub ap-nota">Cada nível traz os itens dos níveis de baixo. O pagamento é por Pix, direto para o desenvolvedor do jogo, e os itens são liberados à mão depois que ele confere o pagamento. Não vendemos diamantes nem baús.</p>
+    </div>`;
+    $('#tela').onclick = e => { const b = e.target.closest('[data-apoiar]'); if (b) this.pagar(b.dataset.apoiar); };
+    App.aoSair = () => { $('#tela').onclick = null; };
+  },
+  async pagar(id) {
+    const u = Nuvem.usuario, n = this.nv(id);
+    if (!u || u.isAnonymous) {
+      if (await modal('Entre com a sua conta', 'Para apoiar, entre com uma conta (Google ou e-mail). Assim os itens ficam guardados nela e aparecem em todos os seus aparelhos.', [{ txt: 'Agora não', val: false }, { txt: 'Entrar', cls: 'pri', val: true }])) App.ir('conta');
+      return;
+    }
+    if (!this.aberto()) await this.ler();
+    if (!this.aberto()) { modal('Ainda não abriu', 'O apoio pelo Pix ainda não está aberto. Volte em breve!', [{ txt: 'Ok', cls: 'pri', val: 1 }]); return; }
+    const c = this.config(), at = this.nivel(), valor = this.aPagar(id), cod = u.uid;
+    const pix = Pix.codigo({ chave: c.chave, nome: c.nome, cidade: c.cidade, valor, txid: cod });
+    const msg = `Oi! Fiz o Pix de ${this.reais(valor)} para o apoio ${n.nome} do TrainerX. Meu nome no jogo: ${nomeJogador()}. Meu código: ${cod}`;
+    const ct = String(c.contato || '').trim(), dg = ct.replace(/\D/g, '');
+    const link = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct) ? `mailto:${ct}?subject=${encodeURIComponent('Apoio ' + n.nome + ' TrainerX')}&body=${encodeURIComponent(msg)}`
+      : !/[a-z]/i.test(ct) && dg.length >= 10 && dg.length <= 13 ? `https://wa.me/${dg.length <= 11 ? '55' + dg : dg}?text=${encodeURIComponent(msg)}` : '';
+    const caixa = (rot, val, k) => `<div class="ap-caixa"><small>${rot}</small><code>${esc(val)}</code><button class="bt peq" data-copiar="${k}">${phIc('copiar')}Copiar</button></div>`;
+    Folha.abrir(`<div class="ap-folha" style="--ap:${n.cor}">
+      <h3>Apoio ${n.nome} · ${this.reais(valor)}</h3>
+      ${at && this.idx(at) < this.idx(id) ? `<p class="sub">Você já é ${this.nv(at).nome}: paga só a diferença.</p>` : ''}
+      <ol class="ap-passos">
+        <li><b>Pague com Pix.</b> No app do seu banco, escolha Pix &gt; <i>Copia e cola</i> e cole este código (o valor já vem certo):
+          ${caixa('Pix copia e cola', pix, 'pix')}
+          <span class="sub">Ou use a chave Pix e digite ${this.reais(valor)}:</span>
+          ${caixa('Chave Pix' + (c.nome ? ' · ' + esc(Pix.limpar(c.nome, 25)) : ''), c.chave, 'chave')}</li>
+        <li><b>Mande o comprovante</b> com o seu código de jogador${ct ? ` para <b>${esc(ct)}</b>` : ''}:
+          ${caixa('Seu código', cod, 'cod')}
+          ${link ? `<a class="bt pri ap-enviar" href="${esc(link)}" target="_blank" rel="noopener">${phIc('enviar')}${link.startsWith('mailto') ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp'}</a>` : `<button class="bt ap-enviar" data-copiar="msg">${phIc('copiar')}Copiar a mensagem</button>`}</li>
+        <li><b>Pronto.</b> Quando o desenvolvedor conferir o pagamento, os itens aparecem sozinhos e você recebe um aviso.</li>
+      </ol></div>`);
+    const vals = { pix, chave: c.chave, cod, msg };
+    $('#folha .ap-folha').onclick = e => { const b = e.target.closest('[data-copiar]'); if (b) this.copiar(vals[b.dataset.copiar], b); };
+  },
+  async copiar(txt, b) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+      try { const t = document.createElement('textarea'); t.value = txt; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (e2) { ok = false; }
+    }
+    aviso(ok ? 'Copiado!' : 'Não consegui copiar: segure o texto para copiar.');
+    if (ok && b) { b.classList.add('copiado'); setTimeout(() => b.classList.remove('copiado'), 1500); }
+  },
+  /* chamado quando chegam os ajustes do desenvolvedor: virou apoiador (ou subiu de nível)? */
+  conferir() {
+    // vale a hora em que o desenvolvedor deu o nível (extras.adm guarda: + deu, - tirou); agradece uma vez por liberação
+    const x = Dados.d.extras, feito = x.adm || {}, n = this.nivel();
+    const quando = Math.max(0, ...NIVEIS_APOIO.map(v => +feito['ap-' + v.id] || 0));
+    if (!n || quando <= (x.apVisto || 0)) return;
+    if (modalAberto()) { clearTimeout(this.tConf); this.tConf = setTimeout(() => this.conferir(), 2000); return; }
+    x.apVisto = quando; Dados.salvar(); this.agradecer(n);
+  },
+  async agradecer(n) {
+    const N = this.nv(n), d = Dados.d, m = MOLD_APOIO[n];
+    Som.tocar('vitoria');
+    const usar = await modal('Obrigado por apoiar!', `<div class="ap-pop" style="--ap:${N.cor}">${htmlAvatar(d.perfil.avatar || 'wn', m, 92)}<p>Você agora é <b>apoiador ${N.nome}</b> do TrainerX. Os seus itens novos:</p>
+      <ul class="ap-lista">${ITENS_APOIO[n].map(x => `<li>${ic('ok', 'cor-verde')}<span>${x}</span></li>`).join('')}</ul></div>`,
+      [{ txt: 'Depois', val: false }, { txt: 'Usar a moldura', cls: 'pri', val: true }], true);
+    if (usar) { d.perfil.moldura = m; Dados.salvar(); aplicarVisual(); App.atualizarTopo(true); if (['menu', 'perfil', 'apoio'].includes(App.atual)) App.ir(App.atual); aviso('Moldura nova no seu perfil!'); }
+  }
+};
+
+/* ---------- tela do desenvolvedor: chave Pix, contato e preços ---------- */
+const DevApoio = {
+  tela() {
+    if (!Dev.ativo) { App.ir('menu'); return; }
+    App.cabecalho('Apoio (Pix)', 'dev');
+    const c = Apoio.config() || {}, pr = c.precos || {};
+    const tipos = [['aleatoria', 'Chave aleatória'], ['email', 'E-mail'], ['cel', 'Celular'], ['cpf', 'CPF ou CNPJ']];
+    const campo = (id, rot, v, extra = '') => `<label class="ap-dev-l"><span>${rot}</span><input class="campo" id="${id}" value="${esc(v || '')}" ${extra}></label>`;
+    $('#tela').innerHTML = `<div class="pilha estreito ap-dev">
+      <div class="cartao dev-cab"><span class="selo-dev">DEV</span><div><b>Apoio pelo Pix</b><div class="sub">O que você salvar aqui aparece na tela "Apoie o TrainerX" de todos os jogadores.</div></div></div>
+      <div class="cartao pilha">
+        <p class="sub ap-dev-aviso">A chave Pix fica visível para os jogadores (é assim que o Pix funciona). Se não quiser mostrar o seu CPF ou telefone, crie uma <b>chave aleatória</b> no app do seu banco e use ela aqui.</p>
+        <label class="ap-dev-l"><span>Tipo da chave</span><select class="campo" id="ap-tipo">${tipos.map(([k, t]) => `<option value="${k}"${(c.tipo || 'aleatoria') === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        ${campo('ap-chave', 'Chave Pix', c.chave, 'autocomplete="off" spellcheck="false"')}
+        ${campo('ap-nome', 'Nome de quem recebe (como no banco)', c.nome, 'maxlength="25" autocomplete="off"')}
+        ${campo('ap-cidade', 'Cidade', c.cidade, 'maxlength="15" autocomplete="off"')}
+        ${campo('ap-contato', 'Onde o jogador manda o comprovante (WhatsApp ou e-mail)', c.contato, 'autocomplete="off"')}
+      </div>
+      <div class="cartao pilha"><h3>Preços (em reais)</h3>
+        ${NIVEIS_APOIO.map(n => campo('ap-p-' + n.id, n.nome, (+pr[n.id] > 0 ? +pr[n.id] : n.preco).toFixed(2).replace('.', ','), 'inputmode="decimal"')).join('')}</div>
+      <div class="pc-bts"><button class="bt" data-ap-ver="1">Ver como o jogador vê</button><button class="bt pri" data-ap-salvar="1">Salvar</button></div>
+      <p class="sub">Para liberar os itens de quem pagou: Modo dev &gt; Contas dos jogadores, procure pelo nome ou cole o código que o jogador mandou, e use a linha <b>Apoio</b>.</p></div>`;
+    $('#tela').onclick = e => {
+      if (e.target.closest('[data-ap-salvar]')) this.salvar();
+      else if (e.target.closest('[data-ap-ver]')) App.ir('apoio');
+    };
+    App.aoSair = () => { $('#tela').onclick = null; };
+  },
+  montar() {
+    const v = id => ($('#' + id).value || '').trim(), tipo = v('ap-tipo'), chave = Pix.chave(tipo, v('ap-chave'));
+    if (!chave) return { erro: 'A chave Pix não parece certa para o tipo escolhido.' };
+    const nome = Pix.limpar(v('ap-nome'), 25), cidade = Pix.limpar(v('ap-cidade'), 15);
+    if (nome.length < 2) return { erro: 'Escreva o nome de quem recebe.' };
+    if (cidade.length < 2) return { erro: 'Escreva a cidade.' };
+    const precos = {};
+    for (const n of NIVEIS_APOIO) {
+      const p = Math.round(parseFloat(v('ap-p-' + n.id).replace(/\./g, '').replace(',', '.')) * 100) / 100;
+      if (!(p >= 1 && p <= 9999)) return { erro: `O preço do ${n.nome} precisa ser de R$ 1,00 a R$ 9.999,00.` };
+      precos[n.id] = p;
+    }
+    if (!(precos.bronze < precos.prata && precos.prata < precos.ouro)) return { erro: 'Os preços precisam subir: Bronze < Prata < Ouro.' };
+    return { doc: { tipo, chave, nome, cidade, contato: v('ap-contato').slice(0, 80), precos, t: Date.now() } };
+  },
+  async salvar() {
+    const r = this.montar(); if (r.erro) { aviso(r.erro, 4000); return; }
+    const b = $('[data-ap-salvar]'); b.disabled = true;
+    try {
+      await Nuvem.db.collection('config').doc('apoio').set(r.doc);
+      Apoio.cfg = r.doc; try { localStorage.setItem(Apoio.CHAVE, JSON.stringify(r.doc)); } catch (e) { /* ignora */ }
+      aviso('Salvo! Já vale para todos.'); Som.tocar('acerto');
+    } catch (e) { aviso('Não consegui salvar: ' + msgErro(e), 4500); }
+    b.disabled = false;
+  }
+};
+
 /* =====================================================================
    MODO DESENVOLVEDOR
    Só liga para a conta do dono do jogo (entrada com Google, e-mail verificado).
@@ -14903,6 +15417,7 @@ const Dev = {
         <div class="dev-def"><input class="campo" id="dev-busca" type="search" placeholder="Nome do jogador" autocomplete="off" enterkeyhint="search" aria-label="Nome do jogador"><button class="bt pri" data-acao="buscar">Procurar</button></div>
         <div id="dev-achados" class="pilha" style="gap:6px"></div></div>
       <button class="linha-menu cor-neutra cartao" data-ir-precos="1"><span class="tx"><b>Preços do jogo</b><small>Baús, itens, especiais, trocas e guilda</small></span>${SETA}</button>
+      <button class="linha-menu cor-neutra cartao" data-ir-apoio="1"><span class="tx"><b>Apoio (Pix)</b><small>Chave Pix, contato e preços do apoio</small></span>${SETA}</button>
       ${bloco('moedas', 'Moedas', MOEDA, d.moedas)}
       ${bloco('gemas', 'Gemas', '<svg class="gema" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg>', d.gemas || 0, 'As gemas ainda não aparecem no jogo. Quando essa função existir, o saldo definido aqui já vale.')}
       ${bloco('xp', 'XP', XP.selo(XP.nivel(XP.total()).n, 30), XP.total(), 'Nível ' + XP.nivel(XP.total()).n + '. O XP só aumenta.')}
@@ -14922,6 +15437,7 @@ const Dev = {
     $('#tela').onclick = async e => {
       if (e.target.closest('[data-acao="buscar"]')) { DevAdm.buscar($('#dev-busca').value); return; }
       if (e.target.closest('[data-ir-precos]')) { App.ir('devPrecos'); return; }
+      if (e.target.closest('[data-ir-apoio]')) { App.ir('devApoio'); return; }
       const ach = e.target.closest('[data-adm-i]'); if (ach) { DevAdm.abrir(DevAdm.achados[+ach.dataset.admI]); return; }
       const cx = e.target.closest('.dev-saldo'), tipo = cx && cx.dataset.tipo, atual = tipo === 'gemas' ? Dados.d.gemas || 0 : tipo === 'xp' ? XP.total() : Dados.d.moedas;
       if (e.target.closest('[data-acao="definir"]')) {
@@ -14967,6 +15483,7 @@ const AjustesDev = {
           Livro.recalcular(); Dados.salvar(); aplicarVisual(); App.atualizarTopo(true);
           if (['menu', 'perfil', 'loja', 'visual'].includes(App.atual)) App.ir(App.atual);
         }
+        Apoio.conferir();
         this.avisar();
       }, () => { /* sem permissão ou sem internet: tenta de novo na próxima entrada */ });
     } catch (e) { /* ignora */ }
@@ -14995,10 +15512,12 @@ const AjustesDev = {
   mostrados: [],
   avisar() {
     const a = this.doc, x = Dados.d.extras; if (!a || !Array.isArray(a.log)) return;
-    const novos = a.log.filter(m => m.t > (x.admVisto || 0)); if (!novos.length) return;
+    const todos = a.log.filter(m => m.t > (x.admVisto || 0)); if (!todos.length) return;
+    const novos = todos.filter(m => !m.ap);   // v75: o apoio tem a janela própria (Apoio.conferir)
+    if (!novos.length) { x.admVisto = Math.max(...todos.map(m => m.t)); Dados.salvar(); return; }
     const lista = $('#modal:not(.oculto) .adm-lista');
     if (!lista && modalAberto()) { clearTimeout(this.tAviso); this.tAviso = setTimeout(() => this.avisar(), 2000); return; }   // outra janela aberta: espera
-    x.admVisto = Math.max(...novos.map(m => m.t)); Dados.salvar();
+    x.admVisto = Math.max(...todos.map(m => m.t)); Dados.salvar();
     // várias mudanças seguidas: a mesma janela vai juntando a lista
     this.mostrados = (lista ? this.mostrados : []).concat(novos).slice(-10);
     const itens = this.mostrados.map(m => `<li>${esc(m.txt)}</li>`).join('');
@@ -15036,6 +15555,9 @@ const DevAdm = {
       ${linha('moedas', 'Moedas')}${linha('gemas', 'Diamantes')}${linha('xp', 'XP')}
       <div class="adm-linha adm-item"><b>Item</b><select class="campo" id="adm-item" aria-label="Item">${cat.map(x => `<option value="${esc(x.chave)}">${esc(TIPO_ITEM[x.tipo] + ': ' + x.nome)}${tem(x) ? ' ✓ (tem)' : ''}</option>`).join('')}</select>
         <button class="bt peq verde" data-adm="dar-item">Dar</button><button class="bt peq perigo" data-adm="tirar-item">Tirar</button></div>
+      <div class="adm-linha adm-item adm-apoio"><b>Apoio</b><select class="campo" id="adm-ap" aria-label="Nível de apoio">${NIVEIS_APOIO.map(n => `<option value="${n.id}">${n.nome}</option>`).join('')}</select>
+        <button class="bt peq verde" data-adm="dar-ap">Dar</button><button class="bt peq perigo" data-adm="tirar-ap">Tirar</button></div>
+      <p class="sub adm-ap-sit">${c && typeof c === 'object' ? (Apoio.nivel(c) ? `Hoje é apoiador <b>${Apoio.nv(Apoio.nivel(c)).nome}</b>.` : 'Ainda não é apoiador.') : ''} "Dar" libera o nível e tudo dos níveis de baixo; "Tirar" tira todos os itens de apoiador.</p>
       <p class="sub">Vale na hora se o jogador estiver com o jogo aberto; senão, quando ele abrir. Ele recebe um aviso do que mudou.</p></div>`;
     const atual = Folha.aberta() && $('#folha .adm-folha');
     if (atual) { const sel = $('#adm-item'), v = sel && sel.value; atual.outerHTML = html; if (v) $('#adm-item').value = v; }
@@ -15046,7 +15568,12 @@ const DevAdm = {
     const b = e.target.closest('[data-adm]'); if (!b) return;
     const ac = b.dataset.adm, p = this.p, NOMES = { moedas: 'moedas', gemas: 'diamantes', xp: 'XP' };
     let op;
-    if (ac === 'dar-item' || ac === 'tirar-item') {
+    if (ac === 'dar-ap') {
+      const n = Apoio.nv($('#adm-ap').value); if (!n) return;
+      op = { itens: ['ap-' + n.id].concat(n.itens), dar: true, ap: 1, txt: `Virou apoiador ${n.nome} do TrainerX` };
+    } else if (ac === 'tirar-ap') {
+      op = { itens: NIVEIS_APOIO.map(n => 'ap-' + n.id).concat(NIVEIS_APOIO[NIVEIS_APOIO.length - 1].itens), dar: false, ap: 1, txt: 'Os itens de apoiador foram retirados' };
+    } else if (ac === 'dar-item' || ac === 'tirar-item') {
       const x = catalogo().find(i => i.chave === $('#adm-item').value); if (!x) return;
       op = { item: x.chave, dar: ac === 'dar-item', txt: `${ac === 'dar-item' ? 'Ganhou' : 'Perdeu'} o item "${x.nome}" (${TIPO_ITEM[x.tipo].toLowerCase()})` };
     } else {
@@ -15067,8 +15594,9 @@ const DevAdm = {
       const s = await t.get(ref), a = Object.assign({ g: 0, s: 0, gg: 0, gs: 0, xe: 0, xr: 0, it: {}, log: [] }, s.exists ? s.data() : {});
       const now = Date.now();
       if (op.item) { a.it = Object.assign({}, a.it); a.it[op.item] = op.dar ? now : -now; }
+      else if (op.itens) { a.it = Object.assign({}, a.it); op.itens.forEach(k => { a.it[k] = op.dar ? now : -now; }); }
       else { const k = { moedas: ['g', 's'], gemas: ['gg', 'gs'], xp: ['xe', 'xr'] }[op.tipo][op.dar ? 0 : 1]; a[k] = (a[k] || 0) + op.n; }
-      a.log = (a.log || []).concat([{ t: now, txt: op.txt }]).slice(-20); a.t = now;
+      a.log = (a.log || []).concat([op.ap ? { t: now, txt: op.txt, ap: 1 } : { t: now, txt: op.txt }]).slice(-20); a.t = now;
       t.set(ref, a);
     });
   },
@@ -15077,6 +15605,19 @@ const DevAdm = {
     const el = $('#dev-achados'); if (!el) return;
     txt = (txt || '').trim().toLowerCase(); if (txt.length < 2) { el.innerHTML = '<p class="sub">Digite pelo menos 2 letras.</p>'; return; }
     el.innerHTML = '<p class="sub">Procurando…</p>';
+    const bruto = (($('#dev-busca') || {}).value || '').trim();
+    if (/^[A-Za-z0-9]{20,40}$/.test(bruto)) {
+      try {
+        const [r, us] = await Promise.all([Nuvem.db.collection('ranking').doc(bruto).get(), Nuvem.db.collection('usuarios').doc(bruto).get().catch(() => null)]);
+        if (r.exists || (us && us.exists)) {
+          const x = Object.assign({ uid: bruto }, r.exists ? r.data() : {});
+          if (!x.nome && us && us.exists) { try { const dd = JSON.parse(us.data().json || '{}'); x.nome = (dd.perfil && dd.perfil.nome) || ''; x.avatar = dd.perfil && dd.perfil.avatar; } catch (e) { /* ignora */ } }
+          this.achados = [x];
+          el.innerHTML = `<button class="linha-menu cor-neutra" data-adm-i="0">${htmlAvatar(x.avatar || 'wn', '', 34)}<span class="tx"><b>${esc(x.nome || 'Jogador')}</b><small>Código ${esc(bruto.slice(0, 8))}…${x.xp ? ' · ' + fmtN(x.xp) + ' XP' : ''}</small></span>${SETA}</button>`;
+          return;
+        }
+      } catch (e) { /* continua procurando pelo nome */ }
+    }
     try {
       const s = await Nuvem.db.collection('ranking').orderBy('xp', 'desc').limit(500).get();
       const eu = Nuvem.usuario && Nuvem.usuario.uid;
@@ -15741,7 +16282,7 @@ const Denuncia = {
    APP — navegação entre telas, Início, Jogar, estatísticas e inicialização
    ========================================================================== */
 /* telas sem moedas no topo (o jogador está concentrado) */
-const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'erro', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'corridaJogar', 'torreJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'sala'];
+const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'erro', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'corridaJogar', 'torreJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'devApoio', 'sala'];
 /* v50: telas de partida e de exercício mostram o botão da rádio no topo */
 const TELAS_RADIO = ['jogo', 'fase', 'desafio', 'diarioJogar', 'torneioJogar', 'corridaJogar', 'torreJogar'];
 /* v50: ícones desenhados dos botões do Início (embutidos pelo build.py; viram endereços blob: uma vez só).
@@ -15759,7 +16300,7 @@ const imgIcone = n => `<img class="at-img" src="${urlIcone(n)}" alt="" draggable
 const App = {
   atual: null, aoSair: null, voltarPara: null, origem: {}, voltando: false, empilhado: false, ignorarPop: false, ultima: null, paramAtual: undefined,
   /* telas que podem ser reabertas pelo gesto de "avançar" sem perder nada */
-  TELA_SEGURA: ['jogar', 'aprender', 'desafios', 'conquistas', 'loja', 'perfil', 'visual', 'conta', 'guilda', 'diario', 'torneio', 'stats', 'historico', 'ajustes', 'missoes', 'ranking', 'social', 'amigos', 'avisos', 'config', 'abertura', 'fase', 'escola', 'escolaTurma'],
+  TELA_SEGURA: ['jogar', 'aprender', 'desafios', 'conquistas', 'loja', 'perfil', 'visual', 'conta', 'guilda', 'diario', 'torneio', 'stats', 'historico', 'ajustes', 'missoes', 'ranking', 'social', 'amigos', 'avisos', 'config', 'abertura', 'fase', 'escola', 'escolaTurma', 'temporada', 'apoio'],
 
   cabecalho(titulo, voltar, lado) {
     $('#titulo').textContent = titulo;
@@ -15833,6 +16374,9 @@ const App = {
       case 'diarioJogar': Diario.jogar(); break;
       case 'corrida': Corrida.tela(); break;
       case 'campanha': Rivais.tela(); break;
+      case 'temporada': Temporada.tela(); break;           // v74 (D5): temporadas
+      case 'apoio': Apoio.tela(); break;                   // v75 (D6): apoie o TrainerX
+      case 'devApoio': DevApoio.tela(); break;
       case 'escola': Escola.tela(); break;                 // v73 (D4): Modo Escola
       case 'escolaTurma': Escola.telaTurma(param); break;
       case 'torre': Torre.tela(); break;                  // v71 (D2): Torre do Rei
@@ -15857,7 +16401,7 @@ const App = {
   },
   /* barra de navegação inferior e animação de entrada da tela */
   ABAS: { menu: 'menu', aprender: 'aprender', desafios: 'aprender', erro: 'aprender', corrida: 'aprender', corridaJogar: 'aprender', jogar: 'jogar', config: 'jogar', amigos: 'jogar', ranking: 'jogar', conquistas: 'conquistas', loja: 'loja',
-    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', torre: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', escola: 'perfil', escolaTurma: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
+    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', torre: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', escola: 'perfil', escolaTurma: 'perfil', temporada: 'menu', apoio: 'loja', devApoio: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
   montarNav() {
     const b = (id, nome, i) => `<button data-ir="${id}">${ic(i)}${nome}</button>`;
     $('#nav-inf').innerHTML = b('menu', 'Início', 'inicio') + b('aprender', 'Aprender', 'aprender') +
@@ -16029,6 +16573,7 @@ function telaMenu() {
       <span>${salva ? (salva.treino ? 'Treino' : 'Em andamento') : NIVEIS[c.nivel].nome} · <b>${Rivais.daPartida(salva || c).nome}</b></span>${ic('baixo', 'ic-tx')}</button>
     ${salva ? '<button class="bt pri grande" id="m-continuar">Continuar</button>' : '<button class="bt pri grande" id="m-jogar">Jogar</button>'}
     ${continuar}
+    ${Temporada.cartao()}
   </div>`;
   $('.home').onclick = ev => {
     if (modalAberto()) return;
