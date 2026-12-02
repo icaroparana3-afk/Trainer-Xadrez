@@ -2818,6 +2818,17 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 [data-tema="claro"] .tr-intro-n,[data-tema="claro"] .tr-and-aqui{color:#a3246b}
 [data-tema="claro"] .tr-lupa-dica{color:#137a70}
 [data-tema="claro"] .tr-regra{background:rgba(194,68,138,.08)}
+.gr-cab{display:flex;flex-direction:column;gap:10px;border-color:#e2442f;background:linear-gradient(180deg,rgba(226,68,47,.14),transparent 70%),var(--sup)}
+.gr-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gr-etq{background:#b8362a;color:#fff}.gr-etq .ic{width:16px;height:16px}
+.gr-nums{margin:0}
+.gr-como{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gr-como li{display:flex;align-items:center;gap:10px}
+.gr-como li>.ic{width:30px;height:30px;flex:none}
+.gr-como span{display:flex;flex-direction:column;line-height:1.2}
+.gr-como b{font-family:var(--f-tit);font-weight:400;font-size:16px}
+.gr-como small{font-size:13px;font-weight:700;color:var(--txt2)}
+.gr-nota{margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -5766,7 +5777,7 @@ Object.assign(IC, {
 const EMBLEMA_IC = { '♞': 'pc-n', '♜': 'pc-r', '♝': 'pc-b', '♛': 'pc-q', '♚': 'pc-k', '⚔️': 'espadas', '🛡️': 'escudo', '🔥': 'em-fogo', '⚡': 'em-raio', '🐉': 'dragao', '🦁': 'leao', '🦅': 'aguia', '🐺': 'lobo', '🌙': 'lua', '⭐': 'em-estrela', '👑': 'em-coroa' };
 const desenhoEmblema = s => { const k = EMBLEMA_IC[s] || 'pc-n'; return k.startsWith('pc-') ? `<svg class="em-pc" viewBox="0 0 100 100" aria-hidden="true"><use href="#${k}"/></svg>` : ic(k, 'em-ic'); };
 /* selos do perfil: ícone desenhado por selo */
-const SELO_IC = { mes: 'coroa', torneio: 'trofeu', sem1: 'medalhaSelo', sem2: 'medalhaSelo', platina: 'gema', mestre: 'computador', titulo: 'coroa', fogo: 'fogo', social: 'amigo' };
+const SELO_IC = { mes: 'coroa', torneio: 'trofeu', sem1: 'medalhaSelo', sem2: 'medalhaSelo', platina: 'gema', mestre: 'computador', titulo: 'coroa', fogo: 'fogo', social: 'amigo', guerra: 'espadas' };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 32 32" aria-hidden="true">${IC[n] || ''}</svg>`;
 /* peça grande do visual novo (usa as cores do avatar: av-w, av-b, av-g...) */
 const pecaGrande = (avatarId, cls = '') => {
@@ -6782,7 +6793,8 @@ const SELOS = [
   { id: 'mestre', txt: 'Mestre', ic: '♚', desc: 'Venceu o computador no nível Mestre', tem: d => ((d.porNivel[5] || {}).v || 0) >= 1 },
   { id: 'titulo', txt: 'Rei', ic: '♛', desc: 'Chegou ao nível 30 (título Rei)', tem: d => XP.nivel(XP.total(d)).n >= 30 },
   { id: 'fogo', txt: '30 dias', ic: '🔥', desc: 'Jogou 30 dias seguidos', tem: d => Math.max(d.sequencia.melhor || 0, d.sequencia.atual || 0) >= 30 },
-  { id: 'social', txt: 'Popular', ic: '🤝', desc: 'Tem 10 amigos ou mais', tem: () => Amigos.todos().length >= 10 }
+  { id: 'social', txt: 'Popular', ic: '🤝', desc: 'Tem 10 amigos ou mais', tem: () => Amigos.todos().length >= 10 },
+  { id: 'guerra', txt: 'Campeão da guerra', ic: '⚔️', desc: 'Ajudou a sua guilda a vencer uma guerra de guildas', tem: d => Object.keys(d.premios || {}).some(k => k[0] === 'G' && d.premios[k] === 1) }
 ];
 const Selos = {
   ganhos(d = Dados.d) { return SELOS.filter(s => { try { return s.tem(d); } catch (e) { return false; } }).map(s => s.id); },
@@ -8191,21 +8203,21 @@ const Ranking = {
   },
   async telaGuildas(lista, msg) {
     const sub = Guilda.abaRk; let l;
-    try { l = await Guilda.ranking(sub); }
+    try { l = sub === 'guerra' ? await Guerra.ranking() : await Guilda.ranking(sub); }
     catch (e) { if (App.atual !== 'ranking' || this.aba !== 'guildas') return; return e && e.code === 'permission-denied' ? msg('O ranking de guildas ainda não foi ativado', 'Falta atualizar as regras do banco de dados no Firebase.') : msg('Não consegui carregar', msgErro(e)); }
     if (App.atual !== 'ranking' || this.aba !== 'guildas' || Guilda.abaRk !== sub) return;
     const meu = Guilda.meuId();
-    lista.innerHTML = l.length ? l.map((g, i) => Guilda.linhaG(g, `<span class="rk-val">${(g.valor || 0).toLocaleString('pt-BR')}<small>XP</small></span>`, i + 1).replace('class="jg-it gd-it"', `class="jg-it gd-it rk-g${g.id === meu ? ' eu' : ''}${i < 3 ? ' top' + (i + 1) : ''}"`)).join('')
-      : `<div class="rk-vazio"><b>${sub === 'semana' ? 'Nenhuma guilda pontuou nesta semana ainda' : 'Nenhuma guilda ainda'}</b><span class="sub">Crie ou entre numa guilda no seu perfil.</span></div>`;
+    lista.innerHTML = l.length ? l.map((g, i) => Guilda.linhaG(g, `<span class="rk-val">${(g.valor || 0).toLocaleString('pt-BR')}<small>${sub === 'guerra' ? 'pts' : 'XP'}</small></span>`, i + 1, sub === 'guerra' ? `${g.n || 0} membro${g.n === 1 ? '' : 's'} somaram pontos` : '').replace('class="jg-it gd-it"', `class="jg-it gd-it rk-g${g.id === meu ? ' eu' : ''}${i < 3 ? ' top' + (i + 1) : ''}"`)).join('')
+      : `<div class="rk-vazio"><b>${sub === 'guerra' ? 'Nenhuma guilda somou pontos de guerra nesta semana ainda' : 'Nenhuma guilda ainda'}</b><span class="sub">Crie ou entre numa guilda no seu perfil.</span></div>`;
   },
   async tela() {
     App.cabecalho('Ranking', this.volta || 'jogar');
     const abas = [['geral', 'Geral'], ['semana', 'Semana'], ['online', 'Online'], ['guildas', 'Guildas']];
-    const expl = { geral: 'Quem tem mais XP no total. Quem está em 1º usa a moldura exclusiva e o selo Nº 1.', semana: `Quem ganhou mais XP desde segunda-feira. ${Premios.fimSemana()}`, online: 'Pontos das partidas online: sobem quando você vence e descem quando perde. Todo mundo começa com 1000.', guildas: 'Soma do XP de todos os membros de cada guilda.' };
+    const expl = { geral: 'Quem tem mais XP no total. Quem está em 1º usa a moldura exclusiva e o selo Nº 1.', semana: `Quem ganhou mais XP desde segunda-feira. ${Premios.fimSemana()}`, online: 'Pontos das partidas online: sobem quando você vence e descem quando perde. Todo mundo começa com 1000.', guildas: Guilda.abaRk === 'geral' ? 'Soma do XP de todos os membros de cada guilda.' : `Guerra de guildas: pontos do desafio do dia, do torneio e da corrida, conferidos pelo servidor. ${Premios.fimSemana()}` };
     const u = Nuvem.usuario, d = Dados.d;
     $('#tela').innerHTML = `<div class="rk-tela">
       <div class="abas-rk" role="tablist">${abas.map(([id, n]) => `<button role="tab" aria-selected="${this.aba === id}" class="${this.aba === id ? 'on' : ''}" data-aba="${id}">${n}</button>`).join('')}</div>
-      ${this.aba === 'guildas' ? `<div class="opcoes c2 rk-sub">${[['semana', 'Nesta semana'], ['geral', 'Total']].map(([v, n]) => `<button class="op${Guilda.abaRk === v ? ' on' : ''}" data-abag="${v}">${n}</button>`).join('')}</div>` : ''}
+      ${this.aba === 'guildas' ? `<div class="opcoes c2 rk-sub">${[['guerra', 'Guerra da semana'], ['geral', 'XP total']].map(([v, n]) => `<button class="op${Guilda.abaRk === v ? ' on' : ''}" data-abag="${v}">${n}</button>`).join('')}</div>` : ''}
       ${this.aba === 'semana' ? `<p class="sub rk-exp">${Premios.fimSemana()}</p>` : ''}${Premios.quadro(this.aba)}
       <div class="rk-lista" id="rk-lista" aria-live="polite">${'<div class="rk-it esq"><span></span></div>'.repeat(5)}</div>
       ${u ? '' : `<div class="cartao destaque rk-entrar"><span class="ic-quadro">${ic('amigo', 'cor-roxo')}</span><span class="tx"><b>Entre com uma conta para aparecer no ranking</b><span class="sub">É grátis e também salva seu progresso.</span></span><button class="bt pri peq" data-ir-perfil="1">Entrar</button></div>`}</div>`;
@@ -8268,6 +8280,7 @@ const Premios = {
       if (k[0] === 'w' && v >= 1 && v <= 3) { const t = premiosSemana(k.slice(1)); g += t[v - 1].g; m += t[v - 1].m; }
       else if (k[0] === 'm' && (v === 1 || v === 2)) { g += PREMIOS_MES[v - 1].g; m += PREMIOS_MES[v - 1].m; }
       else if (k[0] === 'g' && (v === 1 || v === 2)) { g += PREMIOS_GUILDA[v - 1].g; m += PREMIOS_GUILDA[v - 1].m; }
+      else if (k[0] === 'G' && v >= 1 && v <= 3) g += PREMIOS_GUERRA[v - 1].g;          // v72: guerra de guildas (o baú abre na hora)
       else if (k[0] === 't' && v >= 1 && v <= 3) m += TORNEIO_PREMIOS[v - 1];
     }
     return { g, m };
@@ -8290,7 +8303,7 @@ const Premios = {
     if (aba === 'semana') return `<div class="cartao pm-quadro"><b class="pm-tit">Prêmios da semana</b><div class="pm-lista">${it(1, S[0].g, S[0].m, 'Daqui de cima enxergo melhor!')}${it(2, S[1].g, S[1].m, 'Não vou desistir!')}${it(3, S[2].g, S[2].m)}</div></div>`;
     if (aba === 'geral') return `<div class="cartao pm-quadro"><b class="pm-tit">Prêmios do mês</b><div class="pm-lista">${it(1, M[0].g, M[0].m, 'Moldura e selo Nº 1 enquanto estiver no topo')}${it(2, M[1].g, M[1].m)}</div></div>`;
     if (aba === 'online') return `<div class="cartao pm-quadro"><b class="pm-tit">Prêmio de todo dia</b><div class="pm-lista um"><div class="pm-it p1"><span class="pm-pos">1º</span><span class="pm-tx"><b>${ic('bau', 'cor-bau')}Baú real grátis</b><small>Para quem terminar o dia em 1º no online</small></span></div></div></div>`;
-    if (aba === 'guildas') return `<div class="cartao pm-quadro"><b class="pm-tit">Guilda campeã da semana</b><div class="pm-lista">${it('Líder', G[0].g, G[0].m)}${it('Membro', G[1].g, G[1].m)}</div></div>`;
+    if (aba === 'guildas') return Guilda.abaRk === 'geral' ? '' : Guerra.quadro();   // v72: a guerra de guildas substitui o prêmio pela soma do XP
     return '';
   },
   /* quem é o 1º do ranking geral agora (consulta no máximo a cada 5 minutos) */
@@ -8358,7 +8371,7 @@ const Premios = {
       }
       // v46: guilda em 1º lugar na semana que acabou — cada membro ganha (o líder ganha o dobro)
       const kg = 'g' + sem;
-      if (sem >= INICIO_GUILDA && !(kg in d.premios) && this.guildaVista !== sem) {
+      if (sem >= INICIO_GUILDA && sem < INICIO_GUERRA && !(kg in d.premios) && this.guildaVista !== sem) {
         const ref = Nuvem.db.collection('campeoesGuilda').doc(sem);
         let doc = await ref.get();
         if (!doc.exists) {
@@ -8368,6 +8381,8 @@ const Premios = {
         this.guildaVista = sem;
         if (doc.exists && (doc.data().ids || []).includes(uid) && !(kg in d.premios)) { const v = doc.data().lider === uid ? 1 : 2; d.premios[kg] = v; ganhos.push({ tipo: 'guilda', pos: v, nome: doc.data().nome }); }
       }
+      // v72: guerra de guildas da semana que acabou (só o servidor grava os pontos)
+      const gw = await Guerra.conferir(d, uid, sem); if (gw) ganhos.push(gw);
       // v46: 1º do ranking online no dia que acabou ganha um baú real grátis
       const ontem = diaAntes(diaTxt()), ko = 'o' + ontem;
       if (ontem >= INICIO_ONLINE && !(ko in d.premios) && this.onlineVisto !== ontem) {
@@ -8390,6 +8405,7 @@ const Premios = {
   },
   async mostrar(g) {
     for (let k = 0; k < 40 && modalAberto(); k++) await espera(500);
+    if (g.tipo === 'guerra') return Guerra.mostrar(g);   // v72: baú da guerra de guildas
     if (g.tipo === 'online') {             // baú real grátis: mostra e já abre
       Som.tocar('conquista'); vibrar([40, 60, 40]);
       await modal('1º lugar no online!', `<div class="pm-pop">${svgBau('real')}<p>Você terminou o dia em <b>1º lugar no ranking online</b> e ganhou um <b>Baú real grátis</b>!</p></div>`, [{ txt: 'Abrir o baú', cls: 'pri', val: 1 }], true);
@@ -12595,7 +12611,7 @@ const tagG = g => g && g.tag ? `<span class="tag-g">${esc(g.tag)}</span>` : '';
 const codigoGuilda = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 6; i++) c += a[Math.floor(Math.random() * a.length)]; return c; };
 
 const Guilda = {
-  dados: null, id: null, mural: [], pedidos: [], aba: 'mural', abaRk: 'semana', vistosPedidos: new Set(),
+  dados: null, id: null, mural: [], pedidos: [], aba: 'mural', abaRk: 'guerra', vistosPedidos: new Set(),
   col(n = 'guildas') { return Nuvem.db.collection(n); },
   uid() { return Nuvem.usuario ? Nuvem.usuario.uid : null; },
   meuId() { const g = Dados.d.guilda; return (g && g.id) || null; },
@@ -12874,9 +12890,9 @@ const Guilda = {
   },
 
   /* ---------- telas ---------- */
-  linhaG(g, extra = '', pos) {
+  linhaG(g, extra = '', pos, sub) {
     return `<div class="jg-it gd-it" data-ver-guilda="${esc(g.id)}" role="button" tabindex="0">${pos ? `<span class="rk-pos">${pos}</span>` : ''}${htmlEmblema(g, 42)}
-      <span class="rk-tx"><b>${esc(g.nome)} ${tagG(g)}</b><small>${g.n || (g.ids || []).length}/${GUILDA_MAX} membros · ${g.aberta ? 'aberta' : 'com pedido'}</small></span>${extra}</div>`;
+      <span class="rk-tx"><b>${esc(g.nome)} ${tagG(g)}</b><small>${sub || `${g.n || (g.ids || []).length}/${GUILDA_MAX} membros · ${g.aberta ? 'aberta' : 'com pedido'}`}</small></span>${extra}</div>`;
   },
   msg(tit, txt, bt) {
     $('#tela').innerHTML = `<div class="pilha estreito"><div class="cartao final">${ic('escudo', 'cor-azul ic-final')}<b>${tit}</b><p class="sub" style="margin:6px 0 12px">${txt}</p>${bt || ''}</div></div>`;
@@ -12894,7 +12910,7 @@ const Guilda = {
   async telaSem() {
     const d = Dados.d, p = d.guildaPedido;
     $('#tela').innerHTML = `<div class="pilha estreito">
-      <div class="cartao gd-hero"><span class="gd-hero-ic">${ic('escudo', 'cor-azul')}</span><div><b>Jogue em equipe</b><p class="sub">Numa guilda, todo XP que você ganha soma pontos para o time no ranking de guildas. Até ${GUILDA_MAX} membros.</p></div></div>
+      <div class="cartao gd-hero"><span class="gd-hero-ic">${ic('escudo', 'cor-azul')}</span><div><b>Jogue em equipe</b><p class="sub">Numa guilda, o desafio do dia, o torneio e a corrida somam pontos para o time na guerra de guildas da semana. A guilda campeã ganha baús. Até ${GUILDA_MAX} membros.</p></div></div>
       ${p ? `<div class="cartao destaque gd-pend"><div><b>Pedido enviado</b><p class="sub">Aguardando o líder da guilda <b>${esc(p.nome)}</b> aceitar.</p></div><button class="bt peq" data-cancelar-pd>Cancelar</button></div>` : ''}
       <button class="linha-menu cor-dest" data-criar><span class="ic2">${phIc('mais')}</span><span class="tx"><b>Criar guilda</b><small>Custa ${MOEDA} ${GUILDA_PRECO} · você vira o líder</small></span>${SETA}</button>
       <div class="cartao"><h3>Buscar guilda</h3>
@@ -12970,7 +12986,7 @@ const Guilda = {
   telaMinha() {
     const g = this.dados, id = this.id, lider = this.souLider();
     if (!lider && this.aba === 'pedidos') this.aba = 'mural';
-    const abas = [['mural', 'Mural'], ['membros', 'Membros']].concat(lider ? [['pedidos', 'Pedidos' + (this.pedidos.length ? ` <i class="selo-n">${this.pedidos.length}</i>` : '')]] : []);
+    const abas = [['mural', 'Mural'], ['membros', 'Membros'], ['guerra', 'Guerra']].concat(lider ? [['pedidos', 'Pedidos' + (this.pedidos.length ? ` <i class="selo-n">${this.pedidos.length}</i>` : '')]] : []);
     $('#tela').innerHTML = `<div class="pilha estreito">${this.htmlCab(g, id)}
       <div class="fila gd-acoes"><button class="bt peq" data-rk-g>${ic('trofeu', 'cor-ouro')}Ranking</button><button class="bt peq" data-copiar>Código</button>${lider ? '<button class="bt peq" data-editar>Editar</button>' : ''}<button class="bt peq perigo" data-sair>Sair</button></div>
       <div class="abas">${abas.map(([a, n]) => `<button class="aba${this.aba === a ? ' on' : ''}" data-aba="${a}">${n}</button>`).join('')}</div>
@@ -12987,6 +13003,7 @@ const Guilda = {
     const el = $('#gd-corpo'); if (!el) return;
     const g = this.dados, lider = this.souLider(), u = this.uid();
     if (this.aba === 'membros') { el.innerHTML = `<div class="cartao"><div class="jg-lista">${this.htmlMembros(g, lider)}</div></div>`; return; }
+    if (this.aba === 'guerra') { Guerra.pintar(el, this.id, g); return; }   // v72 (D3): guerra de guildas
     if (this.aba === 'pedidos') {
       el.innerHTML = `<div class="cartao">${this.pedidos.length ? `<div class="jg-lista">${this.pedidos.map(p => `<div class="jg-it conv-it">${htmlAvatar(p.a || 'wn', p.mo || '', 40)}<span class="rk-tx"><b>${esc(p.n)}</b><small>Nível ${p.nv || 1} · ${(p.xp || 0).toLocaleString('pt-BR')} XP</small></span>
         <button class="bt peq" data-pd-g="nao" data-id="${esc(p.id)}">Recusar</button><button class="bt peq pri" data-pd-g="sim" data-id="${esc(p.id)}">Aceitar</button></div>`).join('')}</div>` : '<p class="sub">Nenhum pedido agora. Quando alguém pedir para entrar, aparece aqui.</p>'}</div>`;
@@ -13013,7 +13030,7 @@ const Guilda = {
   async clique(e) {
     const q = a => e.target.closest('[' + a + ']');
     const a = q('data-aba'); if (a) { this.aba = a.dataset.aba; $$('.abas .aba').forEach(b => b.classList.toggle('on', b === a)); this.pintarCorpo(); return; }
-    if (q('data-rk-g')) { Ranking.aba = 'guildas'; App.ir('ranking'); return; }
+    if (q('data-rk-g')) { Ranking.aba = 'guildas'; this.abaRk = 'guerra'; App.ir('ranking'); return; }
     if (q('data-copiar')) { try { await navigator.clipboard.writeText(this.id); aviso('Código copiado!'); } catch (err) { aviso('Código da guilda: ' + this.id, 5000); } return; }
     if (q('data-editar')) { App.ir('guildaCriar', 'editar'); return; }
     if (q('data-sair')) {
@@ -13108,6 +13125,89 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ==========================================================================
+   D3 (v72): GUERRA DE GUILDAS — toda semana as guildas disputam pontos de guerra.
+   Os pontos só vêm do que o servidor confere (ninguém consegue inventar):
+     desafio do dia e torneio da semana = pontos ÷ 10 · corrida de 3 minutos = 5 por acerto
+     que melhora o seu recorde do dia. O servidor grava guerra/{semana}/g/{guilda} (da guilda) e
+     guerra/{semana}/c/{guilda}_{uid} (de cada membro); na semana seguinte fecha a anterior
+     (guerraFim/{semana}) e conta os títulos da campeã (guerraTitulos/{guilda}).
+   Prêmio (para quem somou pontos pela guilda): 1º baú real + diamantes + selo "Campeão da guerra",
+   2º baú de prata, 3º baú de madeira. Vale a partir da semana INICIO_GUERRA (antes valia o prêmio antigo,
+   pela soma do XP). Guardado em Dados.d.premios['G' + semana] = posição.
+   ========================================================================== */
+const INICIO_GUERRA = '2026-W50';
+const PREMIOS_GUERRA = [{ bau: 'real', g: 100 }, { bau: 'prata', g: 50 }, { bau: 'madeira', g: 20 }];
+const NOME_BAU = { real: 'Baú real', prata: 'Baú de prata', madeira: 'Baú de madeira' };
+
+const Guerra = {
+  col(sem = semanaTxt()) { return Nuvem.db.collection(`guerra/${sem}/g`); },
+  async ranking(sem = semanaTxt(), n = 50) {
+    const s = await this.col(sem).orderBy('pts', 'desc').limit(n).get();
+    return s.docs.map(x => Object.assign({ id: x.id }, x.data(), { valor: x.data().pts || 0 }));
+  },
+  async membros(gid, sem = semanaTxt()) {
+    const s = await Nuvem.db.collection(`guerra/${sem}/c`).where('gid', '==', gid).get();
+    return s.docs.map(x => x.data()).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  },
+  async titulos(gid) { try { const s = await Nuvem.db.collection('guerraTitulos').doc(gid).get(); return s.exists ? s.data().v || 0 : 0; } catch (e) { return 0; } },
+  quadro() {
+    const it = (pos, p) => `<div class="pm-it p${pos}"><span class="pm-pos">${pos}º</span><span class="pm-tx"><b>${ic('bau', 'cor-bau')}${NOME_BAU[p.bau]}</b><b>${ic('gema', 'cor-gema')}${p.g}</b>${pos === 1 ? '<small>e o selo Campeão da guerra</small>' : ''}</span></div>`;
+    return `<div class="cartao pm-quadro"><b class="pm-tit">Prêmios da guerra (para cada membro que somou pontos)</b><div class="pm-lista">${PREMIOS_GUERRA.map((p, i) => it(i + 1, p)).join('')}</div></div>`;
+  },
+  comoSomar() {
+    return `<ul class="gr-como">
+      <li>${ic('calendario', 'cor-verm')}<span><b>Desafio do dia</b><small>até 100 pontos por dia</small></span></li>
+      <li>${ic('trofeu', 'cor-ouro')}<span><b>Torneio da semana</b><small>até 100 pontos por problema (5 problemas)</small></span></li>
+      <li>${ic('raio', 'cor-ouro')}<span><b>Corrida de 3 minutos</b><small>5 pontos por acerto que bate o seu recorde do dia</small></span></li></ul>
+      <p class="sub gr-nota">Os pontos são conferidos pelo servidor do jogo, então só valem com a conta entrada e com internet.</p>`;
+  },
+  /* aba "Guerra" dentro da guilda */
+  async pintar(el, gid, g) {
+    el.innerHTML = `<div class="cartao gr-cab"><div class="gr-topo"><span class="etq gr-etq">${ic('espadas', 'cor-branco')}Guerra da semana</span><span class="sub">acaba em ${tempoCurto(Torneio.fim() - Date.now())}</span></div>
+        <div class="gd-nums gr-nums"><div><b id="gr-pos">–</b><small>lugar</small></div><div><b id="gr-pts">–</b><small>pontos de guerra</small></div><div><b id="gr-tit">–</b><small>títulos</small></div></div></div>
+      <div class="cartao"><h3>Quem mais somou nesta semana</h3><div id="gr-membros" class="jg-lista"><p class="sub">Carregando…</p></div></div>
+      <div class="cartao"><h3>Como somar pontos</h3>${this.comoSomar()}</div>
+      ${this.quadro()}
+      <button class="bt cheio" data-rk-g>${ic('ranking', 'cor-azul')}Ranking da guerra</button>`;
+    if (!Servidor.configurado()) { $('#gr-membros').innerHTML = '<p class="sub">A guerra de guildas precisa do servidor do jogo.</p>'; return; }
+    try {
+      const [rk, ms, tit] = await Promise.all([this.ranking(), this.membros(gid), this.titulos(gid)]);
+      if (App.atual !== 'guilda' || Guilda.aba !== 'guerra' || !$('#gr-membros')) return;
+      const i = rk.findIndex(x => x.id === gid), eu = rk[i];
+      $('#gr-pos').textContent = i >= 0 ? i + 1 + 'º' : rk.length >= 50 ? '50+' : '–';
+      $('#gr-pts').textContent = ((eu && eu.pts) || 0).toLocaleString('pt-BR');
+      $('#gr-tit').textContent = tit;
+      const u = Guilda.uid();
+      $('#gr-membros').innerHTML = ms.length ? ms.map((m, k) => `<div class="jg-it rk-it${m.uid === u ? ' eu' : ''}" data-jogador="${esc(m.uid)}" role="button" tabindex="0"><span class="rk-pos">${k + 1}</span>
+        <span class="rk-av">${htmlAvatar(m.a || 'wn', Premios.moldDe({ uid: m.uid, moldura: m.mo }), 38)}${XP.selo(m.nv || 1, 18)}</span>
+        <span class="rk-tx"><b>${esc(m.n || 'Jogador')}${m.uid === u ? ' <em>você</em>' : ''}</b><small>${(g && g.m && g.m[m.uid]) ? 'membro' : 'saiu da guilda'}</small></span><span class="rk-val">${(m.pts || 0).toLocaleString('pt-BR')}<small>pts</small></span></div>`).join('')
+        : '<p class="sub">Ninguém somou pontos nesta semana ainda. Faça o desafio do dia para começar!</p>';
+    } catch (e) {
+      const x = $('#gr-membros'); if (x) x.innerHTML = `<p class="sub">${e && e.code === 'permission-denied' ? 'A guerra de guildas ainda não foi ativada (falta atualizar as regras do Firebase).' : 'Não consegui carregar a guerra. Confira a internet.'}</p>`;
+    }
+  },
+  /* prêmio da semana que acabou (chamado por Premios.conferir) */
+  async conferir(d, uid, sem) {
+    const k = 'G' + sem;
+    if (sem < INICIO_GUERRA || k in d.premios || this.vista === sem) return null;
+    const top = (await this.ranking(sem, 3)).filter(x => (x.pts || 0) > 0);
+    this.vista = sem;
+    for (let i = 0; i < top.length; i++) {
+      const c = await Nuvem.db.collection(`guerra/${sem}/c`).doc(top[i].id + '_' + uid).get();
+      if (c.exists && (c.data().pts || 0) > 0 && !(k in d.premios)) { d.premios[k] = i + 1; return { tipo: 'guerra', pos: i + 1, nome: top[i].nome || '' }; }
+    }
+    return null;
+  },
+  async mostrar(g) {
+    const p = PREMIOS_GUERRA[g.pos - 1];
+    Som.tocar('conquista'); vibrar([40, 60, 40]);
+    await modal(g.pos === 1 ? 'Sua guilda venceu a guerra!' : `${g.pos}º lugar na guerra!`, `<div class="pm-pop">${svgBau(p.bau)}<p>A guilda <b>${esc(g.nome)}</b> terminou a guerra da semana passada em <b>${g.pos}º lugar</b>, e você ajudou com pontos. O prêmio é um <b>${NOME_BAU[p.bau].toLowerCase()}</b> e <b>${p.g} diamantes</b>${g.pos === 1 ? ', mais o selo <b>Campeão da guerra</b>' : ''}!</p></div>`,
+      [{ txt: 'Abrir o baú', cls: 'pri', val: 1 }], true);
+    await Loja.abrirBau(p.bau, 1, false, [{ tipo: 'gemas', n: p.g, rar: 'raro' }]);
+  }
+};
+
+/* ==========================================================================
    DESAFIO DO DIA (o mesmo problema para todos, ranking do dia)
    e TORNEIO DA SEMANA (5 problemas, ranking da semana, troféu e moldura do campeão)
    Nuvem: diarios/{AAAA-MM-DD}/r/{uid} e torneios/{AAAA-Wnn}/r/{uid}
@@ -13130,7 +13230,7 @@ const Servidor = {
   ativo() { return this.configurado() && !!Nuvem.usuario && typeof Nuvem.usuario.getIdToken === 'function' && navigator.onLine !== false; },
   perfil() {
     const d = Dados.d, p = d.perfil, u = Nuvem.usuario;
-    return { n: nomeJogador().slice(0, 20), a: p.avatar || 'wn', mo: u ? Premios.moldDe({ uid: u.uid, moldura: p.moldura }) : '', nv: XP.nivel(XP.total()).n, sl: Selos.meus().join(',') };
+    return { n: nomeJogador().slice(0, 20), a: p.avatar || 'wn', mo: u ? Premios.moldDe({ uid: u.uid, moldura: p.moldura }) : '', nv: XP.nivel(XP.total()).n, sl: Selos.meus().join(','), g: (d.guilda && d.guilda.id) || '' };   // v72: a guilda (o servidor confere se é membro)
   },
   async pedir(rota, corpo) {
     const t = await Nuvem.usuario.getIdToken();
