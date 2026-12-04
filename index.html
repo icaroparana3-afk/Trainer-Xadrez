@@ -1956,6 +1956,8 @@ html[data-tema="claro"] .rc-lendario{color:#b86b00}
 .selo-x i{display:inline-grid;place-items:center}
 .selo-x i .ic,.selo-x svg{width:14px;height:14px}
 .selo-x i .ic *{--ic-o:transparent}
+.selo-x.so-ic{position:relative;gap:0;padding:2px 5px}
+.selo-x.so-ic .sl-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .emblema i{margin-top:-6%;display:grid;place-items:center;width:58%;height:58%}
 .emblema .em-pc{width:100%;height:100%;fill:#fff;stroke:rgba(0,0,0,.45);stroke-width:5;stroke-linejoin:round}
 .emblema .em-pc .det{stroke:rgba(0,0,0,.45)}
@@ -6957,7 +6959,23 @@ const Selos = {
     if (c.modo === 'um') return g.includes(c.um) ? [c.um] : g.slice(0, 1);
     const l = (c.auto || []).filter(x => g.includes(x)); return l.length ? l : [];
   },
-  um(id) { const s = SELOS.find(x => x.id === id); if (!s) return ''; const d = SELO_IC[s.id] ? ic(SELO_IC[s.id], 'ic-tx') : s.ic; return `<span class="selo-x selo-${s.id}" title="${esc(s.desc)}">${d ? `<i>${d}</i>` : ''}${esc(s.txt)}</span>`; },
+  um(id) { const s = SELOS.find(x => x.id === id); if (!s) return ''; const d = SELO_IC[s.id] ? ic(SELO_IC[s.id], 'ic-tx') : s.ic; return `<span class="selo-x selo-${s.id}${d ? ' tem-ic' : ''}" title="${esc(s.txt + ': ' + s.desc)}">${d ? `<i>${d}</i>` : ''}<span class="sl-tx">${esc(s.txt)}</span></span>`; },
+  /* v77: quando o nome do selo não cabe no espaço onde ele aparece, fica só o ícone */
+  ajustar() {
+    $$('.selo-x.tem-ic').forEach(s => {
+      s.classList.remove('so-ic');
+      const fim = s.closest('h1,h2,b,.pf-info,.jg-selo,.vs-prev,.qp-selos,.sl-it,.ap-prev');
+      let el = s.parentElement, falta = false;
+      for (let k = 0; el && k < 4 && !falta; k++, el = el.parentElement) {
+        if (el.scrollWidth > el.clientWidth + 1) falta = true;
+        const n = el.querySelector(':scope > .nome-tx'); if (n && n.scrollWidth > n.clientWidth + 1) falta = true;
+        if (el === fim) break;
+      }
+      if (falta) s.classList.add('so-ic');
+    });
+  },
+  _af: 0,
+  pedirAjuste() { if (!this._af) this._af = requestAnimationFrame(() => { this._af = 0; this.ajustar(); }); },
   /* lista de outro jogador: tira o "Nº 1" de quem não é mais o primeiro */
   de(lista, uid) { let l = (typeof lista === 'string' ? lista.split(',') : lista || []).filter(x => SELOS.some(s => s.id === x)); if (uid !== undefined) l = l.filter(x => x !== 'rei' || Premios.ehRei(uid)); return l.slice(0, 10); },
   dePerfil(x) { return x && x.sl != null ? this.de(x.sl, x.uid) : (x && Premios.ehRei(x.uid) ? ['rei'] : []); },
@@ -6966,6 +6984,13 @@ const Selos = {
   girar() { $$('.selo-roda').forEach(el => { const l = el.dataset.selos.split(','), i = (+el.dataset.i + 1) % l.length; el.dataset.i = i; el.innerHTML = this.um(l[i]); }); }
 };
 setInterval(() => { if (document.visibilityState !== 'hidden') Selos.girar(); }, 3000);
+(() => {
+  const tem = n => n.nodeType === 1 && (n.classList.contains('selo-x') || !!n.querySelector('.selo-x'));
+  const ligar = () => new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(tem))) Selos.pedirAjuste(); }).observe(document.body, { childList: true, subtree: true });
+  if (document.body) ligar(); else document.addEventListener('DOMContentLoaded', ligar);
+  addEventListener('resize', () => Selos.pedirAjuste());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Selos.pedirAjuste());
+})();
 
 /* desenha a foto de perfil (avatar) com a moldura */
 function htmlAvatar(avatarId, moldura, tam = 44) {
