@@ -1,12 +1,15 @@
 /* Service worker do TrainerX: guarda o app no aparelho para funcionar sem internet.
    Estratégia: tenta a internet primeiro (para pegar atualizações) e, se não houver conexão,
    usa a cópia guardada. Também mostra as notificações e o lembrete diário (sem servidor). */
-const CACHE = 'trainer-xadrez-v79';
+const CACHE = 'trainer-xadrez-v80';
 const ESTADO = 'trainer-xadrez-estado';          // o que o app deixa para o lembrete (não é apagado nas atualizações)
 const ARQUIVOS = ['./', './index.html', './manifest.json', './icone-192.png', './icone-512.png', './icone-maskable-512.png', './apple-touch-icon.png', './favicon-64.png', './privacidade.html', './config.js',
   // v51: motor e baús saíram do index.html; são guardados aqui para o jogo continuar funcionando sem internet
   './motor.js', './stockfish.js', './stockfish.wasm',
-  ...['madeira', 'prata', 'real'].flatMap(b => [`./bau-${b}-fechado.webp`, `./bau-${b}-aberto.webp`])];
+  ...['madeira', 'prata', 'real'].flatMap(b => [`./bau-${b}-fechado.webp`, `./bau-${b}-aberto.webp`]),
+  // v79: fontes e ícones do Início saíram do index.html (página mais leve)
+  './fonte-lilita-400.woff2', ...[400, 600, 700, 800, 900].map(w => `./fonte-nunito-${w}.woff2`),
+  ...['torneio', 'missoes', 'avisos', 'guilda', 'guilda-vazio', 'ranking', 'radio'].map(n => `./at-${n}.webp`)];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARQUIVOS.map(a => c.add(a).catch(() => null)))).then(() => self.skipWaiting()));
