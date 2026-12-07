@@ -9393,7 +9393,7 @@ const Analise = {
       <div class="sub" id="an-txt" style="margin-bottom:8px">${p.avPronto ? 'Abrindo a análise' : 'Analisando'} ${p.cor === 'ambos' ? 'os lances dos dois lados' : 'os seus lances'}…</div><div class="progresso"><i id="an-barra"></i></div></div>`;
     m.classList.remove('oculto');
     let r;
-    try { r = await this.analisar(p, f => { const b = $('#an-barra'); if (b) b.style.width = Math.round(f * 100) + '%'; }); }
+    try { r = await this.analisar(p, (f, fase) => { const b = $('#an-barra'); if (b) b.style.width = Math.round(f * 100) + '%'; const t = $('#an-txt'); if (t && fase === 'fundo') t.textContent = 'Conferindo os lances difíceis com mais calma…'; }); }
     catch (e) { r = { precisao: null, lados: {}, cont: { exc: 0, bom: 0, imp: 0, err: 0, gra: 0 }, itens: [], tags: {}, dicas: DICAS_GERAIS.slice(), fens: [], av: [], classe: {}, falhou: true }; }
     r.p = p;
     const conferirErros = async () => { const t = $('#an-txt'); if (t) t.textContent = 'Conferindo os seus erros…'; try { await Erros.colher(r, f => { const b = $('#an-barra'); if (b) b.style.width = Math.round(f * 100) + '%'; }); } catch (e) { /* ignora */ } };
@@ -9429,6 +9429,11 @@ const Analise = {
     }
     Dados.salvar(); Conquistas.verificar();
   },
+  /* v78: 1ª passada rápida em todas as posições; depois, os lances suspeitos (os que parecem erro e os que
+     escondem tática) são conferidos com bem mais tempo, e a classificação é refeita com esses números */
+  OP_RAPIDA: { depth: 12, movetime: 450, profSimples: 2 },
+  OP_FUNDA: { depth: 18, movetime: 1200, profSimples: 2 },
+  MAX_FUNDAS: 6,                       // quantos lances do jogador são conferidos com mais tempo, no máximo
   async analisar(p, progresso) {
     const g = new Chess(), fens = [g.fen()];
     for (const m of p.lances) { g.move(m.san); fens.push(g.fen()); }
@@ -9439,17 +9444,58 @@ const Analise = {
     let feitos = 0;
     const pronto = p.avPronto && p.avPronto.length === N + 1 ? p.avPronto : null;   // análise já feita antes (histórico)
     if (pronto) { lista.forEach(i => { av[i] = pronto[i]; }); if (lista.some(i => !av[i])) lista.forEach(i => { av[i] = null; }); }
+    const fundo = Motor.estado === 'stockfish' && !pronto;  // motor básico: não adianta dar mais tempo; reabrir do histórico fica como estava
+    const parte1 = fundo ? 0.75 : 1;
+    const avaliar = async (i, op) => {
+      const gi = new Chess(fens[i]), s = gi.turn() === 'w' ? 1 : -1;
+      if (gi.in_checkmate()) return { nota: -10000 * s, mate: null, best: null, pv: [], f: 1 };
+      if (gi.game_over()) return { nota: 0, mate: null, best: null, pv: [], f: 1 };
+      const r = await Motor.analisar(fens[i], op) || { best: null, cp: 0, mate: null, pv: [] };
+      return { nota: notaUnica(r) * s, mate: r.mate != null ? r.mate * s : null, best: r.best, pv: r.pv || [] };
+    };
     for (const i of lista) {
-      if (av[i]) { progresso(++feitos / lista.length); continue; }
-      const gi = new Chess(fens[i]), vez = gi.turn(), s = vez === 'w' ? 1 : -1;
-      if (gi.in_checkmate()) av[i] = { nota: -10000 * s, mate: null, best: null, pv: [] };
-      else if (gi.game_over()) av[i] = { nota: 0, mate: null, best: null, pv: [] };
-      else {
-        const r = await Motor.analisar(fens[i], { depth: 12, movetime: 450, profSimples: 2 }) || { best: null, cp: 0, mate: null, pv: [] };
-        av[i] = { nota: notaUnica(r) * s, mate: r.mate != null ? r.mate * s : null, best: r.best, pv: r.pv || [] };
-      }
-      progresso(++feitos / lista.length);
+      if (!av[i]) av[i] = await avaliar(i, this.OP_RAPIDA);
+      progresso(++feitos / lista.length * parte1);
     }
+    if (fundo) {
+      // até 3 rodadas: conferir um lance pode revelar outro suspeito ao lado (o número da posição mudou)
+      let resta = this.MAX_FUNDAS, feitas = 0;
+      for (let rod = 0; rod < 2 && resta > 0; rod++) {
+        const alvos = this.suspeitos(p, fens, av, lados, this.classificar(p, fens, av, lados)).slice(0, resta);
+        if (!alvos.length) break;
+        resta -= alvos.length;
+        const pos = []; alvos.forEach(i => [i, i + 1].forEach(j => { if (j <= N && av[j] && !av[j].f && !pos.includes(j)) pos.push(j); }));
+        for (const j of pos) {
+          const novo = await avaliar(j, this.OP_FUNDA);
+          if (novo.best || novo.f) av[j] = Object.assign(novo, { f: 1 });
+          progresso(Math.min(0.99, parte1 + ++feitas / (this.MAX_FUNDAS * 2) * (1 - parte1)), 'fundo');
+        }
+      }
+      progresso(1);
+    }
+    return this.classificar(p, fens, av, lados);
+  },
+  /* lances do jogador que merecem a conferência longa, do mais importante para o menos: os que parecem erro
+     (maior perda primeiro) e os "bons" em posição com tática (o melhor lance era captura, xeque ou promoção,
+     ou a avaliação mudou muito logo depois) — é onde a busca curta costuma se enganar */
+  suspeitos(p, fens, av, lados, r0) {
+    const erros = [], taticos = [];
+    p.lances.forEach((m, i) => {
+      if (!lados.includes(m.color)) return;
+      const a = av[i], cl = r0.classe[i]; if (!a || !av[i + 1]) return;
+      if (a.f && av[i + 1].f) return;
+      if (cl === 'imp' || cl === 'err' || cl === 'gra') { const it = r0.itens.find(x => x.i === i); erros.push({ i, peso: 1000 + (it ? it.perda : 0) }); return; }
+      if (a.best && uciDe(m) === a.best) return;
+      const s = m.color === 'w' ? 1 : -1, gi = new Chess(fens[i]), mb = a.best ? lanceDeUci(gi, a.best) : null;
+      const tatico = mb && (mb.captured || mb.promotion || /[+#]/.test(mb.san));
+      const salto = av[i + 2] ? Math.abs(chanceVitoria(a.nota * s) - chanceVitoria(av[i + 2].nota * s)) : 0;
+      if (tatico || salto > 15 || gi.in_check()) taticos.push({ i, peso: salto + (tatico ? 10 : 0) });
+    });
+    const ord = l => l.sort((x, y) => y.peso - x.peso).map(x => x.i);
+    return ord(erros).concat(ord(taticos)).slice(0, this.MAX_FUNDAS);
+  },
+  /* classifica os lances a partir das avaliações (av) já prontas */
+  classificar(p, fens, av, lados) {
     const itens = [], tags = {}, classe = {}, ladosR = {};
     lados.forEach(c => { ladosR[c] = { cont: { exc: 0, bom: 0, imp: 0, err: 0, gra: 0 }, soma: 0, n: 0, precisao: null }; });
     let pior = 0;
@@ -9672,14 +9718,14 @@ const Historico = {
     if (!t || !av) return;
     try {
       const c = this.lerCache();
-      c[t] = av.map(a => a && [Math.round(a.nota), a.mate, a.best, (a.pv || []).slice(0, 8).join(' ')]);
+      c[t] = av.map(a => a && [Math.round(a.nota), a.mate, a.best, (a.pv || []).slice(0, 8).join(' ')].concat(a.f ? [1] : []));   // v78: 1 = conferida com mais tempo
       const ks = Object.keys(c).sort((a, b) => b - a); ks.slice(30).forEach(k => delete c[k]);
       localStorage.setItem(this.CHAVE, JSON.stringify(c));
     } catch (e) { /* sem espaço: tudo bem, a análise é refeita quando precisar */ }
   },
   lerAnalise(t) {
     const x = this.lerCache()[t]; if (!x) return null;
-    return x.map(a => a && { nota: a[0], mate: a[1], best: a[2], pv: a[3] ? a[3].split(' ') : [] });
+    return x.map(a => a && Object.assign({ nota: a[0], mate: a[1], best: a[2], pv: a[3] ? a[3].split(' ') : [] }, a[4] ? { f: 1 } : {}));
   },
   rotulo(reg) {
     if (reg.modo === 'pc') return { quem: (reg.treino ? 'Treino · ' : 'Computador · ') + (NIVEIS[reg.nivel] || NIVEIS[0]).nome, ic: 'pc' };
@@ -10003,7 +10049,7 @@ async function conferirTentativa(fen, m, bestUci, jogadoUci, notaAntes) {
   const g = new Chess(fen); g.move(m.san);
   if (uciDe(m) === bestUci || g.in_checkmate()) return { certo: true, quase: false };
   if (uciDe(m) === jogadoUci) return { certo: false };
-  const av = await Motor.analisar(g.fen(), { depth: 11, movetime: 400, profSimples: 2 });
+  const av = await Motor.analisar(g.fen(), { depth: 15, movetime: 800, profSimples: 2 });   // v78: mais tempo (antes 0,4 s)
   if (!av) return { certo: false };
   const notaD = -notaUnica(av), permiteMate = notaD < -9000 && notaAntes > -9000;
   return (!permiteMate && chanceVitoria(notaAntes) - chanceVitoria(notaD) < 5 && notaAntes - notaD < 120) ? { certo: true, quase: true } : { certo: false };
@@ -10052,7 +10098,9 @@ const Erros = {
     for (let k = 0; k < cand.length && novos.length < ERROS_POR_PARTIDA; k++) {
       if (progresso) progresso(k / cand.length);
       const it = cand[k], ju = uciDe(p.lances[it.i]);
-      let c = null; try { c = await this.conferir(r.fens[it.i], ju); } catch (e) { c = null; }
+      // v78: a análise já conferiu este lance com mais tempo (antes e depois dele): não precisa conferir de novo
+      const jaFundo = r.av && r.av[it.i] && r.av[it.i].f && r.av[it.i + 1] && r.av[it.i + 1].f;
+      let c = null; try { c = jaFundo ? { ok: true, igual: true } : await this.conferir(r.fens[it.i], ju); } catch (e) { c = null; }
       if (c) r.conferidos[it.i] = 1;
       if (!c || !c.ok) continue;
       novos.push({ it, ju, b: c.igual ? it.melhorUci : c.best, n: c.igual ? it.notaA : c.n, c: c.igual ? it.classe : c.c, x: (!c.igual && c.x) || it.texto });
