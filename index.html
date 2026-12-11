@@ -3041,6 +3041,43 @@ grid-template-columns:calc(var(--tab) + 41px) 380px;grid-template-areas:"tab cab
 .ap-dev-l span{font-size:14px;color:var(--txt2)}
 .ap-dev-aviso{margin:0;padding:8px 10px;border-radius:10px;background:rgba(245,165,36,.12)}
 .adm-ap-sit{margin:-2px 0 0}
+.avatar>img.av-foto{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff}
+.qp-addfoto{--av:58px;width:var(--av);height:var(--av);border-radius:50%;display:inline-grid;place-items:center;border:2px dashed var(--borda,rgba(140,150,170,.6));color:var(--txt2)}
+.qp-addfoto svg{width:45%;height:45%;fill:currentColor}
+.qp-usar svg.ph-l,.qp-acao .bt svg.ph-l{width:18px;height:18px;fill:currentColor;margin-right:6px;vertical-align:-3px}
+.qp-acao:has([data-qp-foto]){display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ft-prev{display:grid;place-items:center;margin:4px 0 12px}
+.ft-prev img{width:128px;height:128px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--cartao,#fff),0 0 0 5px rgba(120,130,150,.35)}
+.av-prisma{--pf:#fff;--ps:#5b3fd6;--pd:#5b3fd6;--bgav:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 45%),conic-gradient(from var(--ang),#ff9ad5,#ffd76b,#8affc1,#7cc8ff,#c39bff,#ff9ad5)}
+.avatar.av-prisma{background-image:var(--bgav);animation:anelGira 6s linear infinite}
+.av-prisma svg{animation:avPrisma 3s linear infinite}
+@keyframes avPrisma{0%{filter:drop-shadow(0 0 calc(var(--av)*.06) #ff5fb8)}25%{filter:drop-shadow(0 0 calc(var(--av)*.06) #ffc23d)}50%{filter:drop-shadow(0 0 calc(var(--av)*.06) #3dffa0)}75%{filter:drop-shadow(0 0 calc(var(--av)*.06) #3db4ff)}100%{filter:drop-shadow(0 0 calc(var(--av)*.06) #ff5fb8)}}
+.avatar.mold-prisma{--anel:conic-gradient(from var(--ang),#ff3d9a,#ffb13d,#fff36b,#3dff8f,#3dd8ff,#6b6bff,#c23dff,#ff3d9a);animation:anelGira 2.6s linear infinite;box-shadow:0 0 calc(var(--av)*.14) rgba(255,255,255,.75),0 0 calc(var(--av)*.26) rgba(195,61,255,.45),0 0 calc(var(--av)*.36) rgba(61,216,255,.3)}
+.avatar.mold-prisma::after{content:"";position:absolute;inset:calc(var(--av)*-.14);border-radius:50%;pointer-events:none;background:radial-gradient(circle at 14% 22%,#fff 0 2.2%,transparent 3.2%),radial-gradient(circle at 88% 30%,#fff 0 1.6%,transparent 2.6%),radial-gradient(circle at 78% 90%,#fff 0 2%,transparent 3%),radial-gradient(circle at 20% 84%,#fff 0 1.4%,transparent 2.4%);animation:prismaBrilho 2.4s ease-in-out infinite alternate}
+@keyframes prismaBrilho{from{opacity:.25;transform:rotate(0) scale(.96)}to{opacity:1;transform:rotate(25deg) scale(1.03)}}
+.avatar.mold-prisma,.avatar.av-prisma[class*="mold-"]{background-image:var(--bgav),var(--anel)}
+.avatar.mold-prisma:not(.av-prisma){background-image:var(--bgav),var(--anel)}
+.avatar.mold-prisma.tem-foto{background-image:linear-gradient(#20262f,#20262f),var(--anel)}
+.ev-prisma{display:flex;gap:14px;align-items:center;margin:12px 0;background:linear-gradient(135deg,rgba(255,61,154,.14),rgba(61,216,255,.14),rgba(195,61,255,.14));border:2px solid rgba(195,61,255,.35)}
+.ev-prisma .ev-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ev-prisma p{margin:0;font-size:14px}
+.ev-prisma small{font-weight:800;color:#a23de0}
+.dev-ev .ev-dono{display:flex;gap:14px;align-items:center}
+.dev-ev .ev-dono p{margin:4px 0 8px}
+.dev-ev .ev-l{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.dev-ev .ev-l .campo{max-width:190px}
+.dev-ev .ev-it{display:flex;align-items:center;gap:10px}
+.dev-ev .ev-pos{font-weight:900;min-width:28px;text-align:center}
+.dev-ev .ev-nm{display:flex;flex-direction:column;flex:1;min-width:0}
+.dev-ev .ev-nm small{color:var(--txt2)}
+@media (prefers-reduced-motion:reduce){
+.av-prisma,.av-prisma svg,.avatar.mold-prisma::after{animation:none!important}
+}
+.avatar.av-galaxia[class*="mold-"]{background-clip:padding-box,padding-box,padding-box,padding-box,border-box}
+.avatar.av-prisma[class*="mold-"]{background-clip:padding-box,padding-box,border-box}
+.peca-grande.av-prisma{--av:130px}
+.peca-grande.av-prisma svg{--pd:#5b3fd6}
+.ph-furo path{fill-rule:evenodd}
 </style>
 </head>
 <body>
@@ -5180,6 +5217,7 @@ const pecaSvg = (tipo, cor) => `<svg viewBox="0 0 100 100" class="pc${cor}"><use
 /* v63 (resto do B3): ícones pequenos da interface, do Phosphor Icons (https://phosphoricons.com), MIT License,
    Copyright (c) 2023 Phosphor Icons. Antes eram desenhos de traço fino feitos à mão. Gerados por arte3d/icones-linha.cjs */
 const PHL = {   // lapis=pencil-simple(bold) sacola=shopping-bag(bold) pessoa=user(bold) lista=list(bold) fechar=x(bold) anterior=skip-back(fill) tocar=play(fill) pausa=pause(fill) pular=skip-forward(fill) menos=minus(bold) mais=plus(bold) enviar=paper-plane-right(fill) lampada=lightbulb(bold) ok=check(bold) coroa=crown-simple(fill) alvo=target(bold) presente=gift(bold) bau=treasure-chest(bold) robo=robot(bold) globo=globe(bold) pessoas=users(bold) seta=caret-right(bold)
+  camera: '<path d="M208,56H180.28L166.65,35.56A12,12,0,0,0,156.66,30H99.34a12,12,0,0,0-10,5.56L75.72,56H48A28,28,0,0,0,20,84V196a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V84A28,28,0,0,0,208,56ZM212,196a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V84a4,4,0,0,1,4-4H82.14a12,12,0,0,0,10-5.34L105.76,54h44.48l13.62,20.66a12,12,0,0,0,10,5.34H208a4,4,0,0,1,4,4ZM128,92a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,92Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,156Z"/>',   // v82: foto de perfil
   lapis: '<path d="M230.14,70.54,185.46,25.85a20,20,0,0,0-28.29,0L33.86,149.17A19.85,19.85,0,0,0,28,163.31V208a20,20,0,0,0,20,20H92.69a19.86,19.86,0,0,0,14.14-5.86L230.14,98.82a20,20,0,0,0,0-28.28ZM91,204H52V165l84-84,39,39ZM192,103,153,64l18.34-18.34,39,39Z"/>',
   sacola: '<path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36Zm-4,160H44V60H212ZM76,88a12,12,0,0,1,24,0,28,28,0,0,0,56,0,12,12,0,0,1,24,0A52,52,0,0,1,76,88Z"/>',
   pessoa: '<path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,76,76,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a12,12,0,1,0,20.77,12c18.12-31.32,50.12-50,85.61-50s67.49,18.69,85.61,50a12,12,0,0,0,20.77-12ZM76,96a52,52,0,1,1,52,52A52.06,52.06,0,0,1,76,96Z"/>',
@@ -7031,6 +7069,7 @@ const AVATARES = [
   { id: 'rn', peca: 'n', cor: 'r', nome: 'Cavalo de rubi', bau: true, rar: 'epico', col: 'rubi' },
   { id: 'eq', peca: 'q', cor: 'e', nome: 'Dama de esmeralda', bau: true, rar: 'lendario', col: 'esmeralda' },
   { id: 'fk', peca: 'k', cor: 'fogo', nome: 'Rei de fogo', bau: true, rar: 'lendario', col: 'fogo' },
+  { id: 'up', peca: 'k', cor: 'prisma', nome: 'Rei Prisma', unico: true, rar: 'lendario' },   // v82: item único (prêmio de evento)
   { id: 'ak', peca: 'k', cor: 'aurora', nome: 'Rei da aurora', bau: true, rar: 'lendario', col: 'aurora' },
   { id: 'yk', peca: 'k', cor: 'galaxia', nome: 'Rei da galáxia', bau: true, rar: 'lendario', col: 'galaxia' },
   { id: 'tk', peca: 'k', cor: 'tempestade', nome: 'Rei da tempestade', bau: true, rar: 'lendario', col: 'tempestade' },
@@ -7060,6 +7099,7 @@ const MOLDURAS = [
   { id: 'neon', nome: 'Neon', loja: true, rar: 'epico', preco: 350, moeda: 'g', col: 'neon' },
   { id: 'galaxia', nome: 'Galáxia', loja: true, rar: 'lendario', preco: 500, moeda: 'g', col: 'galaxia' },
   { id: 'fogo', nome: 'Fogo eterno', loja: true, rar: 'lendario', bau: true, col: 'fogo' },
+  { id: 'prisma', nome: 'Prisma', unico: true, rar: 'lendario' },   // v82: moldura do Rei Prisma (item único)
   /* v81 */
   { id: 'bambu', nome: 'Bambu', loja: true, rar: 'comum', preco: 200 },
   { id: 'cobre', nome: 'Cobre', loja: true, rar: 'comum', preco: 400 },
@@ -7129,16 +7169,24 @@ setInterval(() => { if (document.visibilityState !== 'hidden') Selos.girar(); },
 })();
 
 /* desenha a foto de perfil (avatar) com a moldura */
-function htmlAvatar(avatarId, moldura, tam = 44) {
-  const a = AVATARES.find(x => x.id === avatarId) || AVATARES[1];
-  const m = MOLDURAS.find(x => x.id === moldura), arte = m && m.arte;
-  return `<span class="avatar av-${a.cor}${moldura ? (arte ? ' molv molv-' : ' mold-') + moldura : ''}" style="--av:${tam}px"><svg viewBox="0 0 100 100"><use href="#pc-${a.peca}"/></svg>${arte ? `<svg class="mold-arte" viewBox="0 0 180 180" aria-hidden="true"><use href="#mf-${moldura}"/></svg>` : ''}</span>`;
+/* uid (v82): de quem é o avatar ('eu' = o meu). Com uid, mostra a foto de perfil (só a minha e a dos amigos)
+   e só deixa aparecer o Rei Prisma de quem tem de verdade */
+function htmlAvatar(avatarId, moldura, tam = 44, uid = '') {
+  let a = AVATARES.find(x => x.id === avatarId) || AVATARES[1];
+  if (a.unico && uid && typeof Unico !== 'undefined' && !Unico.podeUsar(uid)) { a = AVATARES.find(x => x.id === 'wk') || AVATARES[1]; }
+  let m = MOLDURAS.find(x => x.id === moldura);
+  if (m && m.unico && uid && typeof Unico !== 'undefined' && !Unico.podeUsar(uid)) { m = null; moldura = ''; }
+  const arte = m && m.arte;
+  const foto = uid && typeof Fotos !== 'undefined' ? Fotos.url(uid) : '';
+  const miolo = foto ? `<img class="av-foto" src="${foto}" alt="">` : `<svg viewBox="0 0 100 100"><use href="#pc-${a.peca}"/></svg>`;
+  const dono = uid ? ` data-uid="${esc(uid)}" data-peca="${a.peca}"` : '';
+  return `<span class="avatar av-${a.cor}${foto ? ' tem-foto' : ''}${moldura ? (arte ? ' molv molv-' : ' mold-') + moldura : ''}" style="--av:${tam}px"${dono}>${miolo}${arte ? `<svg class="mold-arte" viewBox="0 0 180 180" aria-hidden="true"><use href="#mf-${moldura}"/></svg>` : ''}</span>`;
 }
 /* molduras de nível liberadas agora (para avisar na tela de fim de partida) */
 const moldurasNivel = () => MOLDURAS.filter(m => m.nivel && temMoldura(m.id)).map(m => m.id);
-const temAvatar = id => { const a = AVATARES.find(x => x.id === id); if (!a) return false; if (Dev.tudo || Dados.d.itens['av-' + id]) return true;
+const temAvatar = id => { const a = AVATARES.find(x => x.id === id); if (!a) return false; if (a.unico) return Unico.meu(); if (Dev.tudo || Dados.d.itens['av-' + id]) return true;
   if (a.trofeu) return !!Dados.d.conquistas['tr-' + a.trofeu]; return a.preco === 0 && !a.bau; };
-const temMoldura = id => { const m = MOLDURAS.find(x => x.id === id); if (!m) return false; if (m.rei) return Premios.souRei(); if (Dev.tudo) return true;
+const temMoldura = id => { const m = MOLDURAS.find(x => x.id === id); if (!m) return false; if (m.rei) return Premios.souRei(); if (m.unico) return Unico.meu(); if (Dev.tudo) return true;
   if (m.temp || m.ap) return !!Dados.d.itens['mold-' + id];   // v74: moldura de temporada (só pela trilha); v75: do apoiador
   if (m.loja) return !!Dados.d.itens['mold-' + id];
   if (m.nivel) return ((Dados.d.porNivel[m.nivel] || {}).v || 0) >= 1;
@@ -7465,7 +7513,7 @@ const Perfil = {
     const tile = (attr, cor, ic, tit, sub) => `<button class="pf-tile ${cor}" ${attr}><span class="ic2">${ic}</span><b>${tit}</b><small>${sub}</small></button>`;
     $('#tela').innerHTML = `<div class="pilha estreito tela-fixa pf-tela">
       <div class="cartao perfil-cab">
-        <button class="pf-av" data-quadro="av" aria-label="Trocar ícone e moldura">${htmlAvatar(p.avatar, p.moldura, 84)}<i class="pf-lapis">${phIc('lapis')}</i></button>
+        <button class="pf-av" data-quadro="av" aria-label="Trocar ícone e moldura">${htmlAvatar(p.avatar, p.moldura, 84, 'eu')}<i class="pf-lapis">${phIc('lapis')}</i></button>
         <div style="flex:1;min-width:0"><label class="sub" for="nome">Nome de usuário</label>
           <div class="nome-linha"><input id="nome" class="campo" maxlength="20" value="${esc(p.nome)}" placeholder="Escolha seu nome" autocomplete="nickname"${p.nome ? ' readonly' : ''}>
             ${p.nome ? `<button class="bt peq nome-mudar" id="nome-mudar" aria-label="Mudar nome">${phIc('lapis')}<span>Mudar</span>${Nome.itens() ? `<i class="nome-n">${Nome.itens()}</i>` : ''}</button>` : ''}</div>
@@ -7514,7 +7562,7 @@ const Perfil = {
     const maisLoja = (txt) => `<button class="vs-loja" data-loja="1">${phIc('sacola')}<span>${txt}</span>${SETA}</button>`;
     const grupoMold = (tit, lista, cls = '') => `<h3 class="vs-sub">${tit}</h3><div class="grade-av ${cls}">${lista.map(opMold).join('')}</div>`;
     $('#tela').innerHTML = `<div class="pilha estreito vs-tela">
-      <div class="cartao vs-prev">${htmlAvatar(p.avatar, p.moldura, 76)}<span><b>${esc(nomeJogador())}</b><span class="vs-selo" data-selo-rei>${Premios.selo()}</span><small class="sub">${esc((AVATARES.find(a => a.id === p.avatar) || {}).nome || '')}${p.moldura ? ' · ' + esc((MOLDURAS.find(m => m.id === p.moldura) || {}).nome || '') : ''}</small></span></div>
+      <div class="cartao vs-prev">${htmlAvatar(p.avatar, p.moldura, 76, 'eu')}<span><b>${esc(nomeJogador())}</b><span class="vs-selo" data-selo-rei>${Premios.selo()}</span><small class="sub">${esc((AVATARES.find(a => a.id === p.avatar) || {}).nome || '')}${p.moldura ? ' · ' + esc((MOLDURAS.find(m => m.id === p.moldura) || {}).nome || '') : ''}</small></span></div>
       <div class="abas-rk" role="tablist"><button role="tab" class="${this.aba === 'av' ? 'on' : ''}" data-aba="av">Ícones</button><button role="tab" class="${this.aba === 'mold' ? 'on' : ''}" data-aba="mold">Molduras</button><button role="tab" class="${this.aba === 'selo' ? 'on' : ''}" data-aba="selo">Selos</button></div>
       ${this.aba === 'selo' ? this.htmlSelos() : this.aba === 'av' ? `<div class="cartao"><div class="grade-av">
         ${avs.map(a => `<button class="op-av${p.avatar === a.id ? ' on' : ''}" data-av="${a.id}" title="${a.nome}">${htmlAvatar(a.id, '', 54)}<small>${esc(a.nome)}</small></button>`).join('')}</div>
@@ -7684,7 +7732,7 @@ const OFERTA_MELHOR = 400, OFERTA_MEDIA = 250;
 /* tudo o que pode ser comprado ou sair num baú */
 function catalogo() {
   const l = [];
-  AVATARES.forEach(a => { if (!a.trofeu) l.push({ chave: 'av-' + a.id, tipo: 'av', id: a.id, nome: a.nome, preco: a.preco || 0, gemas: a.moeda === 'g', bau: !!a.bau, gratis: a.preco === 0 && !a.bau, rar: a.rar || rarPorPreco(a.preco || 0), col: a.col, tem: () => temAvatar(a.id) }); });
+  AVATARES.forEach(a => { if (!a.trofeu && !a.unico) l.push({ chave: 'av-' + a.id, tipo: 'av', id: a.id, nome: a.nome, preco: a.preco || 0, gemas: a.moeda === 'g', bau: !!a.bau, gratis: a.preco === 0 && !a.bau, rar: a.rar || rarPorPreco(a.preco || 0), col: a.col, tem: () => temAvatar(a.id) }); });
   TABULEIROS.filter(t => !t.temp && !t.ap).forEach(t => l.push({ chave: 'tab-' + t.id, tipo: 'tab', id: t.id, nome: t.nome, preco: t.preco || 0, gemas: t.moeda === 'g', bau: !!t.bau, gratis: t.preco === 0 && !t.bau, rar: t.rar || rarPorPreco(t.preco || 0), col: t.col, tem: () => temTabuleiro(t.id) }));
   MOLDURAS.forEach(m => { if (m.loja) l.push({ chave: 'mold-' + m.id, tipo: 'mold', id: m.id, nome: m.nome, preco: m.preco || 0, gemas: m.moeda === 'g', bau: !!m.bau, rar: m.rar, col: m.col, tem: () => temMoldura(m.id) }); });
   return l;
@@ -8569,7 +8617,7 @@ const Ranking = {
   linha(x, pos, eu) {
     const t = XP.titulo(x.nivel || 1), un = this.aba === 'online' ? 'pts' : 'XP';
     return `<div class="rk-it${eu ? ' eu' : ''}${pos && pos <= 3 ? ' top' + pos : ''}"${x.uid ? ` data-jogador="${esc(x.uid)}" role="button" tabindex="0"` : ''}><span class="rk-pos">${pos || '–'}</span>
-      <span class="rk-av">${htmlAvatar(x.avatar || 'wn', Premios.moldDe(x), 40)}${XP.selo(x.nivel || 1, 20)}</span>
+      <span class="rk-av">${htmlAvatar(x.avatar || 'wn', Premios.moldDe(x), 40, x.uid)}${XP.selo(x.nivel || 1, 20)}</span>
       <span class="rk-tx"><b>${esc(x.nome || 'Jogador')}${x.gt ? ' ' + tagG({ tag: x.gt }) : ''}${eu ? ' <em>você</em>' : ''}</b><small>Nível ${x.nivel || 1} · ${t.nome}${this.aba === 'online' && x.on ? ' · ' + x.on + ' partidas' : ''}</small></span>
       <span class="rk-val">${(x.valor || 0).toLocaleString('pt-BR')}<small>${un}</small></span></div>`;
   },
@@ -9125,10 +9173,10 @@ const Partida = {
   /* ---------- desenho ---------- */
   nomes() {
     const p = Dados.d.perfil, eu = { foto: htmlAvatar(p.avatar, p.moldura, 30), nome: esc(nomeJogador()) + ' <small>' + corNome(this.cor) + '</small>' };
-    eu.foto = htmlAvatar(p.avatar, p.moldura, 42);
+    eu.foto = htmlAvatar(p.avatar, p.moldura, 42, 'eu');
     if (this.modo === 'pc') return { [this.cor]: eu, [outraCor(this.cor)]: { foto: fotoPc(this.nivel), nome: esc(Rivais.daPartida(this).nome) + ' <small>' + (this.chefe ? 'Chefe · ' : '') + NIVEIS[this.nivel].nome + '</small>' + (this.pensando ? '<span class="pensando"><i></i><i></i><i></i></span>' : '') } };
     if (this.modo === 'local') return { w: { foto: htmlAvatar('wk', '', 42), nome: 'Brancas' }, b: { foto: htmlAvatar('bk', '', 42), nome: 'Pretas' } };
-    const s = this.sala || {}, j = c => { const x = c === 'w' ? s.brancas : s.pretas; return x ? { foto: htmlAvatar(x.avatar, x.moldura, 42), nome: esc(x.nome) + ' <small>' + corNome(c) + (c === this.cor ? ' · você' : '') + '</small>' } : { foto: `<span class="foto-pc" style="background:var(--sup2)">${ic('relogio', 'cor-cinza')}</span>`, nome: 'Aguardando… <small>' + corNome(c) + '</small>' }; };
+    const s = this.sala || {}, j = c => { const x = c === 'w' ? s.brancas : s.pretas; return x ? { foto: htmlAvatar(x.avatar, x.moldura, 42, (c === 'w' ? s.brancasUid : s.pretasUid) || ''), nome: esc(x.nome) + ' <small>' + corNome(c) + (c === this.cor ? ' · você' : '') + '</small>' } : { foto: `<span class="foto-pc" style="background:var(--sup2)">${ic('relogio', 'cor-cinza')}</span>`, nome: 'Aguardando… <small>' + corNome(c) + '</small>' }; };
     return { w: j('w'), b: j('b') };
   },
   pintar() {
@@ -11560,7 +11608,7 @@ const Nuvem = {
       this.db = firebase.firestore();
     } catch (e) { this.estado = 'erro'; this.repintar(); this.liberarPrimeira(); return; }
     this.estado = 'pronta';
-    Precos.vigiar();
+    Precos.vigiar(); Unico.vigiar();
     this.auth.onAuthStateChanged(u => this.aoMudarUsuario(u));
     try { await this.auth.getRedirectResult(); } catch (e) { if (e && e.code) aviso(msgErro(e), 4000); }
   },
@@ -11591,6 +11639,7 @@ const Nuvem = {
       try { await this.baixar(); } finally { this.liberarPrimeira(); Entrada.fechar(); }
       if (Conquistas.marcar('conta')) { Dados.salvar(); Conquistas.verificar(); }
       Salas.verificarPendente();
+      Fotos.aoEntrar(u); Unico.mudou();
       Convites.iniciar(); Pedidos.iniciar(); Perfis.pulso(); Avisos.vigiar(); AjustesDev.vigiar(u.uid); this.vigiarConta();
       setTimeout(() => { Premios.ultima = Date.now(); Premios.conferir(); }, 2500);
       setTimeout(() => { Guilda.ultCarga = Date.now(); Guilda.carregar(); }, 3500);
@@ -11903,7 +11952,7 @@ const Nuvem = {
       this.saindo = true; clearTimeout(this.timer); this.timer = null;
       if (typeof Guilda !== 'undefined' && (Guilda.id || (Guilda.meuId && Guilda.meuId()))) { try { await Guilda.sair(); } catch (e) { /* segue */ } }
       const uid = u.uid;
-      for (const col of ['usuarios', 'ranking', 'historicos']) { try { await this.db.collection(col).doc(uid).delete(); } catch (e) { /* segue */ } }
+      for (const col of ['usuarios', 'ranking', 'historicos', 'fotos']) { try { await this.db.collection(col).doc(uid).delete(); } catch (e) { /* segue */ } }
       await u.delete();
     } catch (e) {
       this.saindo = false;
@@ -12458,8 +12507,9 @@ const Amigos = {
     if (!p || !p.uid || (Nuvem.usuario && p.uid === Nuvem.usuario.uid)) return;
     Dados.d.amigos[p.uid] = { n: String(p.nome || 'Jogador').slice(0, 20), a: p.avatar || 'wn', m: p.moldura || '', t: Date.now() };
     Dados.salvar(); Conquistas.marcar('amigo'); Conquistas.verificar();
+    Fotos.sincronizar();   // v82: o novo amigo passa a ver a minha foto
   },
-  remover(uid) { const x = Dados.d.amigos[uid]; if (!x) return; x.x = 1; x.t = Date.now(); Dados.salvar(); },
+  remover(uid) { const x = Dados.d.amigos[uid]; if (!x) return; x.x = 1; x.t = Date.now(); Dados.salvar(); Fotos.sincronizar(); },
   /* junta as listas de dois aparelhos: em cada amigo vale a mudança mais recente */
   juntar(a, b) { const r = Object.assign({}, a); for (const k in b) if (!r[k] || (b[k].t || 0) > (r[k].t || 0)) r[k] = b[k]; return r; }
 };
@@ -12501,7 +12551,7 @@ const Perfis = {
 function linhaJogador(p, extra = '') {
   const nv = p.nivel || 1, on = estaOnline(p.visto);
   return `<div class="jg-it" data-jogador="${esc(p.uid)}" role="button" tabindex="0">
-    <span class="rk-av">${htmlAvatar(p.avatar || 'wn', Premios.moldDe(p), 40)}${XP.selo(nv, 20)}${on ? '<i class="pt-on" title="Online agora"></i>' : ''}</span>
+    <span class="rk-av">${htmlAvatar(p.avatar || 'wn', Premios.moldDe(p), 40, p.uid)}${XP.selo(nv, 20)}${on ? '<i class="pt-on" title="Online agora"></i>' : ''}</span>
     <span class="rk-tx"><b>${esc(p.nome || 'Jogador')}${Selos.html(Selos.dePerfil(p))}</b><small>Nível ${nv} · ${XP.titulo(nv).nome}${p.visto ? ' · <span class="' + (on ? 'txt-on' : '') + '">' + vistoTxt(p.visto) + '</span>' : ''}</small></span>${extra}</div>`;
 }
 
@@ -12567,7 +12617,7 @@ const Convites = {
   async escolher(alvo) {
     const co = Dados.d.cfgOnline; let tempo = co.relogio, cor = co.cor;
     const op = (lista, sel, attr) => lista.map(([v, t]) => `<button class="op${sel === v ? ' on' : ''}" data-${attr}="${v}">${t}</button>`).join('');
-    const html = `<div class="conv-cab">${htmlAvatar(alvo.avatar || 'wn', alvo.moldura || '', 52)}<div><b>${esc(alvo.nome || 'Jogador')}</b><small>${estaOnline(alvo.visto) ? '<span class="txt-on">online agora</span>' : vistoTxt(alvo.visto) || 'Nível ' + (alvo.nivel || 1)}</small></div></div>
+    const html = `<div class="conv-cab">${htmlAvatar(alvo.avatar || 'wn', alvo.moldura || '', 52, alvo.uid || '')}<div><b>${esc(alvo.nome || 'Jogador')}</b><small>${estaOnline(alvo.visto) ? '<span class="txt-on">online agora</span>' : vistoTxt(alvo.visto) || 'Nível ' + (alvo.nivel || 1)}</small></div></div>
       <div class="opcoes c3" id="cv-tempo">${op([[0, 'Sem tempo'], [600, '10 min'], [300, '5 min']], tempo, 'tempo')}</div>
       <div class="opcoes c3" id="cv-cor" style="margin-top:8px">${op([['w', 'Brancas'], ['b', 'Pretas'], ['a', 'Aleatório']], cor, 'cor')}</div>
       ${estaOnline(alvo.visto) ? '' : '<p class="sub" style="margin-top:10px">Ele não está com o jogo aberto agora. O convite vale por 10 minutos.</p>'}`;
@@ -12882,7 +12932,7 @@ const Social = {
     const u = Nuvem.usuario, eu = u && u.uid === uid, amigo = Amigos.tem(uid), nv = p.nivel || 1, t = XP.titulo(nv);
     const est = (v, n) => `<div><b>${v}</b><small>${n}</small></div>`;
     $('#tela').innerHTML = `<div class="pilha estreito">
-      <div class="cartao jg-cab" style="--nv:${t.cor}">${htmlAvatar(p.avatar || 'wn', Premios.moldDe(Object.assign({ uid }, p)), 96)}
+      <div class="cartao jg-cab" style="--nv:${t.cor}">${htmlAvatar(p.avatar || 'wn', Premios.moldDe(Object.assign({ uid }, p)), 96, uid)}
         <h2>${esc(p.nome || 'Jogador')}</h2>${(s => s ? `<span class="jg-selo">${s}</span>` : '')(Selos.html(Selos.dePerfil(Object.assign({}, p, { uid }))))}
         <span class="jg-nv">${XP.selo(nv, 26)} Nível ${nv} · ${t.nome}</span>
         ${p.gid ? `<button class="jg-guilda" data-ver-guilda="${esc(p.gid)}">${ic('escudo', 'cor-azul ic-mini')}${esc(p.gn || 'Guilda')} ${tagG({ tag: p.gt })}</button>` : ''}
@@ -12988,6 +13038,306 @@ const Chat = {
     $$('.chat-balao', bar).forEach(x => x.remove());
     const el = document.createElement('span'); el.className = 'chat-balao' + (bar.id === 'j-baixo' ? ' baixo' : ''); el.textContent = FRASES[m.i] || '👍';
     bar.appendChild(el); setTimeout(() => el.classList.add('sai'), 3200); setTimeout(() => el.remove(), 3700);
+  }
+};
+
+/* =====================================================================
+   v82: FOTO DE PERFIL (só os amigos veem) e REI PRISMA (item único, prêmio de evento)
+   - A foto vira um JPEG quadradinho (160 px) guardado no aparelho e em fotos/{uid}.
+     O documento leva a lista "ok" com os amigos; as regras do Firestore só deixam
+     ler quem está nessa lista (e o desenvolvedor, para apagar foto denunciada).
+   - O Rei Prisma (ícone 'up' + moldura 'prisma') é de UMA pessoa só: o dono fica em
+     config/unico, que só o desenvolvedor grava. O evento fica em config/evento.
+   ===================================================================== */
+const FOTO_TAM = 160, FOTO_Q = .82, FOTO_MAX = 40000;
+const RE_FOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+
+const Fotos = {
+  CHAVE: 'trainer-xadrez-foto', CHAVE_AM: 'trainer-xadrez-fotos-amigos', CHAVE_OK: 'trainer-xadrez-foto-ok',
+  cache: null, pend: {},
+  valida(img) { return typeof img === 'string' && img.length <= FOTO_MAX && RE_FOTO.test(img); },
+  minha() { try { const f = localStorage.getItem(this.CHAVE) || ''; return this.valida(f) ? f : ''; } catch (e) { return ''; } },
+  usando() { return !!(Dados.d.perfil.usaFoto && this.minha()); },
+  meuUid() { return Nuvem.usuario ? Nuvem.usuario.uid : ''; },
+  /* endereço da foto de um jogador ('' = mostrar a peça). 'eu' = a minha, se estiver em uso; '@eu' = a minha mesmo sem estar em uso */
+  url(uid) {
+    if (!uid) return '';
+    if (uid === '@eu') return this.minha();
+    if (uid === 'eu' || uid === this.meuUid()) return this.usando() ? this.minha() : '';
+    if (typeof Amigos === 'undefined' || !Amigos.tem(uid)) return '';
+    this.lerCache();
+    const c = this.cache[uid];
+    if (!c || Date.now() - c.t > 10 * 60e3) this.buscar(uid);
+    return c ? c.img : '';
+  },
+  lerCache() { if (this.cache) return; try { this.cache = JSON.parse(localStorage.getItem(this.CHAVE_AM) || '{}') || {}; } catch (e) { this.cache = {}; } },
+  guardarCache() {
+    const ks = Object.keys(this.cache).sort((a, b) => this.cache[b].t - this.cache[a].t);
+    ks.slice(40).forEach(k => delete this.cache[k]);          // até 40 amigos guardados no aparelho
+    try { localStorage.setItem(this.CHAVE_AM, JSON.stringify(this.cache)); } catch (e) { /* cheio: fica só na memória */ }
+  },
+  async buscar(uid) {
+    if (this.pend[uid] || !Nuvem.db || !Nuvem.usuario) return;
+    this.pend[uid] = 1; this.lerCache();
+    const antes = this.cache[uid] ? this.cache[uid].img : '';
+    let img = antes;
+    try { const s = await Nuvem.db.collection('fotos').doc(uid).get(); const x = s.exists ? s.data() : null; img = x && this.valida(x.img) ? x.img : ''; }
+    catch (e) { if (e && e.code === 'permission-denied') img = ''; }   // sem foto ou não é mais amigo; sem internet: fica a que tinha
+    delete this.pend[uid];
+    this.cache[uid] = { img, t: Date.now() }; this.guardarCache();
+    if (img !== antes) this.repintar(uid);
+  },
+  /* troca a peça pela foto (ou o contrário) nos avatares que já estão na tela */
+  repintar(uid) {
+    const img = this.url(uid);
+    $$('.avatar[data-uid]').forEach(el => { if (el.dataset.uid === uid || (uid === 'eu' && el.dataset.uid === 'eu')) this.aplicarEm(el, img); });
+  },
+  aplicarEm(el, img) {
+    const atual = el.querySelector(':scope > img.av-foto'), svg = el.querySelector(':scope > svg:not(.mold-arte)');
+    if (img) {
+      if (atual) atual.src = img;
+      else { const i = document.createElement('img'); i.className = 'av-foto'; i.alt = ''; i.src = img; if (svg) svg.replaceWith(i); else el.prepend(i); }
+      el.classList.add('tem-foto');
+    } else if (atual) {
+      atual.insertAdjacentHTML('afterend', `<svg viewBox="0 0 100 100"><use href="#pc-${el.dataset.peca || 'n'}"/></svg>`); atual.remove();
+      el.classList.remove('tem-foto');
+    }
+  },
+
+  /* ---------- a minha foto ---------- */
+  listaOk() { return Amigos.todos().map(x => x.uid).filter(u => typeof u === 'string' && u && u.length < 128).slice(0, 300); },
+  /* foto escolhida -> JPEG quadrado de 160 px (corta o meio) */
+  async preparar(arq) {
+    if (!arq || !/^image\//.test(arq.type || '')) throw new Error('tipo');
+    const url = URL.createObjectURL(arq);
+    try {
+      const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error('imagem')); i.src = url; });
+      const w = img.naturalWidth, h = img.naturalHeight, lado = Math.min(w, h); if (!lado) throw new Error('imagem');
+      const c = document.createElement('canvas'); c.width = c.height = FOTO_TAM; const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, FOTO_TAM, FOTO_TAM);
+      g.drawImage(img, (w - lado) / 2, (h - lado) / 2, lado, lado, 0, 0, FOTO_TAM, FOTO_TAM);
+      let q = FOTO_Q, d = c.toDataURL('image/jpeg', q);
+      while (d.length > FOTO_MAX && q > .3) { q -= .12; d = c.toDataURL('image/jpeg', q); }
+      if (!this.valida(d)) throw new Error('imagem');
+      return d;
+    } finally { URL.revokeObjectURL(url); }
+  },
+  /* abre a galeria (ou a câmera, se o celular oferecer) e pergunta antes de usar */
+  escolher() {
+    return new Promise(fim => {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'foto-arq'; inp.style.display = 'none';
+      document.body.appendChild(inp);
+      inp.onchange = async () => {
+        const arq = inp.files && inp.files[0]; inp.remove();
+        if (!arq) { fim(false); return; }
+        let d; try { d = await this.preparar(arq); } catch (e) { aviso('Não consegui abrir essa imagem. Tente outra foto.'); fim(false); return; }
+        const ok = await modal('Usar esta foto?', `<div class="ft-prev"><img class="av-foto" src="${d}" alt="Prévia da foto"></div>
+          <p>Só os seus <b>amigos</b> vão ver a sua foto. Os outros jogadores continuam vendo a peça que você escolheu.</p>
+          <p class="sub">Não use fotos de outras pessoas sem permissão. Foto ofensiva pode ser denunciada e apagada.</p>`,
+          [{ txt: 'Cancelar', val: false }, { txt: 'Usar foto', cls: 'pri', val: true }], true);
+        if (ok) await this.definir(d);
+        fim(!!ok);
+      };
+      inp.click();
+    });
+  },
+  async definir(img) {
+    if (!this.valida(img)) return false;
+    try { localStorage.setItem(this.CHAVE, img); } catch (e) { aviso('Sem espaço no aparelho para guardar a foto.'); return false; }
+    const p = Dados.d.perfil; p.usaFoto = true; p.temFoto = 1;
+    Dados.salvar(); App.atualizarTopo(); this.repintar('eu');
+    if (Nuvem.publicarPerfil) Nuvem.publicarPerfil();
+    await this.enviar(true);
+    return true;
+  },
+  /* manda a foto e a lista de amigos que podem ver (só quando mudou) */
+  async enviar(forcar) {
+    const u = Nuvem.usuario, img = this.minha(); if (!u || !Nuvem.db || !img) return;
+    const ok = this.listaOk(), chave = ok.slice().sort().join(',') + '|' + img.length + '|' + img.slice(-24);
+    let ult = ''; try { ult = localStorage.getItem(this.CHAVE_OK) || ''; } catch (e) { /* ignora */ }
+    if (!forcar && ult === u.uid + ':' + chave) return;
+    try {
+      await Nuvem.db.collection('fotos').doc(u.uid).set({ img, ok, t: Date.now() });
+      try { localStorage.setItem(this.CHAVE_OK, u.uid + ':' + chave); } catch (e) { /* ignora */ }
+    } catch (e) { /* sem internet: tenta de novo na próxima vez */ }
+  },
+  sincronizar() { this.enviar(false); },
+  async tirar() {
+    try { localStorage.removeItem(this.CHAVE); localStorage.removeItem(this.CHAVE_OK); } catch (e) { /* ignora */ }
+    const p = Dados.d.perfil; p.usaFoto = false; p.temFoto = 0;
+    Dados.salvar(); App.atualizarTopo(); this.repintar('eu');
+    if (Nuvem.publicarPerfil) Nuvem.publicarPerfil();
+    const u = Nuvem.usuario; if (u && Nuvem.db) { try { await Nuvem.db.collection('fotos').doc(u.uid).delete(); } catch (e) { /* ignora */ } }
+  },
+  /* entrou na conta: traz a foto de outro aparelho e atualiza quem pode ver */
+  async aoEntrar(u) {
+    if (!u || !Nuvem.db) return;
+    const p = Dados.d.perfil;
+    if (p.temFoto && !this.minha()) {
+      try { const s = await Nuvem.db.collection('fotos').doc(u.uid).get(); const x = s.exists ? s.data() : null;
+        if (x && this.valida(x.img)) { localStorage.setItem(this.CHAVE, x.img); App.atualizarTopo(); this.repintar('eu'); } } catch (e) { /* ignora */ }
+    }
+    this.sincronizar();
+  },
+  /* desenvolvedor: ver e apagar a foto de um jogador (denúncia) */
+  async devVer(uid) {
+    if (!Dev.ativo || !Nuvem.db) return;
+    let img = ''; try { const s = await Nuvem.db.collection('fotos').doc(uid).get(); img = s.exists && this.valida(s.data().img) ? s.data().img : ''; } catch (e) { img = ''; }
+    if (!img) { aviso('Este jogador não tem foto de perfil.'); return; }
+    const apagar = await modal('Foto de perfil', `<div class="ft-prev"><img class="av-foto" src="${img}" alt="Foto do jogador"></div>`, [{ txt: 'Fechar', val: false }, { txt: 'Apagar foto', cls: 'perigo', val: true }], true);
+    if (!apagar) return;
+    try { await Nuvem.db.collection('fotos').doc(uid).delete(); aviso('Foto apagada.'); } catch (e) { aviso(msgErro(e)); }
+  }
+};
+
+/* ---------- Rei Prisma: item único ---------- */
+const ITEM_PRISMA = { chave: 'av-up', tipo: 'av', id: 'up', nome: 'Rei Prisma', rar: 'lendario', tem: () => true };
+const Unico = {
+  CHAVE: 'trainer-xadrez-unico', d: {}, ev: null, parar: [],
+  iniciar() { try { const x = JSON.parse(localStorage.getItem(this.CHAVE) || '{}') || {}; this.d = x.u || {}; this.ev = x.e || null; } catch (e) { this.d = {}; this.ev = null; } },
+  guardar() { try { localStorage.setItem(this.CHAVE, JSON.stringify({ u: this.d, e: this.ev })); } catch (e) { /* ignora */ } },
+  vigiar() {
+    if (this.parar.length || !Nuvem.db) return;
+    try {
+      const col = Nuvem.db.collection('config');
+      this.parar.push(col.doc('unico').onSnapshot(s => { this.d = (s.exists && s.data()) || {}; this.guardar(); this.mudou(); }, () => { /* ignora */ }));
+      this.parar.push(col.doc('evento').onSnapshot(s => { this.ev = (s.exists && s.data()) || null; this.guardar(); this.mudouEvento(); }, () => { /* ignora */ }));
+    } catch (e) { /* ignora */ }
+  },
+  meuUid() { return Nuvem.usuario ? Nuvem.usuario.uid : ''; },
+  souDono() { const u = this.meuUid(); return !!u && this.d.dono === u; },
+  meu() { return (typeof Dev !== 'undefined' && Dev.ativo) || this.souDono(); },
+  /* outro jogador pode aparecer com o Rei Prisma? (só o dono e o desenvolvedor) */
+  podeUsar(uid) { if (uid === 'eu' || uid === '@eu') return this.meu(); return !!uid && (uid === this.d.dono || (Array.isArray(this.d.devs) && this.d.devs.includes(uid))); },
+  async mudou() {
+    if (!Nuvem.authPronta) return;
+    try { await Dev.pronto; } catch (e) { /* ignora */ }
+    this.conferirPerfil(); this.registrarDev();
+    if (this.souDono()) this.celebrar();
+    App.atualizarTopo();
+  },
+  /* perdeu o item (ou nunca teve): volta para o Cavalo branco e sem moldura */
+  conferirPerfil() {
+    const p = Dados.d.perfil; let mud = false;
+    if (p.avatar === 'up' && !this.meu()) { p.avatar = 'wn'; mud = true; }   // o Cavalo branco é grátis para todos
+    if (p.moldura === 'prisma' && !this.meu()) { p.moldura = ''; mud = true; }
+    if (mud) { Dados.salvar(); if (Nuvem.publicarPerfil) Nuvem.publicarPerfil(); }
+  },
+  /* o desenvolvedor também pode usar: guarda o uid dele para os outros verem */
+  async registrarDev() {
+    const u = this.meuUid(); if (!Dev.ativo || !u || !Nuvem.db) return;
+    const devs = Array.isArray(this.d.devs) ? this.d.devs : []; if (devs.includes(u)) return;
+    try { await Nuvem.db.collection('config').doc('unico').set({ devs: devs.concat(u).slice(-5) }, { merge: true }); } catch (e) { /* ignora */ }
+  },
+  async celebrar() {
+    const k = this.CHAVE + '-visto', marca = this.d.dono + ':' + (this.d.t || 0);
+    try { if (localStorage.getItem(k) === marca) return; } catch (e) { return; }
+    if (modalAberto() || $('#bau-cena') || this.festa) { setTimeout(() => this.celebrar(), 2500); return; }
+    this.festa = true;
+    try {
+      localStorage.setItem(k, marca);
+      await Cena.revelar([{ tipo: 'item', item: ITEM_PRISMA, rar: 'lendario' }], null);
+      const usar = await modal('Você ganhou o Rei Prisma!', `<div class="pm-pop">${htmlAvatar('up', 'prisma', 96)}<p>Você venceu o evento e agora tem o <b>Rei Prisma</b>, o item <b>único</b> do TrainerX: só uma pessoa no jogo tem!</p></div>`,
+        [{ txt: 'Depois', val: false }, { txt: 'Usar agora', cls: 'pri', val: true }], true);
+      if (usar) { const p = Dados.d.perfil; p.avatar = 'up'; p.moldura = 'prisma'; p.usaFoto = false; Dados.salvar(); if (Nuvem.publicarPerfil) Nuvem.publicarPerfil(); App.atualizarTopo(); if (App.atual === 'menu') App.ir('menu'); }
+    } finally { this.festa = false; }
+  },
+
+  /* ---------- evento ---------- */
+  eventoAtivo() { const e = this.ev, h = dataTxt(); return !!(e && e.ativo && e.ini && e.fim && e.ini <= h && h <= e.fim); },
+  diaMes(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '/' + m[2] : ''; },
+  cartaoEvento() {
+    if (!this.eventoAtivo()) return '';
+    const fim = new Date(this.ev.fim + 'T23:59:59'), dias = Math.max(0, Math.ceil((fim - Date.now()) / 864e5));
+    return `<section class="cartao ev-prisma">${htmlAvatar('up', 'prisma', 64)}<div class="ev-tx"><b>Evento Rei Prisma</b>
+      <p>Quem fizer a <b>maior pontuação</b> na <b>corrida de 3 minutos</b> até <b>${this.diaMes(this.ev.fim)}</b> ganha o Rei Prisma, o item único do jogo: só 1 pessoa terá!</p>
+      <small>${dias <= 1 ? 'Último dia!' : 'Faltam ' + dias + ' dias'}</small></div></section>`;
+  },
+  mudouEvento() {
+    if (App.atual === 'corrida' && !modalAberto()) App.ir('corrida');
+    if (!this.eventoAtivo()) return;
+    const k = this.CHAVE + '-ev', marca = this.ev.ini + ':' + this.ev.fim;
+    try { if (localStorage.getItem(k) === marca) return; } catch (e) { return; }
+    this.anunciar(k, marca);
+  },
+  async anunciar(k, marca) {
+    if (modalAberto() || $('#bau-cena') || App.atual !== 'menu') { setTimeout(() => this.anunciar(k, marca), 4000); return; }
+    try { localStorage.setItem(k, marca); } catch (e) { /* ignora */ }
+    const ir = await modal('Evento Rei Prisma!', `<div class="pm-pop">${htmlAvatar('up', 'prisma', 88)}<p>Até <b>${this.diaMes(this.ev.fim)}</b>, quem fizer a maior pontuação na <b>corrida de 3 minutos</b> ganha o <b>Rei Prisma</b>: um item único, que só uma pessoa no jogo vai ter!</p></div>`,
+      [{ txt: 'Depois', val: false }, { txt: 'Ir para a corrida', cls: 'pri', val: true }], true);
+    if (ir) App.ir('corrida');
+  },
+  /* resultado: a melhor corrida de cada jogador em cada dia do evento */
+  async rankingEvento() {
+    const e = this.ev; if (!e || !e.ini || !e.fim || !Nuvem.db) return [];
+    const dias = [], hoje = dataTxt();
+    for (let d = new Date(e.ini + 'T12:00:00'); dataTxt(d) <= e.fim && dataTxt(d) <= hoje && dias.length < 31; d.setDate(d.getDate() + 1)) dias.push(dataTxt(d));
+    const melhor = {};
+    for (const dia of dias) {
+      const s = await Nuvem.db.collection(`corridaDia/${dia}/r`).orderBy('pts', 'desc').limit(10).get();
+      s.docs.forEach(x => { const r = x.data() || {}, u = x.id, m = melhor[u];
+        if (!m || (r.pts || 0) > m.pts || ((r.pts || 0) === m.pts && (r.t || 0) < m.t)) melhor[u] = { uid: u, dia, pts: r.pts || 0, t: r.t || 0, n: r.n, a: r.a }; });
+    }
+    return Object.values(melhor).sort((a, b) => b.pts - a.pts || a.t - b.t).slice(0, 10);
+  }
+};
+
+/* ---------- tela do desenvolvedor: evento e dono do Rei Prisma ---------- */
+const DevEvento = {
+  lista: [],
+  tela() {
+    if (!Dev.ativo) { App.ir('menu'); return; }
+    App.cabecalho('Evento Rei Prisma', 'dev');
+    Unico.registrarDev();
+    const d = Unico.d, ev = Unico.ev || {}, hoje = dataTxt(), fim7 = dataTxt(new Date(Date.now() + 6 * 864e5));
+    $('#tela').innerHTML = `<div class="pilha estreito dev-ev">
+      <div class="cartao ev-dono">${htmlAvatar('up', 'prisma', 72)}<div><b>Rei Prisma</b>
+        <p class="sub">${d.dono ? `Dono hoje: <b>${esc(d.nome || 'Jogador')}</b>` : 'Ninguém tem ainda.'} Só uma pessoa pode ter (e a sua conta de desenvolvedor).</p>
+        ${d.dono ? '<button class="bt peq perigo" data-ev="tirar">Tirar do dono</button>' : ''}</div></div>
+      <div class="cartao pilha"><h3>Evento</h3>
+        <p class="sub" style="margin-top:-6px">Durante o evento, quem fizer a maior pontuação na corrida de 3 minutos ganha. O servidor confere cada lance.</p>
+        <label class="ev-l"><span>Começa</span><input class="campo" type="date" id="ev-ini" value="${esc(ev.ini || hoje)}"></label>
+        <label class="ev-l"><span>Termina</span><input class="campo" type="date" id="ev-fim" value="${esc(ev.fim || fim7)}"></label>
+        <p class="sub ev-sit">${Unico.eventoAtivo() ? 'O evento está acontecendo agora.' : ev.ativo ? 'Evento marcado.' : 'Nenhum evento marcado.'}</p>
+        <div class="fila"><button class="bt pri" data-ev="salvar">Salvar evento</button>${ev.ativo ? '<button class="bt perigo" data-ev="encerrar">Encerrar evento</button>' : ''}</div></div>
+      <div class="cartao pilha"><h3>Resultado</h3>
+        <button class="bt" data-ev="ranking">Ver ranking do evento</button><div id="ev-rk" class="pilha" style="gap:6px"></div></div>
+    </div>`;
+    $('#tela').onclick = e => this.clique(e);
+    App.aoSair = () => { $('#tela').onclick = null; };
+  },
+  async gravar(doc, dados, msg) {
+    try { await Nuvem.db.collection('config').doc(doc).set(dados, { merge: true }); if (msg) aviso(msg); return true; }
+    catch (e) { aviso(msgErro(e) + ' (confira as regras do Firebase da versão 82)', 4500); return false; }
+  },
+  async clique(e) {
+    const b = e.target.closest('button'); if (!b || !Nuvem.db) return;
+    const q = b.dataset.ev, dar = b.dataset.evDar;
+    if (q === 'salvar') {
+      const ini = $('#ev-ini').value, fim = $('#ev-fim').value, re = /^\d{4}-\d{2}-\d{2}$/;
+      if (!re.test(ini) || !re.test(fim) || fim < ini) { aviso('Confira as datas: o fim tem que ser depois do começo.'); return; }
+      if (await this.gravar('evento', { ini, fim, ativo: true, t: Date.now() }, 'Evento salvo!')) { Unico.ev = { ini, fim, ativo: true }; this.tela(); }
+    } else if (q === 'encerrar') {
+      if (await this.gravar('evento', { ativo: false, t: Date.now() }, 'Evento encerrado.')) { Unico.ev = Object.assign({}, Unico.ev, { ativo: false }); this.tela(); }
+    } else if (q === 'tirar') {
+      const ok = await modal('Tirar o Rei Prisma?', `<p>${esc(Unico.d.nome || 'O jogador')} perde o item. Ninguém fica com ele até você entregar de novo.</p>`, [{ txt: 'Cancelar', val: false }, { txt: 'Tirar', cls: 'perigo', val: true }], true);
+      if (ok && await this.gravar('unico', { dono: '', nome: '', t: Date.now() }, 'Rei Prisma retirado.')) { Unico.d = Object.assign({}, Unico.d, { dono: '', nome: '' }); this.tela(); }
+    } else if (q === 'ranking') {
+      const el = $('#ev-rk'); el.innerHTML = '<p class="sub">Carregando…</p>';
+      try { this.lista = await Unico.rankingEvento(); } catch (er) { el.innerHTML = `<p class="sub">${esc(msgErro(er))}</p>`; return; }
+      el.innerHTML = this.lista.length ? this.lista.map((x, i) => `<div class="ev-it"><span class="ev-pos">${i + 1}º</span>${htmlAvatar(x.a || 'wn', '', 34)}
+        <span class="ev-nm"><b>${esc(x.n || 'Jogador')}</b><small>${x.pts} pontos · ${Unico.diaMes(x.dia)}</small></span><button class="bt peq pri" data-ev-dar="${i}">Entregar</button></div>`).join('')
+        : '<p class="sub">Ninguém fez corrida nos dias do evento ainda.</p>';
+    } else if (dar != null) {
+      const x = this.lista[+dar]; if (!x) return;
+      const ok = await modal('Entregar o Rei Prisma?', `<p>Entregar a <b>${esc(x.n || 'Jogador')}</b> (${x.pts} pontos)? Só uma pessoa pode ter: ${Unico.d.dono ? esc(Unico.d.nome || 'quem tem hoje') + ' perde o item.' : 'ninguém tem ainda.'}</p>`,
+        [{ txt: 'Cancelar', val: false }, { txt: 'Entregar', cls: 'pri', val: true }], true);
+      if (!ok) return;
+      if (await this.gravar('unico', { dono: x.uid, nome: String(x.n || 'Jogador').slice(0, 24), t: Date.now() }, 'Rei Prisma entregue!')) {
+        await this.gravar('evento', { ativo: false, vencedor: x.uid, t: Date.now() });
+        Unico.d = Object.assign({}, Unico.d, { dono: x.uid, nome: x.n }); this.tela();
+      }
+    }
   }
 };
 
@@ -13402,7 +13752,7 @@ const Guilda = {
     const s = semanaTxt(), sem = m => (m.s && m.s.s === s ? m.s.v || 0 : 0);
     return g.ids.filter(u => g.m[u]).sort((a, b) => (b === g.lider) - (a === g.lider) || sem(g.m[b]) - sem(g.m[a])).map(u => {
       const m = g.m[u], eu = u === this.uid();
-      return `<div class="jg-it" data-jogador="${esc(u)}" role="button" tabindex="0"><span class="rk-av">${htmlAvatar(m.a || 'wn', Premios.moldDe({ uid: u, moldura: m.mo }), 40)}${XP.selo(m.nv || 1, 20)}</span>
+      return `<div class="jg-it" data-jogador="${esc(u)}" role="button" tabindex="0"><span class="rk-av">${htmlAvatar(m.a || 'wn', Premios.moldDe({ uid: u, moldura: m.mo }), 40, u)}${XP.selo(m.nv || 1, 20)}</span>
         <span class="rk-tx"><b>${esc(m.n || 'Jogador')}${u === g.lider ? ' <em class="gd-lider">líder</em>' : ''}${eu ? ' <em>você</em>' : ''}</b><small>Nível ${m.nv || 1} · ${sem(m).toLocaleString('pt-BR')} XP na semana</small></span>
         ${gerenciar && !eu ? `<button class="bt-ic gd-mais" data-gerenciar="${esc(u)}" aria-label="Opções para ${esc(m.n)}">⋯</button>` : ''}</div>`;
     }).join('');
@@ -13604,7 +13954,7 @@ const Guerra = {
       $('#gr-tit').textContent = tit;
       const u = Guilda.uid();
       $('#gr-membros').innerHTML = ms.length ? ms.map((m, k) => `<div class="jg-it rk-it${m.uid === u ? ' eu' : ''}" data-jogador="${esc(m.uid)}" role="button" tabindex="0"><span class="rk-pos">${k + 1}</span>
-        <span class="rk-av">${htmlAvatar(m.a || 'wn', Premios.moldDe({ uid: m.uid, moldura: m.mo }), 38)}${XP.selo(m.nv || 1, 18)}</span>
+        <span class="rk-av">${htmlAvatar(m.a || 'wn', Premios.moldDe({ uid: m.uid, moldura: m.mo }), 38, m.uid)}${XP.selo(m.nv || 1, 18)}</span>
         <span class="rk-tx"><b>${esc(m.n || 'Jogador')}${m.uid === u ? ' <em>você</em>' : ''}</b><small>${(g && g.m && g.m[m.uid]) ? 'membro' : 'saiu da guilda'}</small></span><span class="rk-val">${(m.pts || 0).toLocaleString('pt-BR')}<small>pts</small></span></div>`).join('')
         : '<p class="sub">Ninguém somou pontos nesta semana ainda. Faça o desafio do dia para começar!</p>';
     } catch (e) {
@@ -14117,7 +14467,7 @@ const Diario = {
 function linhaProva(x, i, sub) {
   const eu = Nuvem.usuario && x.uid === Nuvem.usuario.uid;
   return `<div class="jg-it rk-it${eu ? ' eu' : ''}${i < 3 ? ' top' + (i + 1) : ''}" data-jogador="${esc(x.uid)}" role="button" tabindex="0"><span class="rk-pos">${i + 1}</span>
-    <span class="rk-av">${htmlAvatar(x.a || 'wn', Premios.moldDe({ uid: x.uid, moldura: x.mo }), 38)}${XP.selo(x.nv || 1, 18)}</span>
+    <span class="rk-av">${htmlAvatar(x.a || 'wn', Premios.moldDe({ uid: x.uid, moldura: x.mo }), 38, x.uid)}${XP.selo(x.nv || 1, 18)}</span>
     <span class="rk-tx"><b>${esc(x.n || 'Jogador')}${eu ? ' <em>você</em>' : ''}</b><small>${sub}</small></span><span class="rk-val">${(x.pts || 0).toLocaleString('pt-BR')}<small>pts</small></span></div>`;
 }
 
@@ -14258,6 +14608,7 @@ const Corrida = {
       <section class="cab-mod cab-cr"><div class="cm-tx"><span class="cm-etq">Desafios táticos</span><h2 class="contorno">Corrida</h2>
         <span class="sub2">Resolva o máximo que conseguir. Cada desafio é mais difícil que o anterior. Errou, a seta mostra a resposta e vem o próximo. ${CORRIDA_VIDAS} erros e acaba.</span></div>
         <div class="cr-raio" aria-hidden="true">${ic('raio', 'cor-branco')}</div></section>
+      ${Unico.cartaoEvento()}
       <div class="cr-modos">${Object.keys(CORRIDA_MODOS).map(m => { const o = CORRIDA_MODOS[m], r = this.recorde(m); return `
         <button class="cr-modo" data-modo="${m}" aria-label="${o.nome}. Recorde: ${r}. Começar">
           <span class="cr-ic">${ic(o.ic, 'cor-branco')}</span>
@@ -14446,7 +14797,7 @@ const Corrida = {
 function linhaCorrida(x, i) {
   const eu = Nuvem.usuario && x.uid === Nuvem.usuario.uid, n = x.pts || 0;
   return `<div class="jg-it rk-it${eu ? ' eu' : ''}${i < 3 ? ' top' + (i + 1) : ''}" data-jogador="${esc(x.uid)}" role="button" tabindex="0"><span class="rk-pos">${i + 1}</span>
-    <span class="rk-av">${htmlAvatar(x.a || 'wn', Premios.moldDe({ uid: x.uid, moldura: x.mo }), 38)}${XP.selo(x.nv || 1, 18)}</span>
+    <span class="rk-av">${htmlAvatar(x.a || 'wn', Premios.moldDe({ uid: x.uid, moldura: x.mo }), 38, x.uid)}${XP.selo(x.nv || 1, 18)}</span>
     <span class="rk-tx"><b>${esc(x.n || 'Jogador')}${eu ? ' <em>você</em>' : ''}</b><small>${x.erros != null ? `${x.erros} erro${x.erros === 1 ? '' : 's'}` : 'corrida de 3 minutos'}</small></span><span class="rk-val">${n}<small>acerto${n === 1 ? '' : 's'}</small></span></div>`;
 }
 function tempoRel(s) { s = Math.ceil(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -15682,6 +16033,7 @@ const Dev = {
         <div class="dev-def"><input class="campo" id="dev-busca" type="search" placeholder="Nome do jogador" autocomplete="off" enterkeyhint="search" aria-label="Nome do jogador"><button class="bt pri" data-acao="buscar">Procurar</button></div>
         <div id="dev-achados" class="pilha" style="gap:6px"></div></div>
       <button class="linha-menu cor-neutra cartao" data-ir-precos="1"><span class="tx"><b>Preços do jogo</b><small>Baús, itens, especiais, trocas e guilda</small></span>${SETA}</button>
+      <button class="linha-menu cor-neutra cartao" data-ir-evento="1"><span class="tx"><b>Evento Rei Prisma</b><small>Datas do evento, ranking e entrega do item único</small></span>${SETA}</button>
       <button class="linha-menu cor-neutra cartao" data-ir-apoio="1"><span class="tx"><b>Apoio (Pix)</b><small>Chave Pix, contato e preços do apoio</small></span>${SETA}</button>
       ${bloco('moedas', 'Moedas', MOEDA, d.moedas)}
       ${bloco('gemas', 'Gemas', '<svg class="gema" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg>', d.gemas || 0, 'As gemas ainda não aparecem no jogo. Quando essa função existir, o saldo definido aqui já vale.')}
@@ -15703,6 +16055,7 @@ const Dev = {
       if (e.target.closest('[data-acao="buscar"]')) { DevAdm.buscar($('#dev-busca').value); return; }
       if (e.target.closest('[data-ir-precos]')) { App.ir('devPrecos'); return; }
       if (e.target.closest('[data-ir-apoio]')) { App.ir('devApoio'); return; }
+      if (e.target.closest('[data-ir-evento]')) { App.ir('devEvento'); return; }
       const ach = e.target.closest('[data-adm-i]'); if (ach) { DevAdm.abrir(DevAdm.achados[+ach.dataset.admI]); return; }
       const cx = e.target.closest('.dev-saldo'), tipo = cx && cx.dataset.tipo, atual = tipo === 'gemas' ? Dados.d.gemas || 0 : tipo === 'xp' ? XP.total() : Dados.d.moedas;
       if (e.target.closest('[data-acao="definir"]')) {
@@ -15823,6 +16176,7 @@ const DevAdm = {
       <div class="adm-linha adm-item adm-apoio"><b>Apoio</b><select class="campo" id="adm-ap" aria-label="Nível de apoio">${NIVEIS_APOIO.map(n => `<option value="${n.id}">${n.nome}</option>`).join('')}</select>
         <button class="bt peq verde" data-adm="dar-ap">Dar</button><button class="bt peq perigo" data-adm="tirar-ap">Tirar</button></div>
       <p class="sub adm-ap-sit">${c && typeof c === 'object' ? (Apoio.nivel(c) ? `Hoje é apoiador <b>${Apoio.nv(Apoio.nivel(c)).nome}</b>.` : 'Ainda não é apoiador.') : ''} "Dar" libera o nível e tudo dos níveis de baixo; "Tirar" tira todos os itens de apoiador.</p>
+      <div class="fila"><button class="bt peq" data-adm="foto">Ver foto de perfil</button></div>
       <p class="sub">Vale na hora se o jogador estiver com o jogo aberto; senão, quando ele abrir. Ele recebe um aviso do que mudou.</p></div>`;
     const atual = Folha.aberta() && $('#folha .adm-folha');
     if (atual) { const sel = $('#adm-item'), v = sel && sel.value; atual.outerHTML = html; if (v) $('#adm-item').value = v; }
@@ -15832,6 +16186,7 @@ const DevAdm = {
   async clique(e) {
     const b = e.target.closest('[data-adm]'); if (!b) return;
     const ac = b.dataset.adm, p = this.p, NOMES = { moedas: 'moedas', gemas: 'diamantes', xp: 'XP' };
+    if (ac === 'foto') { Fotos.devVer(p.uid); return; }   // v82: foto denunciada
     let op;
     if (ac === 'dar-ap') {
       const n = Apoio.nv($('#adm-ap').value); if (!n) return;
@@ -15904,7 +16259,7 @@ const Precos = {
   CHAVE: 'trainer-xadrez-precos', base: null, doc: null, parar: null,
   /* itens que podem ter o preço mudado (os grátis e os que só saem em baús ficam de fora) */
   fontes() {
-    return [].concat(AVATARES.filter(a => !a.trofeu).map(a => ['av-' + a.id, a]), TABULEIROS.map(t => ['tab-' + t.id, t]), MOLDURAS.filter(m => m.loja).map(m => ['mold-' + m.id, m]));
+    return [].concat(AVATARES.filter(a => !a.trofeu && !a.unico).map(a => ['av-' + a.id, a]), TABULEIROS.map(t => ['tab-' + t.id, t]), MOLDURAS.filter(m => m.loja).map(m => ['mold-' + m.id, m]));
   },
   /* preços originais (antes de qualquer mudança). A raridade fica presa à do preço original. */
   guardarBase() {
@@ -16038,14 +16393,14 @@ const QuadroPerfil = {
   /* ---------- o que aparece em cada aba ---------- */
   emUso(aba) {
     const d = Dados.d;
-    if (aba === 'av') return d.perfil.avatar;
+    if (aba === 'av') return Fotos.usando() ? '@foto' : d.perfil.avatar;
     if (aba === 'mold') return d.perfil.moldura || '';
     if (aba === 'tab') return d.tabuleiro;
     const m = Selos.meus(d); return m.length ? m[0] : '';
   },
   lista(aba) {
     const d = Dados.d;
-    if (aba === 'av') return AVATARES.filter(a => temAvatar(a.id)).map(a => a.id);
+    if (aba === 'av') return ['@foto'].concat(AVATARES.filter(a => temAvatar(a.id)).map(a => a.id));   // v82: a 1ª opção é a foto
     if (aba === 'mold') return [''].concat(MOLDURAS.filter(m => m.id && !m.rei && temMoldura(m.id)).map(m => m.id), MOLDURAS.filter(m => m.rei).map(m => m.id));
     if (aba === 'tab') return TABULEIROS.filter(t => temTabuleiro(t.id)).map(t => t.id);
     const g = Selos.ganhos(d); return [''].concat(SELOS.filter(s => g.includes(s.id)).map(s => s.id));
@@ -16053,14 +16408,17 @@ const QuadroPerfil = {
   /* raridade, nome e de onde veio */
   info(aba, id) {
     const d = Dados.d;
+    if (aba === 'av' && id === '@foto') return { nome: 'Minha foto', rar: null, como: Fotos.minha() ? 'Só os seus amigos veem. Os outros jogadores veem a peça que você usava.' : 'Use uma foto sua no lugar da peça. Só os seus amigos veem.' };
     if (aba === 'av') {
       const a = AVATARES.find(x => x.id === id) || {};
+      if (a.unico) return { nome: a.nome, rar: 'lendario', como: 'Item único: só uma pessoa no jogo tem. Prêmio do evento Rei Prisma' };
       return { nome: a.nome, rar: a.trofeu ? 'lendario' : a.rar || rarPorPreco(a.preco || 0), como: a.trofeu ? 'Ganho com o ' + NOME_TROFEU[a.trofeu] : a.bau ? 'Saiu num baú da loja' : !a.preco ? 'Grátis para todos' : 'Comprado na loja' };
     }
     if (aba === 'mold') {
       if (!id) return { nome: 'Sem moldura', rar: null, como: 'Só a foto, sem moldura' };
       const m = MOLDURAS.find(x => x.id === id) || {};
       if (m.rei) return { nome: m.nome, rar: 'lendario', como: 'Exclusiva de quem está em 1º no ranking geral', tranca: !Premios.souRei() };
+      if (m.unico) return { nome: m.nome, rar: 'lendario', como: 'Item único: a moldura do Rei Prisma' };
       if (m.trofeu) return { nome: m.nome, rar: RAR_TROFEU[m.trofeu] || 'raro', como: 'Ganha com o ' + (NOME_TROFEU[m.trofeu] || 'troféu') };
       if (m.nivel) return { nome: m.nome, rar: RAR_NIVEL[m.nivel], como: 'Ganha ao vencer o computador no nível ' + NIVEIS[m.nivel].nome };
       return { nome: m.nome, rar: m.rar, como: m.bau ? 'Saiu num baú da loja' : 'Comprada na loja' };
@@ -16075,8 +16433,9 @@ const QuadroPerfil = {
   },
   arte(aba, id, tam = 58) {
     const p = Dados.d.perfil;
+    if (aba === 'av' && id === '@foto') return Fotos.minha() ? htmlAvatar(p.avatar, '', tam, '@eu') : `<span class="qp-addfoto" style="--av:${tam}px">${phIc('camera', 'ph-furo')}</span>`;
     if (aba === 'av') return htmlAvatar(id, '', tam);
-    if (aba === 'mold') return id ? htmlAvatar(p.avatar, id, tam) : `<span class="qp-sem">${htmlAvatar(p.avatar, '', Math.round(tam * .82))}</span>`;
+    if (aba === 'mold') return id ? htmlAvatar(p.avatar, id, tam, 'eu') : `<span class="qp-sem">${htmlAvatar(p.avatar, '', Math.round(tam * .82), 'eu')}</span>`;
     if (aba === 'tab') { const t = TABULEIROS.find(x => x.id === id); return t ? `<span class="lj-mt" style="--mt:${tam}px">${Loja.miniTabuleiro(t)}</span>` : ''; }
     return id ? Selos.um(id) : '<span class="qp-nada">Nenhum</span>';
   },
@@ -16088,16 +16447,18 @@ const QuadroPerfil = {
     const ids = this.lista(aba); if (!ids.includes(this.sel)) this.sel = this.emUso(aba);
     const sel = this.sel, inf = this.info(aba, sel), uso = this.emUso(aba) === sel;
     // prévia no topo: a foto e a moldura que estão selecionadas
-    const fotoPrev = aba === 'av' ? sel : p.avatar, moldPrev = aba === 'mold' && !inf.tranca ? sel : p.moldura;
+    const fotoPrev = aba === 'av' && sel !== '@foto' ? sel : p.avatar, quemPrev = aba === 'av' ? (sel === '@foto' ? '@eu' : '') : 'eu', moldPrev = aba === 'mold' && !inf.tranca ? sel : p.moldura;
     const u = Nuvem.usuario, conta = !u ? (Nuvem.configurada() ? 'Sem conta conectada' : '') : u.isAnonymous ? 'Convidado' : 'Conta conectada';
     let bt;
     if (inf.tranca) bt = `<span class="qp-uso trancado">${ic('cadeado', 'ic-mini cor-cinza')}Só para o 1º do ranking</span>`;
+    else if (aba === 'av' && sel === '@foto' && uso) bt = '<span class="qp-uso">Em uso</span><button class="bt peq" data-qp-foto="escolher">Trocar</button><button class="bt peq perigo" data-qp-foto="tirar">Apagar foto</button>';
     else if (uso) bt = '<span class="qp-uso">Em uso</span>';
+    else if (aba === 'av' && sel === '@foto' && !Fotos.minha()) bt = `<button class="qp-usar bt verde" data-qp-foto="escolher">${phIc('camera', 'ph-furo')}Escolher foto</button>`;
     else bt = `<button class="qp-usar bt verde" data-qp-usar="1">${aba === 'mold' && !sel ? 'Usar sem moldura' : aba === 'selo' && !sel ? 'Não usar selo' : 'Usar'}</button>`;
     el.innerHTML = `<div class="qp">
       <button class="qp-x" data-qp-fechar="1" aria-label="Fechar">${ic('fechar', 'ic-tx')}</button>
       <div class="qp-cab">
-        <div class="qp-foto">${htmlAvatar(fotoPrev, moldPrev, 92)}</div>
+        <div class="qp-foto">${htmlAvatar(fotoPrev, moldPrev, 92, quemPrev)}</div>
         <div class="qp-quem">
           <small class="qp-conta">${esc(conta)}</small>
           <div class="qp-nome"><input id="qp-nome" maxlength="20" value="${esc(p.nome)}" placeholder="Escolha seu nome" autocomplete="nickname"${p.nome ? ' readonly' : ''}>
@@ -16137,6 +16498,11 @@ const QuadroPerfil = {
     else if (ds.qpAba) { this.aba = ds.qpAba; this.sel = this.emUso(this.aba); this.pintar(); }
     else if (ds.qpIt != null) { this.sel = ds.qpIt; this.pintar(); }
     else if (ds.qpUsar) this.usar();
+    else if (ds.qpFoto === 'escolher') { if (await Fotos.escolher()) { this.mudou = true; if (this.el) this.pintar(); } }
+    else if (ds.qpFoto === 'tirar') {
+      if (!(await modal('Apagar a sua foto?', 'A foto sai do seu perfil e da nuvem. Você volta a usar a peça.', [{ txt: 'Cancelar', val: false }, { txt: 'Apagar', cls: 'perigo', val: true }]))) return;
+      await Fotos.tirar(); this.mudou = true; if (this.el) this.pintar();
+    }
     else if (ds.qpNome) {
       const nome = $('#qp-nome', this.el);
       if (Dados.d.perfil.nome && !(await Nome.pedir())) return;
@@ -16153,7 +16519,8 @@ const QuadroPerfil = {
   usar() {
     const d = Dados.d, p = d.perfil, aba = this.aba, id = this.sel, inf = this.info(aba, id);
     if (inf.tranca) return;
-    if (aba === 'av') { p.avatar = id; Perfil.checarConquista(); }
+    if (aba === 'av' && id === '@foto') { p.usaFoto = true; Fotos.repintar('eu'); Fotos.sincronizar(); }
+    else if (aba === 'av') { p.avatar = id; p.usaFoto = false; Fotos.repintar('eu'); Perfil.checarConquista(); }
     else if (aba === 'mold') { if (id === 'campeao' && p.moldura !== 'campeao') p.moldAnt = p.moldura; p.moldura = id; }
     else if (aba === 'tab') { d.tabuleiro = id; aplicarVisual(); }
     else { const c = Perfil.confSelos(); p.selos = id ? Object.assign({}, c, { modo: 'um', um: id }) : Object.assign({}, c, { modo: 'nenhum' }); Ranking.publicar(); }
@@ -16504,7 +16871,8 @@ Radio.init();
    Uma denúncia por pessoa para cada jogador (denunciar de novo só atualiza).
    ========================================================================== */
 const MOTIVOS_DENUNCIA = [
-  ['nome', 'Nome ou foto ofensivos'],
+  ['nome', 'Nome ofensivo'],
+  ['foto', 'Foto de perfil ofensiva'],
   ['mensagens', 'Mensagens ofensivas (mural da guilda ou chat)'],
   ['trapaca', 'Trapaça ou uso de programa'],
   ['outro', 'Outro motivo']
@@ -16547,7 +16915,7 @@ const Denuncia = {
    APP — navegação entre telas, Início, Jogar, estatísticas e inicialização
    ========================================================================== */
 /* telas sem moedas no topo (o jogador está concentrado) */
-const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'erro', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'corridaJogar', 'torreJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'devApoio', 'sala'];
+const TELAS_FOCO = ['jogo', 'fase', 'abertura', 'replay', 'desafio', 'erro', 'resumo', 'treinador', 'diarioJogar', 'torneioJogar', 'corridaJogar', 'torreJogar', 'ajustes', 'conta', 'dev', 'devPrecos', 'devApoio', 'devEvento', 'sala'];
 /* v50: telas de partida e de exercício mostram o botão da rádio no topo */
 const TELAS_RADIO = ['jogo', 'fase', 'desafio', 'diarioJogar', 'torneioJogar', 'corridaJogar', 'torreJogar'];
 /* v50: ícones desenhados dos botões do Início. Cada imagem tem a moldura de madeira no quadro central
@@ -16595,7 +16963,7 @@ const App = {
     $$('#topo-moedas,[data-moedas]').forEach(el => el.setAttribute('aria-label', `${fmtN(d.moedas)} moedas: abrir loja`));
     $$('#topo-gemas,[data-gemas]').forEach(el => el.setAttribute('aria-label', `${fmtN(d.gemas || 0)} diamantes: abrir loja`));
     if (pulso) $$('#topo-moedas,[data-moedas]').forEach(m => { m.classList.remove('pulso'); void m.offsetWidth; m.classList.add('pulso'); });
-    $('#topo-perfil').innerHTML = htmlAvatar(d.perfil.avatar, d.perfil.moldura, 34);
+    $('#topo-perfil').innerHTML = htmlAvatar(d.perfil.avatar, d.perfil.moldura, 34, 'eu');
     $('#topo-chips').classList.toggle('oculto', TELAS_FOCO.includes(this.atual));
   },
   voltar() {
@@ -16664,6 +17032,7 @@ const App = {
       case 'ajustes': Ajustes.tela(); break;
       case 'dev': Dev.tela(); break;
       case 'devPrecos': DevPrecos.tela(); break;
+      case 'devEvento': DevEvento.tela(); break;
       case 'missoes': this.atual = 'menu'; telaMenu(); Missoes.abrir(param); break;   // v48: janela flutuante por cima do Início
       case 'ranking': if (['perfil', 'conquistas', 'jogar', 'menu'].includes(antes)) Ranking.volta = antes; Ranking.tela(); break;
       case 'social': Social.tela(param); break;
@@ -16674,7 +17043,7 @@ const App = {
   },
   /* barra de navegação inferior e animação de entrada da tela */
   ABAS: { menu: 'menu', aprender: 'aprender', desafios: 'aprender', erro: 'aprender', corrida: 'aprender', corridaJogar: 'aprender', jogar: 'jogar', config: 'jogar', amigos: 'jogar', ranking: 'jogar', conquistas: 'conquistas', loja: 'loja',
-    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', torre: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', escola: 'perfil', escolaTurma: 'perfil', temporada: 'menu', apoio: 'loja', devApoio: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
+    diario: 'jogar', torneio: 'jogar', campanha: 'jogar', torre: 'jogar', perfil: 'perfil', visual: 'perfil', conta: 'perfil', guilda: 'perfil', escola: 'perfil', escolaTurma: 'perfil', temporada: 'menu', apoio: 'loja', devApoio: 'perfil', guildaVer: 'perfil', guildaCriar: 'perfil', stats: 'perfil', historico: 'perfil', dev: 'perfil', devPrecos: 'perfil', devEvento: 'perfil', social: 'perfil', jogador: 'perfil', ajustes: 'ajustes', missoes: 'menu', avisos: 'menu' },
   montarNav() {
     const b = (id, nome, i) => `<button data-ir="${id}">${ic(i)}${nome}</button>`;
     $('#nav-inf').innerHTML = b('menu', 'Início', 'inicio') + b('aprender', 'Aprender', 'aprender') +
@@ -16816,7 +17185,7 @@ function telaMenu() {
         <span class="bt-ic" aria-hidden="true">${ic('tocar', 'cor-branco')}</span></button>`;
   $('#tela').innerHTML = `<div class="home">
     <header class="home-cab">
-      <button class="perfil-topo" data-quadro="av" aria-label="${nv.n}: meu perfil, nível ${nv.n}">${htmlAvatar(d.perfil.avatar, d.perfil.moldura, 54)}${XP.selo(nv.n, 24)}</button>
+      <button class="perfil-topo" data-quadro="av" aria-label="${nv.n}: meu perfil, nível ${nv.n}">${htmlAvatar(d.perfil.avatar, d.perfil.moldura, 54, 'eu')}${XP.selo(nv.n, 24)}</button>
       <div class="quem" data-quadro="av" role="button" tabindex="0">
         <h1><span class="nome-tx">${d.perfil.nome ? esc(d.perfil.nome) : 'Jogador'}</span><span class="selo-nome" data-selo-rei>${Premios.selo()}</span></h1>
         <p>Nível ${nv.n} · ${esc(tit.nome)}</p>
@@ -16998,6 +17367,7 @@ const Estatisticas = {
 /* ---------- inicialização ---------- */
 (function iniciarApp() {
   Dados.carregar();
+  Unico.iniciar();          // v82: dono do Rei Prisma e evento (cópia guardada no aparelho)
   Precos.iniciar();         // preços definidos pelo desenvolvedor (cópia guardada no aparelho)
   Dev.lembrar();            // conta de desenvolvedor já reconhecida neste aparelho
   aplicarVisual();
