@@ -1002,6 +1002,70 @@ html.cena-aberta,body.cena-aberta{overflow:hidden;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){
 .avatar[class*="mold-"],.bn-raios,.bn-cai,.bc.aberto .bc-raios{animation:none!important}
 }
+.avatar{--bgav:radial-gradient(circle at 30% 25%,#4a556b,#20262f)}
+.av-b{--bgav:radial-gradient(circle at 30% 25%,#e3e8ef,#9aa3b2)}
+.av-g{--bgav:radial-gradient(circle at 30% 25%,#4b3a1c,#1f170a)}
+.av-x{--bgav:radial-gradient(circle at 30% 25%,#2b4c5a,#0f1d24)}
+.av-r{--bgav:radial-gradient(circle at 30% 25%,#5a1a26,#220a10)}
+.av-e{--bgav:radial-gradient(circle at 30% 25%,#16402c,#081a12)}
+.avatar.mold-bronze{--anel:linear-gradient(135deg,#f0b27a,#a0582a,#6b3613,#e3a46b)}
+.avatar.mold-prata{--anel:linear-gradient(135deg,#ffffff,#a9b2bf,#6c7684,#e8edf3)}
+.avatar.mold-ouro{--anel:linear-gradient(135deg,#fff3b0,#d4a017,#8a6508,#ffe27a)}
+.avatar.mold-platina{--anel:conic-gradient(from 30deg,#e9fbff,#9fd8e8,#ffffff,#b9c7ff,#e9fbff,#7fc4d8,#e9fbff)}
+.av-cobre{--pf:#eaa06a;--ps:#5a2a0e;--pd:#5a2a0e;--bgav:radial-gradient(circle at 30% 25%,#4a2a18,#1d0f07)}
+.av-safira{--pf:#79b0ff;--ps:#0f2f73;--pd:#0f2f73;--bgav:radial-gradient(circle at 30% 25%,#1c2f5e,#0a1430)}
+.av-ametista{--pf:#cd96ff;--ps:#45136e;--pd:#45136e;--bgav:radial-gradient(circle at 30% 25%,#3a1d57,#170a26)}
+.av-gelo{--pf:#f4fdff;--ps:#2f86ad;--pd:#2f86ad;--bgav:radial-gradient(circle at 30% 25%,#cdeefa,#5aa7c9)}
+.av-neon{--pf:#171a30;--ps:#2ad4ff;--pd:#2ad4ff;--bgav:radial-gradient(circle at 30% 25%,#2b2e55,#0c0d1c)}
+.av-neon svg{filter:drop-shadow(0 0 calc(var(--av)*.05) #2ad4ff)}
+.av-neonr{--pf:#171a30;--ps:#ff4fa3;--pd:#ff4fa3;--bgav:radial-gradient(circle at 30% 25%,#2b2e55,#0c0d1c)}
+.av-neonr svg{filter:drop-shadow(0 0 calc(var(--av)*.05) #ff4fa3)}
+.av-fogo{--pf:#ffd34d;--ps:#b3290a;--pd:#b3290a;--bgav:radial-gradient(circle at 50% 85%,#ff8a1f,#7a1806 72%)}
+.av-fogo svg{animation:avBrasa 1.6s ease-in-out infinite alternate}
+@keyframes avBrasa{from{filter:drop-shadow(0 0 calc(var(--av)*.03) #ff6a00)}to{filter:drop-shadow(0 0 calc(var(--av)*.09) #ffb300)}}
+.av-aurora{--pf:#b8ffe6;--ps:#5a2fc4;--pd:#5a2fc4;--bgav:radial-gradient(circle at 30% 25%,#1b4a55,#160f36)}
+.av-aurora svg{animation:avAurora 3s ease-in-out infinite alternate}
+@keyframes avAurora{from{filter:drop-shadow(0 0 calc(var(--av)*.06) #1de9b6)}to{filter:drop-shadow(0 0 calc(var(--av)*.06) #b14dff)}}
+.av-galaxia{--pf:#241a52;--ps:#e1c8ff;--pd:#e1c8ff;--bgav:radial-gradient(circle at 22% 30%,#fff 0 1.2%,transparent 2%),radial-gradient(circle at 75% 22%,#fff 0 1%,transparent 1.8%),radial-gradient(circle at 68% 78%,#ffd9f5 0 1.3%,transparent 2.2%),radial-gradient(circle at 30% 25%,#6a58b5,#120c2e)}
+.av-galaxia svg{filter:drop-shadow(0 0 calc(var(--av)*.05) #c9a2ff)}
+.av-tempestade{--pf:#eef2ff;--ps:#243766;--pd:#243766;--bgav:radial-gradient(circle at 30% 25%,#4a5d94,#141a2e)}
+.av-tempestade svg{animation:avRaio 2.2s steps(1) infinite}
+@keyframes avRaio{0%,70%,78%,100%{filter:drop-shadow(0 0 calc(var(--av)*.03) #8fa5e0)}72%,80%{filter:drop-shadow(0 0 calc(var(--av)*.12) #fff36b)}}
+.av-obs{--pf:#1d1b24;--ps:#c39bff;--pd:#c39bff;--bgav:radial-gradient(circle at 30% 25%,#3c3550,#0b0a10)}
+.av-obs svg{filter:drop-shadow(0 0 calc(var(--av)*.04) #9a6bff)}
+:is(.av-cobre,.av-safira,.av-ametista,.av-gelo,.av-neon,.av-neonr,.av-fogo,.av-aurora,.av-galaxia,.av-tempestade,.av-obs){background:var(--bgav)}
+.avatar:is(.av-cobre,.av-safira,.av-ametista,.av-gelo,.av-neon,.av-neonr,.av-fogo,.av-aurora,.av-galaxia,.av-tempestade,.av-obs)[class*="mold-"]{background-image:var(--bgav),var(--anel,linear-gradient(135deg,#c9ced8,#6c7684))}
+.avatar.mold-bambu{--anel:repeating-conic-gradient(from 10deg,#a5d46a 0 38deg,#4f7a22 38deg 42deg)}
+.avatar.mold-cobre{--anel:linear-gradient(135deg,#ffc79a,#c46a2c,#6e3110,#f0a56e)}
+.avatar.mold-safira{--anel:linear-gradient(135deg,#d3e3ff,#2f6fe0,#0b2a7d,#8fb8ff)}
+.avatar.mold-ametista{--anel:linear-gradient(135deg,#f0d9ff,#9b4fe0,#4a1680,#d1a3ff)}
+.avatar.mold-gelo{--anel:conic-gradient(from var(--ang),#fff,#9fe3ff,#3d9cc4,#e9fbff,#7fd0f0,#fff);animation:anelGira 7s linear infinite;box-shadow:0 0 calc(var(--av)*.15) rgba(160,230,255,.7)}
+.avatar.mold-aurora{--anel:conic-gradient(from var(--ang),#1de9b6,#2a7fff,#b14dff,#1de9b6,#7affc8,#1de9b6);animation:anelGira 4s linear infinite;box-shadow:0 0 calc(var(--av)*.18) rgba(29,233,182,.55),0 0 calc(var(--av)*.3) rgba(177,77,255,.3)}
+.avatar.mold-tempestade{--anel:conic-gradient(from var(--ang),#2b3d6e,#6f86c4 18%,#fff36b 22%,#fffbe0 24%,#6f86c4 27%,#2b3d6e 45%,#8fa5e0 62%,#fff 66%,#8fa5e0 70%,#2b3d6e);animation:anelGira 1.4s linear infinite;box-shadow:0 0 calc(var(--av)*.16) rgba(255,243,107,.55),0 0 calc(var(--av)*.28) rgba(90,140,255,.4)}
+.avatar.mold-obsidiana{--anel:conic-gradient(from var(--ang),#0b0a10,#3c3550 30%,#e0c8ff 36%,#0b0a10 42%,#2a2438 70%,#9a6bff 76%,#0b0a10 82%);animation:anelGira 5s linear infinite;box-shadow:0 0 calc(var(--av)*.15) rgba(154,107,255,.55)}
+.avatar:is(.mold-bambu,.mold-cobre,.mold-safira,.mold-ametista,.mold-gelo,.mold-aurora,.mold-tempestade,.mold-obsidiana){background-image:var(--bgav),var(--anel)}
+@media (prefers-reduced-motion:reduce){
+:is(.av-fogo,.av-aurora,.av-tempestade) svg{animation:none!important}
+}
+.lj-cols{display:flex;flex-direction:column;gap:12px}
+.lj-col{border-radius:18px;padding:12px 14px 14px;background:var(--sup);border:2px solid var(--aro);display:flex;flex-direction:column;gap:10px}
+.lj-col.c-epico{border-color:#b86bff}.lj-col.c-lendario{border-color:#ffc533}
+.lj-col.feita{background:linear-gradient(135deg,rgba(255,197,51,.12),transparent 60%),var(--sup)}
+.lj-col-cab{display:flex;align-items:center;gap:10px}
+.lj-col-cab b{font-family:var(--f-tit);font-size:1.15rem;color:var(--txt);flex:1;min-width:0}
+.lj-col-itens{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.lj-col-it{position:relative;display:grid;place-items:center;width:15%;aspect-ratio:1}
+.lj-col-it .lj-mt{--mt:44px}
+.lj-col-it.falta>:first-child{opacity:.5}
+.lj-col-it.falta::after{content:"";position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#2a2230 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0110 0v3' fill='none' stroke='%23cbb' stroke-width='3'/%3E%3Crect x='5' y='11' width='14' height='10' rx='2' fill='%23cbb'/%3E%3C/svg%3E") center/9px no-repeat;opacity:1}
+.lj-col-pe{display:flex;align-items:center;gap:10px}
+.lj-col-pe .barra{flex:1}
+.lj-col-pe small{font-weight:800;color:var(--txt2,#b9a99a);white-space:nowrap;font-size:.75rem}
+.lj-col-premio{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--txt2,#b9a99a)}
+.lj-col-premio svg{width:26px;height:22px}
+.lj-col-premio.ok{color:#7ed957}
+.lj-col-ver{margin-left:auto}
+.lj-col-volta{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
 #tela.entra>.lj{animation:none}
 :root,[data-tema="claro"]{--fx-f1:#e4edf8;--fx-f2:#ccdcf0;--fx-luz:rgba(255,255,255,.7);--fx-losango:rgba(30,70,140,.05)}
 [data-tema="escuro"]{--fx-f1:var(--lj-f1);--fx-f2:var(--lj-f2);--fx-luz:var(--lj-luz);--fx-losango:rgba(255,255,255,.035)}
@@ -5609,15 +5673,33 @@ const TABULEIROS = [
   { id: 'marmore', nome: 'Mármore', preco: 150, moeda: 'g', rar: 'raro',
     clara: 'radial-gradient(circle at 25% 20%,#fff 0,#eeeef2 45%,#dcdce3 100%)',
     escura: 'radial-gradient(circle at 75% 80%,#a3a9b5 0,#868d9b 50%,#6f7685 100%)' },
-  { id: 'neon', nome: 'Neon', preco: 350, moeda: 'g', rar: 'epico', clara: '#33365a', escura: '#1d1f3a',
+  { id: 'neon', nome: 'Neon', preco: 350, moeda: 'g', rar: 'epico', col: 'neon', clara: '#33365a', escura: '#1d1f3a',
     pecas: { wf: '#f4f7ff', ws: '#2ad4ff', wd: '#1a8fb0', bf: '#191b2e', bs: '#ff4fa3', bd: '#ff4fa3' }, coordClara: '#8d92c9', coordEscura: '#8d92c9' },
   { id: 'icones', nome: 'Ícones', preco: 250, rar: 'comum', clara: '#e9e4d4', escura: '#6b8f71', estilo: 'icones',
     pecas: { wf: '#ffffff', ws: '#1d1f24', wd: '#1d1f24', bf: '#1d1f24', bs: '#1d1f24', bd: '#1d1f24' } },
   { id: 'real', nome: 'Real dourado', preco: 500, moeda: 'g', rar: 'lendario',
     clara: 'linear-gradient(135deg,#f8ebc0,#ecd48f)', escura: 'linear-gradient(135deg,#bd8b33,#93671c)' },
+  /* v81: tabuleiros soltos e das coleções */
+  { id: 'areia', nome: 'Areia', preco: 250, rar: 'comum', clara: '#f6e9c8', escura: '#d2ad6b' },
+  { id: 'cerejeira', nome: 'Cerejeira', preco: 300, rar: 'comum', clara: '#f6e0d6', escura: '#a8524a' },
+  { id: 'lavanda', nome: 'Lavanda', preco: 350, rar: 'comum', clara: '#f0eaf8', escura: '#9a83c6' },
+  { id: 'ardosia', nome: 'Ardósia', preco: 150, moeda: 'g', rar: 'raro', clara: 'linear-gradient(135deg,#ccd4db,#b5bec7)', escura: 'linear-gradient(135deg,#526170,#3a4652)', coordClara: '#3a4652', coordEscura: '#ccd4db' },
+  { id: 'pordosol', nome: 'Pôr do sol', preco: 200, moeda: 'g', rar: 'raro', clara: 'linear-gradient(135deg,#ffe6c7,#ffcdb5)', escura: 'linear-gradient(135deg,#f08259,#c4466e)', coordClara: '#c4466e', coordEscura: '#ffe6c7' },
+  { id: 'gelo', nome: 'Gelo', preco: 350, moeda: 'g', rar: 'epico', col: 'gelo', clara: 'linear-gradient(135deg,#ffffff,#e0f5fc)', escura: 'linear-gradient(135deg,#8fd0ea,#4f9fc8)',
+    pecas: { wf: '#ffffff', ws: '#2f86ad', wd: '#2f86ad', bf: '#1d4e6b', bs: '#0b2638', bd: '#bfe9f7' }, coordClara: '#2f86ad', coordEscura: '#ffffff' },
+  { id: 'rubi', nome: 'Rubi', preco: 350, moeda: 'g', rar: 'epico', col: 'rubi', clara: '#fbe3e6', escura: 'linear-gradient(135deg,#c0283f,#7d0b1c)',
+    pecas: { wf: '#fff5f6', ws: '#6e0717', wd: '#6e0717', bf: '#3a0a12', bs: '#ff5a6e', bd: '#ff5a6e' }, coordClara: '#7d0b1c', coordEscura: '#fbe3e6' },
+  { id: 'lava', nome: 'Lava', preco: 500, moeda: 'g', rar: 'lendario', col: 'fogo', clara: 'radial-gradient(circle at 30% 30%,#4a3a36,#2c2220)', escura: 'radial-gradient(circle at 70% 70%,#d2510f,#7a1d06)',
+    pecas: { wf: '#ffd34d', ws: '#b3290a', wd: '#b3290a', bf: '#1a1210', bs: '#ff8a3a', bd: '#ff8a3a' }, coordClara: '#ff9a4a', coordEscura: '#ffd9b0' },
+  { id: 'aurora', nome: 'Aurora', preco: 500, moeda: 'g', rar: 'lendario', col: 'aurora', clara: 'linear-gradient(160deg,#2f6f6a,#36507f)', escura: 'linear-gradient(160deg,#142a3a,#1d1640)',
+    pecas: { wf: '#b8ffe6', ws: '#1fae86', wd: '#1fae86', bf: '#130f2a', bs: '#b48cff', bd: '#b48cff' }, coordClara: '#9fe9d0', coordEscura: '#9fe9d0' },
+  { id: 'tempestade', nome: 'Tempestade', preco: 500, moeda: 'g', rar: 'lendario', col: 'tempestade', clara: 'linear-gradient(135deg,#8fa5e0,#6f86c4)', escura: 'linear-gradient(135deg,#2b3d6e,#1b2233)',
+    pecas: { wf: '#fffbe0', ws: '#8a6d00', wd: '#8a6d00', bf: '#141a2e', bs: '#fff36b', bd: '#fff36b' }, coordClara: '#1b2233', coordEscura: '#c9d4f2' },
+  { id: 'obsidiana', nome: 'Obsidiana', preco: 500, moeda: 'g', rar: 'lendario', col: 'obsidiana', clara: 'linear-gradient(135deg,#6a6280,#544d66)', escura: 'linear-gradient(135deg,#1d1a26,#0b0a10)',
+    pecas: { wf: '#f3eaff', ws: '#6b3fd1', wd: '#6b3fd1', bf: '#0b0a10', bs: '#c39bff', bd: '#c39bff' }, coordClara: '#c39bff', coordEscura: '#c39bff' },
   /* só saem nos baús da loja */
-  { id: 'jade', nome: 'Jade', bau: true, rar: 'epico', clara: 'linear-gradient(135deg,#eef8ec,#d6ecd3)', escura: 'linear-gradient(135deg,#3f9a6e,#2b7552)', coordClara: '#2b7552', coordEscura: '#eef8ec' },
-  { id: 'cosmos', nome: 'Cosmos', bau: true, rar: 'lendario', clara: 'radial-gradient(circle at 30% 30%,#6a58b5,#41337f)', escura: 'radial-gradient(circle at 70% 70%,#241a52,#120c2e)',
+  { id: 'jade', nome: 'Jade', bau: true, rar: 'epico', col: 'esmeralda', clara: 'linear-gradient(135deg,#eef8ec,#d6ecd3)', escura: 'linear-gradient(135deg,#3f9a6e,#2b7552)', coordClara: '#2b7552', coordEscura: '#eef8ec' },
+  { id: 'cosmos', nome: 'Cosmos', bau: true, rar: 'lendario', col: 'galaxia', clara: 'radial-gradient(circle at 30% 30%,#6a58b5,#41337f)', escura: 'radial-gradient(circle at 70% 70%,#241a52,#120c2e)',
     pecas: { wf: '#fff8e6', ws: '#b8860b', wd: '#b8860b', bf: '#1d1440', bs: '#c9a2ff', bd: '#c9a2ff' }, coordClara: '#c9b8ff', coordEscura: '#c9b8ff' }
 ];
 /* conjunto de peças: "pb" (padrão) ou "pi" (ícones). Troca o desenho dos símbolos #pc-*, usados em todo o app */
@@ -6906,9 +6988,53 @@ const AVATARES = [
   { id: 'gq', peca: 'q', cor: 'g', nome: 'Dama dourada', preco: 400, moeda: 'g', rar: 'epico' },
   { id: 'gk', peca: 'k', cor: 'g', nome: 'Rei dourado', preco: 500, moeda: 'g', rar: 'lendario' },
   { id: 'pk', peca: 'k', cor: 'x', nome: 'Rei de platina', preco: 0, trofeu: 'platina' },
+  /* v81: ícones soltos */
+  { id: 'cp', peca: 'p', cor: 'cobre', nome: 'Peão de cobre', preco: 250, rar: 'comum' },
+  { id: 'cn', peca: 'n', cor: 'cobre', nome: 'Cavalo de cobre', preco: 350, rar: 'comum' },
+  { id: 'cr', peca: 'r', cor: 'cobre', nome: 'Torre de cobre', preco: 450, rar: 'comum' },
+  { id: 'sb', peca: 'b', cor: 'safira', nome: 'Bispo de safira', preco: 150, moeda: 'g', rar: 'raro' },
+  { id: 'sq', peca: 'q', cor: 'safira', nome: 'Dama de safira', preco: 200, moeda: 'g', rar: 'raro' },
+  { id: 'mn', peca: 'n', cor: 'ametista', nome: 'Cavalo de ametista', preco: 200, moeda: 'g', rar: 'raro' },
+  { id: 'mr', peca: 'r', cor: 'ametista', nome: 'Torre de ametista', preco: 200, moeda: 'g', rar: 'raro' },
+  /* v81: coleções épicas (ícone + moldura + tabuleiro que combinam) */
+  { id: 'ik', peca: 'k', cor: 'gelo', nome: 'Rei de gelo', preco: 400, moeda: 'g', rar: 'epico', col: 'gelo' },
+  { id: 'iq', peca: 'q', cor: 'gelo', nome: 'Dama de gelo', preco: 400, moeda: 'g', rar: 'epico', col: 'gelo' },
+  { id: 'ir', peca: 'r', cor: 'gelo', nome: 'Torre de gelo', preco: 350, moeda: 'g', rar: 'epico', col: 'gelo' },
+  { id: 'in', peca: 'n', cor: 'gelo', nome: 'Cavalo de gelo', preco: 350, moeda: 'g', rar: 'epico', col: 'gelo' },
+  { id: 'nk', peca: 'k', cor: 'neon', nome: 'Rei neon', preco: 400, moeda: 'g', rar: 'epico', col: 'neon' },
+  { id: 'nq', peca: 'q', cor: 'neonr', nome: 'Dama neon', preco: 400, moeda: 'g', rar: 'epico', col: 'neon' },
+  { id: 'nr', peca: 'r', cor: 'neon', nome: 'Torre neon', preco: 350, moeda: 'g', rar: 'epico', col: 'neon' },
+  { id: 'nn', peca: 'n', cor: 'neonr', nome: 'Cavalo neon', preco: 350, moeda: 'g', rar: 'epico', col: 'neon' },
+  { id: 'rk', peca: 'k', cor: 'r', nome: 'Rei de rubi', preco: 400, moeda: 'g', rar: 'epico', col: 'rubi' },
+  { id: 'rq', peca: 'q', cor: 'r', nome: 'Dama de rubi', preco: 400, moeda: 'g', rar: 'epico', col: 'rubi' },
+  { id: 'rr', peca: 'r', cor: 'r', nome: 'Torre de rubi', preco: 350, moeda: 'g', rar: 'epico', col: 'rubi' },
+  { id: 'ek', peca: 'k', cor: 'e', nome: 'Rei de esmeralda', preco: 400, moeda: 'g', rar: 'epico', col: 'esmeralda' },
+  { id: 'er', peca: 'r', cor: 'e', nome: 'Torre de esmeralda', preco: 350, moeda: 'g', rar: 'epico', col: 'esmeralda' },
+  { id: 'en', peca: 'n', cor: 'e', nome: 'Cavalo de esmeralda', preco: 350, moeda: 'g', rar: 'epico', col: 'esmeralda' },
+  /* v81: coleções lendárias (o Rei de cada uma só sai nos baús) */
+  { id: 'fq', peca: 'q', cor: 'fogo', nome: 'Dama de fogo', preco: 500, moeda: 'g', rar: 'lendario', col: 'fogo' },
+  { id: 'fr', peca: 'r', cor: 'fogo', nome: 'Torre de fogo', preco: 450, moeda: 'g', rar: 'lendario', col: 'fogo' },
+  { id: 'fn', peca: 'n', cor: 'fogo', nome: 'Cavalo de fogo', preco: 450, moeda: 'g', rar: 'lendario', col: 'fogo' },
+  { id: 'aq', peca: 'q', cor: 'aurora', nome: 'Dama da aurora', preco: 500, moeda: 'g', rar: 'lendario', col: 'aurora' },
+  { id: 'ar', peca: 'r', cor: 'aurora', nome: 'Torre da aurora', preco: 450, moeda: 'g', rar: 'lendario', col: 'aurora' },
+  { id: 'an', peca: 'n', cor: 'aurora', nome: 'Cavalo da aurora', preco: 450, moeda: 'g', rar: 'lendario', col: 'aurora' },
+  { id: 'yq', peca: 'q', cor: 'galaxia', nome: 'Dama da galáxia', preco: 500, moeda: 'g', rar: 'lendario', col: 'galaxia' },
+  { id: 'yr', peca: 'r', cor: 'galaxia', nome: 'Torre da galáxia', preco: 450, moeda: 'g', rar: 'lendario', col: 'galaxia' },
+  { id: 'yn', peca: 'n', cor: 'galaxia', nome: 'Cavalo da galáxia', preco: 450, moeda: 'g', rar: 'lendario', col: 'galaxia' },
+  { id: 'tq', peca: 'q', cor: 'tempestade', nome: 'Dama da tempestade', preco: 500, moeda: 'g', rar: 'lendario', col: 'tempestade' },
+  { id: 'tr', peca: 'r', cor: 'tempestade', nome: 'Torre da tempestade', preco: 450, moeda: 'g', rar: 'lendario', col: 'tempestade' },
+  { id: 'tn', peca: 'n', cor: 'tempestade', nome: 'Cavalo da tempestade', preco: 450, moeda: 'g', rar: 'lendario', col: 'tempestade' },
+  { id: 'oq', peca: 'q', cor: 'obs', nome: 'Dama de obsidiana', preco: 500, moeda: 'g', rar: 'lendario', col: 'obsidiana' },
+  { id: 'or', peca: 'r', cor: 'obs', nome: 'Torre de obsidiana', preco: 450, moeda: 'g', rar: 'lendario', col: 'obsidiana' },
+  { id: 'on', peca: 'n', cor: 'obs', nome: 'Cavalo de obsidiana', preco: 450, moeda: 'g', rar: 'lendario', col: 'obsidiana' },
   /* só saem nos baús da loja */
-  { id: 'rn', peca: 'n', cor: 'r', nome: 'Cavalo de rubi', bau: true, rar: 'epico' },
-  { id: 'eq', peca: 'q', cor: 'e', nome: 'Dama de esmeralda', bau: true, rar: 'lendario' }
+  { id: 'rn', peca: 'n', cor: 'r', nome: 'Cavalo de rubi', bau: true, rar: 'epico', col: 'rubi' },
+  { id: 'eq', peca: 'q', cor: 'e', nome: 'Dama de esmeralda', bau: true, rar: 'lendario', col: 'esmeralda' },
+  { id: 'fk', peca: 'k', cor: 'fogo', nome: 'Rei de fogo', bau: true, rar: 'lendario', col: 'fogo' },
+  { id: 'ak', peca: 'k', cor: 'aurora', nome: 'Rei da aurora', bau: true, rar: 'lendario', col: 'aurora' },
+  { id: 'yk', peca: 'k', cor: 'galaxia', nome: 'Rei da galáxia', bau: true, rar: 'lendario', col: 'galaxia' },
+  { id: 'tk', peca: 'k', cor: 'tempestade', nome: 'Rei da tempestade', bau: true, rar: 'lendario', col: 'tempestade' },
+  { id: 'ok', peca: 'k', cor: 'obs', nome: 'Rei de obsidiana', bau: true, rar: 'lendario', col: 'obsidiana' }
 ];
 const MOLDURAS = [
   { id: '', nome: 'Sem moldura' },
@@ -6928,12 +7054,21 @@ const MOLDURAS = [
   /* vendidas na loja (e nos baús); "Fogo eterno" só sai nos baús */
   { id: 'carvalho', nome: 'Carvalho', loja: true, rar: 'comum', preco: 150 },
   { id: 'mar', nome: 'Mar profundo', loja: true, rar: 'comum', preco: 350 },
-  { id: 'esmeralda', nome: 'Esmeralda', loja: true, rar: 'raro', preco: 150, moeda: 'g' },
-  { id: 'rubi', nome: 'Rubi', loja: true, rar: 'raro', preco: 150, moeda: 'g' },
+  { id: 'esmeralda', nome: 'Esmeralda', loja: true, rar: 'raro', preco: 150, moeda: 'g', col: 'esmeralda' },
+  { id: 'rubi', nome: 'Rubi', loja: true, rar: 'raro', preco: 150, moeda: 'g', col: 'rubi' },
   { id: 'arcoiris', nome: 'Arco-íris', loja: true, rar: 'epico', preco: 350, moeda: 'g' },
-  { id: 'neon', nome: 'Neon', loja: true, rar: 'epico', preco: 350, moeda: 'g' },
-  { id: 'galaxia', nome: 'Galáxia', loja: true, rar: 'lendario', preco: 500, moeda: 'g' },
-  { id: 'fogo', nome: 'Fogo eterno', loja: true, rar: 'lendario', bau: true }
+  { id: 'neon', nome: 'Neon', loja: true, rar: 'epico', preco: 350, moeda: 'g', col: 'neon' },
+  { id: 'galaxia', nome: 'Galáxia', loja: true, rar: 'lendario', preco: 500, moeda: 'g', col: 'galaxia' },
+  { id: 'fogo', nome: 'Fogo eterno', loja: true, rar: 'lendario', bau: true, col: 'fogo' },
+  /* v81 */
+  { id: 'bambu', nome: 'Bambu', loja: true, rar: 'comum', preco: 200 },
+  { id: 'cobre', nome: 'Cobre', loja: true, rar: 'comum', preco: 400 },
+  { id: 'safira', nome: 'Safira', loja: true, rar: 'raro', preco: 150, moeda: 'g' },
+  { id: 'ametista', nome: 'Ametista', loja: true, rar: 'raro', preco: 200, moeda: 'g' },
+  { id: 'gelo', nome: 'Gelo', loja: true, rar: 'epico', preco: 350, moeda: 'g', col: 'gelo' },
+  { id: 'aurora', nome: 'Aurora', loja: true, rar: 'lendario', preco: 500, moeda: 'g', col: 'aurora' },
+  { id: 'tempestade', nome: 'Tempestade', loja: true, rar: 'lendario', preco: 500, moeda: 'g', col: 'tempestade' },
+  { id: 'obsidiana', nome: 'Obsidiana', loja: true, rar: 'lendario', preco: 500, moeda: 'g', col: 'obsidiana' }
 ];
 /* ---------- selos (aparecem ao lado do nome para todo mundo) ---------- */
 const SELOS = [
@@ -7345,7 +7480,7 @@ const Perfil = {
         ${tile('data-quadro="av"', 'cor-info', ic('estrela', 'cor-ouro'), 'Visual', 'Ícone e selos')}
         ${tile('data-ir-tela="guilda"', 'cor-dest', d.guilda && d.guilda.id ? htmlEmblema(d.guilda, 30) : ic('escudo', 'cor-azul'), 'Guilda', d.guilda && d.guilda.id ? esc(d.guilda.nome) : d.guildaPedido ? 'Pedido enviado' : 'Jogue em equipe')}
         ${(() => { const es = d.escola || {}, pend = es.turma ? (es.tarefas || []).filter(t => Escola.feitosDe(t) < Escola.itens(t).length).length : 0; return tile('data-ir-tela="escola"', 'cor-info', ic('livro', 'cor-azul') + (pend ? `<i class="selo-n">${pend}</i>` : ''), 'Escola', es.turma ? (pend ? pend + (pend > 1 ? ' tarefas' : ' tarefa') + ' para fazer' : esc(es.nome || 'Minha turma')) : (es.prof || []).length ? 'Minhas turmas' : 'Turmas e tarefas'); })()}
-        ${(() => { const n = Apoio.nivel(); return tile('data-ir-tela="apoio"', 'cor-dest', ic('coracao', 'cor-verm'), n ? 'Apoiador' : 'Apoiar', n ? 'Nível ' + Apoio.nv(n).nome : 'Ajude o jogo'); })()}
+        ${(() => { const n = Apoio.nivel(); if (AppAndroid) return ''; return tile('data-ir-tela="apoio"', 'cor-dest', ic('coracao', 'cor-verm'), n ? 'Apoiador' : 'Apoiar', n ? 'Nível ' + Apoio.nv(n).nome : 'Ajude o jogo'); })()}
         ${tile('data-ir-tela="conta"', u ? 'cor-ok' : 'cor-ruim', ic(u ? 'ok' : 'cadeado', u ? 'cor-verde' : 'cor-verm'), 'Conta', u ? 'Conectada' : 'Entrar')}
       </div></div>`;
     Avisos.selos();
@@ -7526,6 +7661,21 @@ const TROCAS = [
   { g: 500, m: 9000, nome: 'Baú de moedas', n: 4 },
   { g: 1200, m: 19000, nome: 'Carreta de moedas', n: 5 }
 ];
+/* v81: coleções — 4 ícones + moldura + tabuleiro que combinam; completar dá um baú real (uma vez por coleção) */
+const COLECOES = [
+  { id: 'gelo', nome: 'Gelo', rar: 'epico' }, { id: 'neon', nome: 'Neon', rar: 'epico' },
+  { id: 'rubi', nome: 'Rubi', rar: 'epico' }, { id: 'esmeralda', nome: 'Esmeralda', rar: 'epico' },
+  { id: 'fogo', nome: 'Fogo', rar: 'lendario' }, { id: 'aurora', nome: 'Aurora', rar: 'lendario' },
+  { id: 'galaxia', nome: 'Galáxia', rar: 'lendario' }, { id: 'tempestade', nome: 'Tempestade', rar: 'lendario' },
+  { id: 'obsidiana', nome: 'Obsidiana', rar: 'lendario' }
+];
+const COL_PREMIO = 'real';
+const ORDEM_COL = { av: 0, mold: 1, tab: 2 }, ORDEM_PECA = 'kqrnbp';
+/* itens de uma coleção, na ordem: Rei, Dama, Torre, Cavalo, moldura, tabuleiro */
+function itensColecao(id) {
+  const pc = x => { const a = x.tipo === 'av' && AVATARES.find(v => v.id === x.id); return a ? ORDEM_PECA.indexOf(a.peca) : 0; };
+  return catalogo().filter(x => x.col === id).sort((a, b) => (ORDEM_COL[a.tipo] - ORDEM_COL[b.tipo]) || (pc(a) - pc(b)));
+}
 const GRATIS_MOEDAS = 250, GRATIS_H = 5;
 const BOAS_VINDAS = { preco: 250, moedas: 500, moldura: 'carvalho', bau: 'prata' };          // em diamantes
 /* ofertas são sempre em diamantes: itens melhores (épico/lendário) 400, medianos (raro) 250 */
@@ -7534,9 +7684,9 @@ const OFERTA_MELHOR = 400, OFERTA_MEDIA = 250;
 /* tudo o que pode ser comprado ou sair num baú */
 function catalogo() {
   const l = [];
-  AVATARES.forEach(a => { if (!a.trofeu) l.push({ chave: 'av-' + a.id, tipo: 'av', id: a.id, nome: a.nome, preco: a.preco || 0, gemas: a.moeda === 'g', bau: !!a.bau, gratis: a.preco === 0 && !a.bau, rar: a.rar || rarPorPreco(a.preco || 0), tem: () => temAvatar(a.id) }); });
-  TABULEIROS.filter(t => !t.temp && !t.ap).forEach(t => l.push({ chave: 'tab-' + t.id, tipo: 'tab', id: t.id, nome: t.nome, preco: t.preco || 0, gemas: t.moeda === 'g', bau: !!t.bau, gratis: t.preco === 0 && !t.bau, rar: t.rar || rarPorPreco(t.preco || 0), tem: () => temTabuleiro(t.id) }));
-  MOLDURAS.forEach(m => { if (m.loja) l.push({ chave: 'mold-' + m.id, tipo: 'mold', id: m.id, nome: m.nome, preco: m.preco || 0, gemas: m.moeda === 'g', bau: !!m.bau, rar: m.rar, tem: () => temMoldura(m.id) }); });
+  AVATARES.forEach(a => { if (!a.trofeu) l.push({ chave: 'av-' + a.id, tipo: 'av', id: a.id, nome: a.nome, preco: a.preco || 0, gemas: a.moeda === 'g', bau: !!a.bau, gratis: a.preco === 0 && !a.bau, rar: a.rar || rarPorPreco(a.preco || 0), col: a.col, tem: () => temAvatar(a.id) }); });
+  TABULEIROS.filter(t => !t.temp && !t.ap).forEach(t => l.push({ chave: 'tab-' + t.id, tipo: 'tab', id: t.id, nome: t.nome, preco: t.preco || 0, gemas: t.moeda === 'g', bau: !!t.bau, gratis: t.preco === 0 && !t.bau, rar: t.rar || rarPorPreco(t.preco || 0), col: t.col, tem: () => temTabuleiro(t.id) }));
+  MOLDURAS.forEach(m => { if (m.loja) l.push({ chave: 'mold-' + m.id, tipo: 'mold', id: m.id, nome: m.nome, preco: m.preco || 0, gemas: m.moeda === 'g', bau: !!m.bau, rar: m.rar, col: m.col, tem: () => temMoldura(m.id) }); });
   return l;
 }
 /* o jogador tem mesmo o item? (sem contar o "liberar tudo" do modo DEV) — usado nos baús e ofertas */
@@ -7623,7 +7773,7 @@ const fita = (_ic, tit, extra = '') => `<div class="secao lj-fita"><h2>${tit}</h
 /* ---------- a loja ---------- */
 const Loja = {
   aba: 'ofertas',
-  L() { const d = Dados.d; if (!d.loja || typeof d.loja !== 'object') d.loja = {}; const l = d.loja; l.bg = l.bg || {}; l.pd = l.pd || {}; l.troca = l.troca || {}; return l; },
+  L() { const d = Dados.d; if (!d.loja || typeof d.loja !== 'object') d.loja = {}; const l = d.loja; l.bg = l.bg || {}; l.pd = l.pd || {}; l.troca = l.troca || {}; l.col = l.col || {}; return l; },
   /* junta a loja de dois aparelhos (mesma conta) */
   juntar(r, a) {
     r = Object.assign({}, r || {}); a = a || {};
@@ -7631,6 +7781,7 @@ const Loja = {
     if ((a.oferta || '') > (r.oferta || '')) { r.oferta = a.oferta; r.ofertaItem = a.ofertaItem; }
     r.boas = r.boas || a.boas || 0; r.ab = Math.max(r.ab || 0, a.ab || 0);
     r.troca = Object.assign({}, a.troca, r.troca);
+    r.col = Object.assign({}, a.col, r.col);
     r.bg = Object.assign({}, r.bg); for (const k in a.bg || {}) r.bg[k] = Math.max(r.bg[k] || 0, a.bg[k]);
     r.pd = Object.assign({}, r.pd); for (const k in a.pd || {}) r.pd[k] = Math.max(r.pd[k] || 0, a.pd[k]);
     return r;
@@ -7665,12 +7816,12 @@ const Loja = {
   },
 
   tela() {
-    if (!['ofertas', 'baus', 'itens'].includes(this.aba)) this.aba = 'itens';
+    if (!['ofertas', 'baus', 'itens', 'colecoes'].includes(this.aba)) this.aba = 'itens';
     App.cabecalho('Loja', 'menu');
     const sl = this.selos(), aba = (id, nome) => `<button role="tab" aria-selected="${this.aba === id}" class="${this.aba === id ? 'on' : ''}" data-lj-aba="${id}">${nome}${sl[id] ? `<i class="bolinha">${sl[id]}</i>` : ''}</button>`;
     $('#tela').innerHTML = `<div class="lj">
-      <nav class="abas-rk lj-abas" role="tablist" aria-label="Seções da loja">${aba('ofertas', 'Destaques')}${aba('baus', 'Baús')}${aba('itens', 'Itens')}</nav>
-      <div class="lj-corpo" id="lj-corpo">${this.aba === 'ofertas' ? this.htmlOfertas() : this.aba === 'baus' ? this.htmlBaus() : this.htmlItens()}</div>
+      <nav class="abas-rk lj-abas" role="tablist" aria-label="Seções da loja">${aba('ofertas', 'Destaques')}${aba('baus', 'Baús')}${aba('itens', 'Itens')}${aba('colecoes', 'Coleções')}</nav>
+      <div class="lj-corpo" id="lj-corpo">${this.aba === 'ofertas' ? this.htmlOfertas() : this.aba === 'baus' ? this.htmlBaus() : this.aba === 'colecoes' ? this.htmlColecoes() : this.htmlItens()}</div>
     </div>`;
     document.body.classList.add('na-loja');
     $('#tela').onclick = e => this.clique(e);
@@ -7708,7 +7859,7 @@ const Loja = {
         <div class="lj-pac-itens">${mini(htmlAvatar(Dados.d.perfil.avatar, B.moldura, 44), 'Moldura Carvalho')}${mini(svgBau('prata'), 'Baú de prata')}${mini(svgMoedas(3), '+' + fmtN(B.moedas))}</div>
         <div class="lj-pac-rodape"><span class="lj-preco-velho"><span class="lj-velho">${ic('gema', 'cor-gema')}${fmtN(B.preco * 2)}</span><span class="lj-desc">-50%</span></span><button class="bt pri lj-preco-bt" data-boas="1">${precoTxt(B.preco, true)}</button></div></section>`;
     }
-    h += Apoio.cartaoLoja();
+    if (!AppAndroid) h += Apoio.cartaoLoja();          // v80: a Play Store não deixa vender por Pix dentro do app
     h += fita('', 'Grátis');
     h += `<div class="lj-grade">${this.cartaGratis()}${BAUS.filter(b => b.gratisH).map(b => {
       const f = this.faltaBau(b);
@@ -7766,12 +7917,50 @@ const Loja = {
       + '<p class="lj-nota sub">Diamantes vêm do prêmio diário, do desafio do dia, do baú das missões, do torneio, dos baús dos desafios, de subir de nível e do ranking. Eles podem virar moedas aqui.</p>';
   },
 
+  /* ---------- v81: aba Coleções ---------- */
+  progressoCol(id) { const l = itensColecao(id); return { l, n: l.filter(possui).length, tot: l.length }; },
+  htmlColecoes() {
+    const L = this.L(), c0 = COLECOES.find(c => c.id === this.colAberta);
+    if (c0) {
+      const { l, n, tot } = this.progressoCol(c0.id);
+      return `<div class="lj-col-volta"><button class="bt peq" data-col-volta="1">‹ Coleções</button></div>` + fita('', `Coleção ${c0.nome} · ${n} de ${tot}`)
+        + `<div class="lj-grade">${l.map(x => this.carta(x)).join('')}</div>`
+        + `<p class="lj-nota sub">${L.col[c0.id] ? 'Você já completou esta coleção e ganhou o Baú real.' : 'Junte os ' + tot + ' itens e ganhe um <b>Baú real</b> grátis!'}</p>`;
+    }
+    return fita('', 'Coleções') + '<p class="lj-nota sub" style="margin-top:0">Cada coleção tem 4 ícones, uma moldura e um tabuleiro que combinam. Complete uma e ganhe um <b>Baú real</b> grátis!</p>'
+      + `<div class="lj-cols">${COLECOES.map(c => {
+        const { l, n, tot } = this.progressoCol(c.id), feita = !!L.col[c.id], rei = l.find(x => x.tipo === 'av');
+        return `<section class="lj-col c-${c.rar}${feita ? ' feita' : ''}" data-col-id="${c.id}">
+          <div class="lj-col-cab"><b>${c.nome}</b><span class="etq rar-${c.rar}">${RARIDADES[c.rar].nome}</span></div>
+          <div class="lj-col-itens">${l.map(x => `<span class="lj-col-it${possui(x) ? '' : ' falta'}" title="${esc(x.nome)}">${x.tipo === 'mold' && rei ? htmlAvatar(rei.id, x.id, 36) : arteItem(x, 40)}</span>`).join('')}</div>
+          <div class="lj-col-pe"><span class="barra ouro"><i style="width:${Math.round(n / tot * 100)}%"></i></span><small>${n} de ${tot}</small></div>
+          <div class="lj-col-pe"><span class="lj-col-premio${feita ? ' ok' : ''}">${svgBau(COL_PREMIO)}${feita ? 'Baú real recebido' : 'Prêmio: Baú real'}</span><button class="bt pri peq lj-col-ver" data-col="${c.id}">Ver itens</button></div>
+        </section>`;
+      }).join('')}</div>`;
+  },
+  /* completou alguma coleção? ganha o baú real (uma vez por coleção). Chamado depois de comprar ou abrir baú. */
+  colPronta() { const L = this.L(); return COLECOES.find(c => { if (L.col[c.id]) return false; const { n, tot } = this.progressoCol(c.id); return tot > 0 && n === tot; }); },
+  async conferirColecoes() {
+    if (this._col) return; this._col = true;
+    try {
+      let c;
+      while ((c = this.colPronta())) {
+        this.L().col[c.id] = 1; Dados.salvar();
+        Som.tocar('acerto');
+        await modal(`Coleção ${c.nome} completa!`, `<div class="pm-pop">${svgBau(COL_PREMIO)}<p>Você juntou todos os itens da coleção <b>${c.nome}</b> e ganhou um <b>Baú real</b> grátis!</p></div>`, [{ txt: 'Abrir o baú', cls: 'pri', val: 1 }], true);
+        await this.abrirBau(COL_PREMIO, 1, false, []);
+      }
+    } finally { this._col = false; }
+  },
+
   /* ---------- cliques ---------- */
   async clique(e) {
     if (modalAberto() || $('#bau-cena')) return;
     const b = e.target.closest('button'); if (!b) return;
     const ds = b.dataset;
-    if (ds.ljAba) { this.aba = ds.ljAba; this.tela(); window.scrollTo(0, 0); }
+    if (ds.ljAba) { this.aba = ds.ljAba; this.colAberta = null; this.tela(); window.scrollTo(0, 0); }
+    else if (ds.col) { this.colAberta = ds.col; this.tela(); window.scrollTo(0, 0); }
+    else if (ds.colVolta) { this.colAberta = null; this.tela(); window.scrollTo(0, 0); }
     else if (ds.irLj) App.ir(ds.irLj);
     else if (ds.ljMoedas) this.irMoedas();
     else if (ds.usar) this.usar(ds.usar);
@@ -7811,6 +8000,7 @@ const Loja = {
     Conquistas.pausa = true;
     await Cena.revelar([{ tipo: 'item', item: x, rar: x.rar }], null);
     this.usar(chave); Conquistas.retomar(); Conquistas.verificar();
+    await this.conferirColecoes();
   },
   pegarGratis() {
     if (this.faltaGratis() > 0) return;
@@ -7898,6 +8088,7 @@ const Loja = {
     Conquistas.pausa = true;
     await Cena.revelar(extra ? extra.concat(res) : res, b);
     Conquistas.retomar(); Conquistas.verificar(); App.atualizarTopo(true);
+    await this.conferirColecoes();
     if (App.atual === 'loja') this.redesenhar();
   },
   chances() {
@@ -16363,6 +16554,15 @@ const TELAS_RADIO = ['jogo', 'fase', 'desafio', 'diarioJogar', 'torneioJogar', '
    (1,5x o tamanho do botão, com espaço para o que sai para fora).
    v79: as imagens são arquivos à parte (at-<nome>.webp), guardados pelo service worker; aqui ficam só as medidas */
 const ICONES_IMG = {"torneio":{"bol":null,"pil":{"x":0.495,"y":0.783},"esc":null},"missoes":{"bol":null,"esc":null},"avisos":{"bol":null,"esc":null},"guilda":{"bol":null,"esc":null},"ranking":{"bol":null,"esc":null},"radio":{"bol":null,"esc":null},"guilda-vazio":{"bol":null,"esc":{"x":0.501,"y":0.431,"w":0.476,"h":0.372}}};
+/* v80: aberto pelo app Android da Play Store? O app abre o site com ?app=android (ou o navegador avisa pelo
+   referrer android-app://). Fica guardado só nesta sessão: o mesmo site aberto no Chrome continua normal. */
+const AppAndroid = (() => {
+  const CH = 'trainer-xadrez-app-android';
+  try {
+    if (/[?&]app=android\b/.test(location.search) || /^android-app:\/\//.test(document.referrer || '')) sessionStorage.setItem(CH, '1');
+    return sessionStorage.getItem(CH) === '1';
+  } catch (e) { return false; }
+})();
 const urlsIc = {};
 function urlIcone(n) {
   if (!ICONES_IMG || !ICONES_IMG[n]) return '';
@@ -16407,6 +16607,7 @@ const App = {
   },
   /* troca de tela */
   ir(tela, param) {
+    if (tela === 'apoio' && AppAndroid) tela = 'perfil';   // v80: no app Android da Play Store não tem a tela de apoio (Pix)
     Folha.fechar(true);
     if (Missoes.el) Missoes.fechar(false, true);    // v48: trocar de tela fecha a janela de missões
     if (Radio.el) Radio.fechar();                    // v49: e a da rádio (a música continua)
